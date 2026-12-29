@@ -13,6 +13,9 @@ from utils.session import (
 )
 from utils.certificate import render_certificate_page
 from components.diagrams import get_diagram, get_diagram_height
+from utils.extras import (
+    render_start_here, render_start_here_next, render_try_it, render_help,
+)
 
 # ---------------------------------------------------------------------------
 # Page config
@@ -313,7 +316,8 @@ def _render_lesson_footer(track_id: int, lesson_id: int) -> None:
         f'<p style="font-size:11px;color:#757575;margin:28px 0 0 0;'
         f'padding-top:14px;border-top:1px solid #E5E7EB;">'
         f'Last reviewed {reviewed_date.isoformat()}. '
-        f'Next review due {next_due.isoformat()}.</p>',
+        f'Next review due {next_due.isoformat()}. '
+        f'Stuck? See Get help on the home page.</p>',
         unsafe_allow_html=True,
     )
 
@@ -368,7 +372,7 @@ def _nav_header(track_id: int = None, lesson_id: int = None):
 # ---------------------------------------------------------------------------
 
 def view_home():
-    """Home page — 8 track cards + Course Reference."""
+    """Home page: track cards + Course Reference."""
     st.markdown(
         """
         <div style="padding: 24px 0 8px 0;">
@@ -378,7 +382,8 @@ def view_home():
             AI Learning Platform
           </div>
           <div style="font-size:15px;color:#757575;">
-            Eight self-paced tracks. Start anywhere. Complete at your own pace.
+            Eight core tracks for everyone, plus optional tracks by role.
+            Start anywhere and go at your own pace.
           </div>
         </div>
         """,
@@ -387,14 +392,33 @@ def view_home():
 
     st.markdown("<br>", unsafe_allow_html=True)
 
+    render_start_here()
+    st.markdown("<br>", unsafe_allow_html=True)
+
     # 2-column grid of track cards
-    track_ids = list(TRACKS.keys())
-    for row_start in range(0, len(track_ids), 2):
+    # Tracks with an "audience" are optional and grouped under their own heading.
+    core_ids = [t for t in TRACKS if not TRACKS[t].get("audience")]
+    role_ids = [t for t in TRACKS if TRACKS[t].get("audience")]
+    rows = [ids[i: i + 2] for ids in (core_ids, role_ids) for i in range(0, len(ids), 2)]
+    for row in rows:
+        if role_ids and row[0] == role_ids[0]:
+            st.markdown(
+                """
+                <div style="padding:20px 0 12px 0;">
+                  <div style="font-size:18px;font-weight:600;color:#161BAA;">Optional, by role</div>
+                  <div style="font-size:13px;color:#757575;margin-top:2px;">
+                    Take these only if they fit your work.
+                  </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
         col1, col2 = st.columns(2, gap="medium")
-        for col, t_id in zip([col1, col2], track_ids[row_start: row_start + 2]):
+        for col, t_id in zip([col1, col2], row):
             track = TRACKS[t_id]
             done, total = get_track_completion_count(t_id)
             complete = is_track_complete(t_id)
+            audience = f"<br>{track['audience']}" if track.get("audience") else ""
             with col:
                 st.markdown(
                     f"""
@@ -411,7 +435,7 @@ def view_home():
                       <div style="font-size:17px;font-weight:600;color:#212121;
                                   margin-bottom:6px;">{track['title']}</div>
                       <div style="font-size:12px;color:#757575;margin-bottom:10px;">
-                        {total} lessons &nbsp;·&nbsp; ~{track['time_estimate']} min
+                        {total} lessons &nbsp;·&nbsp; ~{track['time_estimate']} min{audience}
                       </div>
                       {_progress_bar(done, total)}
                     </div>
@@ -460,6 +484,8 @@ def view_home():
     )
     if st.button("Open Course Reference →", key="ref_btn"):
         go_reference()
+
+    render_help()
 
     # --- Account footer: signed-in identity + reset progress ------------
     st.markdown("<br><br>", unsafe_allow_html=True)
@@ -723,6 +749,7 @@ def view_track_overview(track_id: int):
     track = get_track(track_id)
     lessons = track.get("lessons", {})
     done, total = get_track_completion_count(track_id)
+    audience = f"<br>Optional. {track['audience']}." if track.get("audience") else ""
 
     st.markdown(
         f"""
@@ -733,24 +760,12 @@ def view_track_overview(track_id: int):
           </div>
           <div style="font-size:13px;color:#757575;">
             {total} lessons &nbsp;·&nbsp; ~{track['time_estimate']} min
-            &nbsp;·&nbsp; Certificate: {track['certificate_title']}
+            &nbsp;·&nbsp; Certificate: {track['certificate_title']}{audience}
           </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
-
-    # Under construction notice for advanced tracks still in development
-    if track_id in (7, 8):
-        st.markdown(
-            '<div style="background:#FFF8E1;border-left:4px solid #F5A623;border-radius:0 6px 6px 0;'
-            'padding:12px 16px;margin:0 0 20px 0;">'
-            '<span style="font-size:16px;">🏗️</span> '
-            '<strong style="color:#7A5500;">Under construction</strong>'
-            '<span style="color:#212121;"> — this track is still being developed and content may change.</span>'
-            '</div>',
-            unsafe_allow_html=True,
-        )
 
     # Lesson list
     for l_id, lesson_meta in sorted(lessons.items()):
@@ -916,6 +931,8 @@ def view_lesson(track_id: int, lesson_id: int):
                 st.markdown("<br>", unsafe_allow_html=True)
                 st.components.v1.html(html, height=height, scrolling=True)
 
+    render_try_it(track_id, lesson_id)
+
     # ---------- Next / Complete Track button ----------
     st.markdown("<br>", unsafe_allow_html=True)
     st.markdown("---")
@@ -938,6 +955,9 @@ def view_lesson(track_id: int, lesson_id: int):
         btn_label = "View certificate →" if (last and all_done) else ("Next lesson →" if not last else "Back to track →")
         st.button(btn_label, disabled=True, key=f"next_dis_{track_id}_{lesson_id}")
         st.caption("Complete the lesson to continue.")
+
+    if lesson_passed or is_lesson_complete(track_id, lesson_id):
+        render_start_here_next(track_id, lesson_id)
 
     # ---------- Last reviewed footer ----------
     # Staff use this to tell whether a lesson reflects the current state of the
@@ -965,6 +985,10 @@ def _render_track_lesson(track_id: int, lesson_id: int) -> bool:
             from tracks.track7 import render_lesson
         elif track_id == 8:
             from tracks.track8 import render_lesson
+        elif track_id == 9:
+            from tracks.track9 import render_lesson
+        elif track_id == 10:
+            from tracks.track10 import render_lesson
         else:
             st.error(f"Track {track_id} not found.")
             return False
@@ -1044,6 +1068,10 @@ def _render_reference_lesson(track_id: int, lesson_id: int):
             from tracks.track7 import LESSONS
         elif track_id == 8:
             from tracks.track8 import LESSONS
+        elif track_id == 9:
+            from tracks.track9 import LESSONS
+        elif track_id == 10:
+            from tracks.track10 import LESSONS
         else:
             st.caption("Content not available.")
             return
@@ -1183,6 +1211,8 @@ def _render_reference_lesson(track_id: int, lesson_id: int):
                 if html:
                     st.markdown("<br>", unsafe_allow_html=True)
                     st.components.v1.html(html, height=height, scrolling=True)
+
+        render_try_it(track_id, lesson_id, key="ref")
 
     except (ImportError, AttributeError):
         st.caption("Content coming soon.")

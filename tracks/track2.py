@@ -29,10 +29,10 @@ Four terms appear throughout this program.
 consumed, which is why heavier models cost more of your usage allocation per conversation.
 
 **Context window:** the total amount of text Claude can hold in its working memory at
-once. Claude's context window is 200,000 tokens, roughly 150,000 words or about 500 pages
-of text. Everything in your current conversation counts against this limit. When a
-conversation grows very long, earlier content can fall outside the active window and Claude
-loses access to it.
+once. The size depends on the model. The newest models hold up to 1 million tokens, and others
+hold 200,000 or 500,000. For scale, 200,000 tokens is about 500 pages. Everything in your current
+conversation counts against this limit. When a conversation gets close to the limit, Claude
+summarizes the earlier part to make room, and details can be lost in that summary.
 
 **Corpus:** the large body of text Claude was trained on, including books, articles, code,
 and web content up to its training cutoff date. Claude's knowledge comes from this corpus.
@@ -44,46 +44,27 @@ case study with plausible-sounding statistics is a hallucination. A citation to 
 journal with invented author names is a hallucination. Both appear with the same confident
 tone as accurate output. Always verify specific claims before using them in external documents.
 
-**How Claude 4 changed: literal instruction following**
+**Claude follows what you write**
 
-Claude 4 models behave differently from earlier versions in one way that affects every task
-you give them. Earlier Claude models would infer your intent and fill in gaps. If you asked
-for a dashboard, Claude would assume you wanted charts, filters, and data tables. If you
-asked for a summary, it would apply its judgment about what a useful summary looks like for
-your context.
-
-Claude 4 takes you literally. If you ask for a dashboard without specifying its components,
-you may get a blank frame with a title. If you ask for a summary without specifying length
-or format, you get whatever Claude judges as technically consistent with the word "summary."
-The output is not wrong by the model's interpretation. It did exactly what you asked,
-nothing more.
-
-Anthropic describes this directly: customers who want Claude to go "above and beyond" now
-need to request that behavior explicitly.
+Current Claude models follow instructions closely. If you ask for a dashboard without naming
+its parts, Claude has to choose them. If you ask for a summary without a length or format,
+Claude picks both. The result may be good, but it reflects Claude's choices and not yours.
 
 In practice, this means three things.
 
-Gaps in your prompt produce gaps in the output. Claude 3 would often cover for an
-underspecified prompt by doing the reasonable thing. Claude 4 will not. If you want three
-bullets, ask for three bullets. If you want the output to lead with cost implications, say
-so. If you want Claude to flag what it is uncertain about, you have to include that
-instruction.
+Gaps in your prompt become Claude's decisions. If you want three bullets, ask for three
+bullets. If you want the output to lead with cost, say so. If you want Claude to flag what it
+is unsure about, include that instruction.
 
-Your first response is more diagnostic than it used to be. A narrow or incomplete output
-on Claude 4 is almost always telling you what the prompt was missing, not that Claude
-misunderstood you. The diagnostic step before writing a follow-up is now more important,
-not less.
+Your first response is a diagnosis. When the output misses, ask what your prompt left out
+before you write a follow-up.
 
-The fix is always more specificity, not more effort. Restating the prompt more forcefully
-or adding phrases like "be thorough" does not change the output. Claude 4 responds to
-precise instructions, not emphasis. "Write a 400-word value proposition for a health system
-CFO that leads with total cost of care reduction and closes with a single call to action"
-will outperform "write a really thorough and complete value proposition" every time.
+The fix is more detail, not more emphasis. "Be thorough" gives Claude little to work with. "Write
+a 400-word value proposition for a health system CFO that leads with total cost of care reduction
+and closes with a single call to action" tells Claude what a good result looks like.
 
-This shift is also why the RTCFC framework in Track 3 works the way it does. Each component
-closes a gap Claude will no longer fill on its own. Role, Task, Context, Format, and
-Constraints are not optional scaffolding. They are the specification the model now requires
-to produce the output you actually want.
+This is why the RTCFC framework in Track 3 works. Role, Task, Context, Format, and Constraints
+each close a gap that Claude would otherwise fill on its own.
 
 **Why prompt quality determines output quality**
 
@@ -94,10 +75,9 @@ A specific, structured prompt narrows the activation and produces a targeted res
 
 **Context and conversation length affect output quality**
 
-Claude's context window holds 200,000 tokens, roughly 500 pages of text. Everything in
-the current conversation counts against that limit: your messages, Claude's responses, and
-any uploaded files. Claude can technically hold all of it at once, but performance does not
-stay flat as context grows.
+Everything in the current conversation takes up space in the context window: your messages,
+Claude's responses, and any uploaded files. A larger window lets Claude hold more, but more
+material does not always produce a better answer.
 
 Research on LLM attention shows that relevant content buried in the middle of a long
 conversation receives less model attention than content at the start or end. Liu and
@@ -132,8 +112,8 @@ automatically across every conversation. Track 4 covers Projects in detail.
                 "question": "What does Claude do when it generates a response?",
                 "options": [
                     "Searches a connected database for the correct answer",
-                    "Retrieves a pre-written response from its training corpus",
-                    "Reads all input in the current conversation and predicts the next token based on learned patterns",
+                    "Retrieves the closest pre-written response from its training corpus and adapts the wording",
+                    "Reads the conversation and predicts the next token from learned patterns",
                     "Consults a live knowledge base and summarizes the results",
                 ],
                 "correct_index": 2,
@@ -146,13 +126,13 @@ automatically across every conversation. Track 4 covers Projects in detail.
                     "you established early in the conversation. What is the most likely cause?"
                 ),
                 "options": [
-                    "Claude is confused by the complexity of the topic",
-                    "The early conversation content has moved outside Claude's active context window",
+                    "Claude is confused by the complexity of the policy topic and needs a simpler question to recover",
+                    "The conversation is so long that earlier details are summarized or get less attention",
                     "Claude's usage limit has been reached",
                     "The model needs to be switched to Opus",
                 ],
                 "correct_index": 1,
-                "hint": "The 200K context window is large but finite; older content can fall outside it.",
+                "hint": "What happens to early details as a conversation grows very long?",
             },
         ],
     },
@@ -186,6 +166,16 @@ and a researcher reviewing study findings all face the same rule: if the data in
 individual-level patient identifiers, it does not go into Claude Teams. Analyze that data
 in tools that operate under NeuroFlow's HIPAA agreements.
 
+**Ask before you add these**
+
+Some information is not PHI and still has limits.
+
+- **Employee records,** such as pay, performance, or health information about a colleague.
+- **Restricted government information,** including anything marked Controlled Unclassified Information (CUI) or limited by a VA or DoD contract.
+- **Material a partner has restricted,** when an agreement limits how we can store or share it.
+
+*NeuroFlow is confirming its rule for each of these. Until it is posted here, ask information security before you add them.*
+
 **What about de-identified or aggregate data?**
 
 De-identified data and aggregate population data that contain no individual patient
@@ -201,7 +191,7 @@ practical test below before proceeding.
 Before entering any information into Claude Teams, ask one question: could this data or
 document identify a specific patient? If yes, stop. If no, proceed.
 
-When in doubt, leave it out and consult your manager or NeuroFlow's compliance team.
+When in doubt, leave it out and use **Get help** on the home page.
 
 **Your responsibility**
 
@@ -236,8 +226,8 @@ never be entered into an external tool that does not operate under NeuroFlow's d
 agreements.
 
 For multi-source landscape work that would otherwise take hours of manual gathering,
-Research mode in Claude Teams automates that process. Track 4 covers Research mode, web
-search, and Adaptive Thinking in detail, including when to use each and how they differ.
+Research in Claude Teams automates that process. Track 4 covers web search, Research, and
+effort levels in detail, including when to use each and how they differ.
 
 The PHI rule applies equally to all of these workflows. No patient-identifiable information
 enters Claude Teams regardless of how the information was originally gathered or what form
@@ -273,8 +263,8 @@ it takes when you bring it in.
             {
                 "question": "Who is responsible for a work product created with Claude's help?",
                 "options": [
-                    "I am. Claude assists, but I own and am accountable for everything I submit",
-                    "Claude is. It generated the content",
+                    "I am. Claude assists, and I am accountable",
+                    "Claude is, because it generated the content I submitted",
                 ],
                 "correct_index": 0,
                 "hint": "Claude is a tool. The person who submits the work is responsible for it.",
@@ -302,29 +292,37 @@ The Claude Teams interface is where most daily work happens. Knowing how it is o
 how documents and attachments behave, and how to manage context prevents the most common
 frustrations staff encounter.
 
+**One place to start**
+
+Chat and Cowork are now one Claude. You type what you need, and Claude decides whether to
+answer or to take on a longer task. Track 6 covers longer tasks.
+
 **Core interface areas**
 
-**Conversations:** each conversation is a self-contained session. Claude has access to
-everything in that conversation but nothing from past conversations unless you are inside
-a Project. Long conversations can improve coherence within a session but consume your
-token allocation faster.
+**Conversations:** each conversation is a working session. Claude sees everything in that
+conversation. It does not automatically see the full text of your other conversations. Long
+conversations use your allocation faster.
 
 **Projects:** a persistent workspace. You write custom instructions once, upload
 knowledge files, and every conversation inside that Project uses that context
 automatically. Recurring NeuroFlow workflows belong here.
 
-**Memory:** Claude can store facts and preferences about you across conversations
-globally. Unlike Project knowledge, memory applies everywhere. View, edit, and delete
-memories in Settings and then Memory.
+**Memory:** Claude can store facts and preferences about you across conversations. Each
+Project also has its own memory. View, edit, and delete memories in Settings.
 
-**Tools panel:** controls web search, file analysis, code execution, and connected
-integrations.
+**The + menu:** add files, turn connectors on or off for a conversation, and start Research.
 
-**Artifacts:** when Claude produces a document or code file, it renders in a side panel
-for separate editing and download.
+**Customize:** manage your skills, connectors, and plugins.
 
-**Model selector:** at the bottom of the chat input. One of the most consequential
-settings.
+**Scheduled:** see and manage work that Claude runs on a schedule.
+
+**Artifacts:** when Claude produces a document, page, deck, or tool, it opens beside the
+conversation so you can edit and share it.
+
+**Model selector:** next to the send button. It controls the model and the effort level.
+
+Anthropic changes the layout often. If a label differs from this lesson, look for the closest
+match in the same area.
 
 [[MODEL_COMPARISON_DIAGRAM]]
 
@@ -334,18 +332,25 @@ settings.
 documents, answering specific questions, and grammar and spelling checks. Uses the least
 allocation per exchange.
 
-**Sonnet:** the default for most work. Handles document analysis, structured writing,
-multi-step tasks, and instruction-following reliably. The majority of daily work should
-happen here.
+**Sonnet:** a strong default for daily work. Handles document analysis, structured writing,
+and multi-step tasks.
 
-**Opus:** most capable for complex reasoning. Use for tasks requiring judgment across
-competing considerations, analysis of lengthy complex documents, or nuanced policy and
-clinical work where quality on the first attempt matters more than speed. Opus consumes
-significantly more allocation than Sonnet.
+**Opus:** for complex reasoning and longer projects. Use it for judgment across
+competing considerations, analysis of long documents, or nuanced policy and
+clinical work where quality on the first attempt matters more than speed.
 
-Choosing the right model is about using your allocation wisely. Opus for a grammar check
-wastes allocation. Haiku for a 40-page regulatory analysis produces a shallow result. Use
-the lightest model that reliably handles the task.
+**Fable:** for the hardest problems, when Opus still falls short. It uses the most allocation,
+and some plans give it a separate weekly limit.
+
+Each name comes with a version number, such as Sonnet 5.6. A higher number is a newer version
+of the same type. Your list may differ from this one.
+
+**Effort:** many models also have an effort level. Higher effort means more careful work, a
+longer wait, and more allocation. Start with the level marked Default. Raise it when an answer
+is too shallow, and lower it for routine work.
+
+Use the lightest model that reliably handles the task. Opus for a grammar check
+wastes allocation. Haiku for a 40-page regulatory analysis may miss what matters.
 
 **Working with attachments and document cards**
 
@@ -447,8 +452,8 @@ conversation becomes the working session. The Project becomes the persistent mem
                 ),
                 "options": [
                     "Switch to Opus, since it has a larger context window",
-                    "Start a new conversation and copy in only the most relevant context from the prior session",
-                    "Repeat all your earlier context in a new message",
+                    "Start a new conversation and bring only the most relevant context",
+                    "Repeat all of your earlier context in a new message so Claude has it twice",
                     "Enable web search to help Claude find the information again",
                 ],
                 "correct_index": 1,
@@ -472,8 +477,8 @@ conversation becomes the working session. The Project becomes the persistent mem
                 ),
                 "options": [
                     "Opus: it is the most capable and will catch every error",
-                    "Sonnet: it is the default and always the safest choice",
-                    "Haiku: the task is simple and requires no deep reasoning, so using a lighter model preserves your allocation for work that actually needs it",
+                    "Sonnet: it works for most tasks, so there is never a reason to change it",
+                    "Haiku: the task is simple, so a lighter model saves your allocation",
                     "It does not matter: all models perform identically on simple tasks",
                 ],
                 "correct_index": 2,
@@ -558,7 +563,7 @@ technical terminology."*
 That is faster and more effective than re-sending the full original prompt with additional
 instructions appended.
 
-This pattern applies to every task. Deep Research outputs that need tighter scope, policy
+This pattern applies to every task. Research outputs that need tighter scope, policy
 briefs that need a different tone, outreach emails that need a harder call to action. The
 skill is reading the output as a signal rather than a result.
 
@@ -578,7 +583,7 @@ broken.
                 ),
                 "options": [
                     "Please be careful not to include anything inaccurate. I need this to be factually correct.",
-                    "Use only the information in the attached documents. Do not add claims, features, or requirements that are not present in these documents.",
+                    "Use only the information in the attached documents. Do not add claims that are not in them.",
                     "Double-check your work before responding and make sure everything is accurate and well-supported.",
                     "Only include information you are confident about.",
                 ],
@@ -588,8 +593,8 @@ broken.
             {
                 "question": "Why is it essential to verify specific statistics and citations that Claude produces?",
                 "options": [
-                    "Claude deliberately fabricates information to appear helpful",
-                    "Claude generates statistically likely text and can produce plausible-sounding but inaccurate details (including citations to studies that do not exist) because it has no built-in verification step",
+                    "Claude deliberately fabricates information when it wants to appear helpful to the person asking",
+                    "Claude predicts likely text, so it can produce details that sound right and are wrong",
                     "Claude's training data is always outdated",
                     "Statistics are outside Claude's capability regardless of prompt quality",
                 ],
@@ -636,48 +641,51 @@ broken.
     },
     5: {
         "concept": """
-**Beyond Claude chat: Cowork, Code, Design, and extended capabilities**
+**What Claude can do beyond answering questions**
 
-Claude is one tool in a larger ecosystem. Understanding which surface to use for which job, and when to layer in other capabilities, determines how much value staff actually extract from the platform.
+Knowing what Claude can do helps you ask for the right thing. You do not have to choose a product first. For most work, you start in the same place and describe the result you want.
 
-**The four primary Claude surfaces**
+**One Claude for most work**
 
-**Claude chat** is for thinking and drafting. Use it when the task is cognitive: analyzing a document, drafting a brief, developing a strategy, working through a problem. Chat is interactive. You exchange messages, refine, and iterate. Nothing runs autonomously.
+**Ask a question.** Use Claude to think through a problem, analyze a document, draft a brief, or develop a strategy. You go back and forth until the result is right.
 
-**Cowork** *(Track 6)* is for acting. Use it when the task involves operating on local files autonomously, such as renaming a folder of documents, converting files, synthesizing a report from scattered local notes, or running a scheduled weekly digest. Cowork reads and writes files on your machine. You define the task and it executes without requiring you to stay in the loop for each step.
+**Hand off a task** *(Track 6)*. Ask for a finished result, such as a deck built from six reports or a weekly digest. Claude plans the steps, does the work, and returns the result. This used to be a separate mode called Cowork.
 
-**Claude Code** *(Track 7)* is for building. Use it when the task involves writing, running, or modifying code. Claude Code has direct access to your project's file system, reads and edits source files, runs tests, and proposes code changes as diffs you review and approve. Track 7 is intended for engineering staff.
-
-**Claude Design** is for visual creation. Launched in April 2026, Claude Design lets you go from a text description to a prototype, pitch deck, one-pager, or interactive design through conversation. Product managers can sketch feature flows and user journeys as interactive wireframes, then pass the output directly to Claude Code for implementation without a separate design handoff. Designers can rapidly generate a wide range of visual directions to explore, or turn static mockups into shareable interactive prototypes without going through code review. Teams can also onboard Claude Design with their existing codebase and design files so every output automatically uses the right colors, typography, and components. Finished work exports as PDF, PPTX, standalone HTML, or sends directly to Canva for further editing. Claude Design has its own usage tracking separate from your standard chat allocation. For Enterprise users, the feature is off by default and must be enabled by an administrator in organization settings.
+**Create something to share** *(Track 4)*. Claude can build documents, slides, designs, spreadsheets, and interactive pages. Claude Design is now part of Claude, along with templates for documents and slides. Some templates are in beta, and your Claude admin controls which ones you see.
 
 [[CLAUDE_DESIGN_IMAGE]]
 
-**Extended capabilities within Claude chat**
+*Claude Design as it looked at launch in April 2026.*
 
-**Research** *(Track 4, Lesson 6)* browses multiple web sources and compiles a structured research report. Use it when you need a landscape assessment, policy survey, or competitive overview. Research is the most token-intensive option.
+**Claude Code, for work that lives in a folder**
 
-**Connectors** *(Track 5, Lesson 1)* link Claude to the tools your team already uses. With the HubSpot connector active, Claude can pull deal notes directly from your CRM. Connectors stay active in a conversation until you disable them.
+**Claude Code** *(Track 7)* works inside a folder of files. It can write and run code to process many files, build a small tool, or create a prototype. Engineers use it to change software. People in policy, product, marketing, and operations can use it too. Track 7 is written for every role, and Track 9 covers engineering practice.
 
-**Plugins** *(Track 5, Lesson 2)* extend what Claude can do within a session with domain-specific defaults. The Data plugin enables executing queries and rendering charts. The Legal plugin adds document review reasoning for regulatory work. The Sales plugin adds pipeline reasoning and outreach generation patterns.
+**Ways to extend Claude**
+
+**Research** *(Track 4, Lesson 6)* reads many sources and compiles a cited report. Use it for a landscape assessment, policy survey, or competitive overview.
+
+**Connectors** *(Track 5, Lesson 1)* link Claude to the tools your team uses, such as Google Drive, Slack, and Salesforce.
+
+**Skills** *(Track 4, Lesson 3)* teach Claude how to do a specific kind of work the same way each time.
+
+**Plugins** *(Track 5, Lesson 2)* bundle skills and connectors for a role.
 
 **The cost principle**
 
-Every capability layer adds to your usage allocation. A focused prompt alone is lightest. Connectors add retrieval overhead. Plugins add domain tooling. Research is the most intensive. Claude Design draws from its own separate allocation. For staff who hit usage limits frequently, simplifying the tool stack is the most direct fix.
+Longer work uses more of your allocation. A short question uses the least. Research and multi-step tasks use the most. If you reach your limits often, group related work into one task, choose a lighter model, and turn off connectors you do not need.
 """,
         "quiz": [
             {
-                "question": (
-                    "What is the correct mental model for choosing between Claude chat, "
-                    "Cowork, and Claude Code?"
-                ),
+                "question": "What is the best way to decide how to start a piece of work?",
                 "options": [
-                    "They are interchangeable — use whichever surface you are most comfortable with",
-                    "Chat is for thinking and drafting, Cowork is for acting autonomously on files, web pages, and scheduled tasks, Claude Code is for building and modifying code in a project codebase",
-                    "Cowork handles everything Claude chat does plus autonomous execution, so install it and use it exclusively once you have the desktop app",
-                    "Claude Code is the most capable surface and should be the default choice for any complex task, including document work and research",
+                    "Choose between chat and Cowork first, then write your request",
+                    "Describe the result in Claude, and use Claude Code when work belongs in a folder you will reuse",
+                    "Start every project in Claude Code, because it is the most capable tool and can do everything the others do",
+                    "Use Claude for writing only, and use other tools for everything else",
                 ],
                 "correct_index": 1,
-                "hint": "Each surface is designed for a different job: cognitive work, autonomous file operations, and code.",
+                "hint": "Most work starts in one place. What kind of work needs a folder of its own?",
             },
             {
                 "question": (
@@ -689,8 +697,8 @@ Every capability layer adds to your usage allocation. A focused prompt alone is 
                 "options": [
                     "A standard conversation with Haiku",
                     "A Claude Project with relevant market research documents uploaded",
-                    "Research mode, which browses multiple sources and compiles structured findings",
-                    "Cowork pointed at a local folder of past competitor reports",
+                    "Research, which reads many sources and compiles cited findings",
+                    "A task that reads only a local folder of past competitor reports",
                 ],
                 "correct_index": 2,
                 "hint": "This requires synthesizing information from many external sources. Which capability is designed for that?",
@@ -705,7 +713,7 @@ Every capability layer adds to your usage allocation. A focused prompt alone is 
                     "Upload a HubSpot export to a Project knowledge file before each conversation",
                     "The HubSpot connector active so Claude can retrieve deal notes directly during the conversation",
                     "Switch to Opus, which has access to more external data sources",
-                    "A Cowork task that downloads HubSpot notes to a local folder first",
+                    "A scheduled task that downloads HubSpot notes to a local folder first",
                 ],
                 "correct_index": 1,
                 "hint": "The feature that creates a live bridge between Claude and external services during a conversation.",

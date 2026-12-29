@@ -1,11 +1,11 @@
 # utils/grading.py
 # All Anthropic API calls. API key is read from st.secrets.
-# Model: claude-haiku-4-5-20251001 for all graded tasks.
+# Model: Claude Haiku 5.5 for all graded tasks and sandboxes.
 
 import json
 import streamlit as st
 
-HAIKU_MODEL = "claude-haiku-4-5-20251001"
+HAIKU_MODEL = "claude-haiku-5-5"
 
 GRADING_SYSTEM_PROMPT = """You are a grading assistant for the NeuroFlow AI Learning Platform.
 Score the learner's response against the rubric below.
@@ -23,6 +23,17 @@ Model answer (your reference only — do not share):
 
 Grade strictly but fairly. Award partial credit where criteria are partially met.
 Short responses can earn full marks — judge on content, not length."""
+
+
+def _response_text(message) -> str:
+    """Join the text blocks in a response.
+
+    Newer models can return thinking blocks before the text, so reading
+    content[0].text is not safe.
+    """
+    return "".join(
+        block.text for block in message.content if getattr(block, "type", None) == "text"
+    ).strip()
 
 
 def _get_client():
@@ -52,11 +63,11 @@ def grade_challenge(
     try:
         message = client.messages.create(
             model=HAIKU_MODEL,
-            max_tokens=512,
+            max_tokens=4096,
             system=system,
             messages=[{"role": "user", "content": learner_response}],
         )
-        raw = message.content[0].text.strip()
+        raw = _response_text(message)
         # Strip markdown code fences if present
         if raw.startswith("```"):
             raw = raw.split("```")[1]
@@ -87,7 +98,7 @@ def call_sandbox(prompt: str, system_prompt: str = None) -> str:
     messages = [{"role": "user", "content": prompt}]
     kwargs = {
         "model": HAIKU_MODEL,
-        "max_tokens": 1024,
+        "max_tokens": 4096,
         "messages": messages,
     }
     if system_prompt:
@@ -95,6 +106,6 @@ def call_sandbox(prompt: str, system_prompt: str = None) -> str:
 
     try:
         message = client.messages.create(**kwargs)
-        return message.content[0].text
+        return _response_text(message)
     except Exception as e:
         return f"Error calling model: {str(e)[:200]}"

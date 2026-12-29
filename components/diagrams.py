@@ -11,7 +11,7 @@ DIAGRAMS = {}
 DIAGRAMS["context_window"] = """
 <svg width="100%" viewBox="0 0 680 300" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Context window: what Claude sees</title>
-<desc>The 200,000-token context window showing four content types stacked inside — system prompt, uploaded documents, your messages, and Claude's responses — with older content shown above falling out of context.</desc>
+<desc>The context window showing four content types stacked inside — system prompt, uploaded documents, your messages, and Claude's responses — with older content shown above being summarized.</desc>
 <defs>
   <marker id="arrw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
     <path d="M2 1L8 5L2 9" fill="none" stroke="#BDBDBD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -19,7 +19,7 @@ DIAGRAMS["context_window"] = """
   <clipPath id="win"><rect x="50" y="60" width="445" height="210" rx="8"/></clipPath>
 </defs>
 <rect x="50" y="12" width="445" height="36" rx="4" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="0.5" stroke-dasharray="4 3"/>
-<text x="272" y="30" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="10" fill="#616161">Older messages — dropped when context overflows</text>
+<text x="272" y="30" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="10" fill="#616161">Older messages are summarized when the window fills</text>
 <line x1="272" y1="48" x2="272" y2="58" stroke="#BDBDBD" stroke-width="1" marker-end="url(#arrw)"/>
 <rect x="50" y="60" width="445" height="40" clip-path="url(#win)" fill="#E8E9F7"/>
 <rect x="50" y="100" width="445" height="60" clip-path="url(#win)" fill="#EBF3FA"/>
@@ -35,10 +35,10 @@ DIAGRAMS["context_window"] = """
 <text x="70" y="242" dominant-baseline="central" font-family="sans-serif" font-size="11" font-weight="500" fill="#2A6E68">Claude's responses</text>
 <text x="485" y="242" text-anchor="end" dominant-baseline="central" font-family="sans-serif" font-size="10" fill="#757575">grows over time</text>
 <path d="M512 60 L522 60 L522 270 L512 270" fill="none" stroke="#161BAA" stroke-width="0.8"/>
-<text x="528" y="155" dominant-baseline="central" font-family="sans-serif" font-size="10" font-weight="500" fill="#161BAA">200K</text>
-<text x="528" y="169" dominant-baseline="central" font-family="sans-serif" font-size="10" fill="#161BAA">token</text>
-<text x="528" y="182" dominant-baseline="central" font-family="sans-serif" font-size="10" fill="#161BAA">limit</text>
-<text x="272" y="291" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#757575">Every message, document, and response counts — start a new conversation when context grows very long</text>
+<text x="528" y="155" dominant-baseline="central" font-family="sans-serif" font-size="10" font-weight="500" fill="#161BAA">Size varies</text>
+<text x="528" y="169" dominant-baseline="central" font-family="sans-serif" font-size="10" fill="#161BAA">by model, up to</text>
+<text x="528" y="182" dominant-baseline="central" font-family="sans-serif" font-size="10" fill="#161BAA">1 million tokens</text>
+<text x="272" y="291" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#757575">Every message, document, and response counts. Start fresh when a conversation grows very long</text>
 </svg>
 """
 
@@ -94,35 +94,36 @@ DIAGRAMS["rtcfc"] = """
 # ---------------------------------------------------------------------------
 DIAGRAMS["connector_ecosystem"] = """
 <svg width="100%" viewBox="0 0 680 360" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>NeuroFlow's active MCP connections</title>
-<desc>Hub and spoke: Claude Teams at center connected to Slack, Google Drive, HubSpot, Atlassian, Asana, Gmail, and Google Calendar via MCP.</desc>
-<text x="340" y="22" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="500" fill="#161BAA">NeuroFlow's active MCP connections</text>
-<line x1="340" y1="192" x2="340" y2="83" stroke="#2EA799" stroke-width="0.8"/>
-<line x1="340" y1="192" x2="442" y2="114" stroke="#2EA799" stroke-width="0.8"/>
-<line x1="340" y1="192" x2="467" y2="222" stroke="#2EA799" stroke-width="0.8"/>
-<line x1="340" y1="192" x2="397" y2="298" stroke="#2EA799" stroke-width="0.8"/>
-<line x1="340" y1="192" x2="284" y2="298" stroke="#2EA799" stroke-width="0.8"/>
-<line x1="340" y1="192" x2="214" y2="222" stroke="#2EA799" stroke-width="0.8"/>
-<line x1="340" y1="192" x2="239" y2="114" stroke="#2EA799" stroke-width="0.8"/>
-<circle cx="340" cy="192" r="42" fill="#161BAA"/>
-<text x="340" y="192" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="13" font-weight="500" fill="#FFFFFF">Claude</text>
-<rect x="299" y="47" width="82" height="36" rx="4" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.5"/>
-<text x="340" y="65" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="11" font-weight="500" fill="#1A6860">Slack</text>
-<rect x="401" y="92" width="82" height="44" rx="4" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.5"/>
-<text x="442" y="109" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="500" fill="#1A6860">Google</text>
-<text x="442" y="124" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="500" fill="#1A6860">Drive</text>
-<rect x="426" y="204" width="82" height="36" rx="4" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.5"/>
-<text x="467" y="222" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="11" font-weight="500" fill="#1A6860">HubSpot</text>
-<rect x="356" y="280" width="82" height="36" rx="4" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.5"/>
-<text x="397" y="298" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="11" font-weight="500" fill="#1A6860">Atlassian</text>
-<rect x="243" y="280" width="82" height="36" rx="4" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.5"/>
-<text x="284" y="298" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="11" font-weight="500" fill="#1A6860">Asana</text>
-<rect x="172" y="204" width="82" height="36" rx="4" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.5"/>
-<text x="213" y="222" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="11" font-weight="500" fill="#1A6860">Gmail</text>
-<rect x="198" y="92" width="82" height="44" rx="4" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.5"/>
-<text x="239" y="109" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="500" fill="#1A6860">Google</text>
-<text x="239" y="124" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="500" fill="#1A6860">Calendar</text>
-<text x="340" y="350" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#757575">All connections support read and write — enable only what your task requires</text>
+<title>Examples of connectors NeuroFlow teams use</title>
+<desc>Claude at the center, linked to Slack, Google Drive, Salesforce, HubSpot, Atlassian, Asana, Gmail, and Google Calendar.</desc>
+<text x="340" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#161BAA">Examples of connectors NeuroFlow teams use</text>
+<line x1="340" y1="186" x2="340" y2="64" stroke="#2EA799" stroke-width="1"/>
+<line x1="340" y1="186" x2="474" y2="100" stroke="#2EA799" stroke-width="1"/>
+<line x1="340" y1="186" x2="530" y2="186" stroke="#2EA799" stroke-width="1"/>
+<line x1="340" y1="186" x2="474" y2="272" stroke="#2EA799" stroke-width="1"/>
+<line x1="340" y1="186" x2="340" y2="308" stroke="#2EA799" stroke-width="1"/>
+<line x1="340" y1="186" x2="206" y2="272" stroke="#2EA799" stroke-width="1"/>
+<line x1="340" y1="186" x2="150" y2="186" stroke="#2EA799" stroke-width="1"/>
+<line x1="340" y1="186" x2="206" y2="100" stroke="#2EA799" stroke-width="1"/>
+<circle cx="340" cy="186" r="40" fill="#161BAA"/>
+<text x="340" y="191" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Claude</text>
+<rect x="286" y="46" width="108" height="36" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
+<text x="340" y="68" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">Slack</text>
+<rect x="420" y="82" width="108" height="36" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
+<text x="474" y="104" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">Google Drive</text>
+<rect x="476" y="168" width="108" height="36" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
+<text x="530" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">Salesforce</text>
+<rect x="420" y="254" width="108" height="36" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
+<text x="474" y="276" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">HubSpot</text>
+<rect x="286" y="290" width="108" height="36" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
+<text x="340" y="312" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">Atlassian</text>
+<rect x="152" y="254" width="108" height="36" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
+<text x="206" y="276" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">Asana</text>
+<rect x="96" y="168" width="108" height="36" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
+<text x="150" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">Gmail</text>
+<rect x="152" y="82" width="108" height="36" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
+<text x="206" y="104" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">Calendar</text>
+<text x="340" y="350" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="400" fill="#616161">Many connectors can read and change data. Turn on only what the task needs</text>
 </svg>
 """
 
@@ -132,7 +133,7 @@ DIAGRAMS["connector_ecosystem"] = """
 DIAGRAMS["project_structure"] = """
 <svg width="100%" viewBox="0 0 680 235" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Claude Code project structure</title>
-<desc>Annotated directory tree showing CLAUDE.md, .claude/ with settings.json and commands/, and .mcp.json.</desc>
+<desc>Annotated directory tree showing CLAUDE.md, .claude/ with settings.json and skills/, and .mcp.json.</desc>
 <line x1="60" y1="50" x2="60" y2="193" stroke="#BDBDBD" stroke-width="0.8"/>
 <line x1="60" y1="72" x2="78" y2="72" stroke="#BDBDBD" stroke-width="0.8"/>
 <line x1="60" y1="104" x2="78" y2="104" stroke="#BDBDBD" stroke-width="0.8"/>
@@ -145,7 +146,7 @@ DIAGRAMS["project_structure"] = """
 <text x="82" y="72" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="500" fill="#161BAA">CLAUDE.md</text>
 <text x="82" y="104" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="500" fill="#478FCC">.claude/</text>
 <text x="104" y="136" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="500" fill="#2EA799">settings.json</text>
-<text x="104" y="168" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="500" fill="#4CB8AC">commands/</text>
+<text x="104" y="168" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="500" fill="#4CB8AC">skills/</text>
 <text x="82" y="200" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="500" fill="#2EA799">.mcp.json</text>
 <rect x="250" y="59" width="400" height="26" rx="4" fill="#E8E9F7"/>
 <rect x="250" y="59" width="4" height="26" rx="2" fill="#161BAA"/>
@@ -158,7 +159,7 @@ DIAGRAMS["project_structure"] = """
 <text x="262" y="136" dominant-baseline="central" font-family="sans-serif" font-size="11" fill="#1A6860">Controls which tools Claude can use in this project</text>
 <rect x="250" y="155" width="400" height="26" rx="4" fill="#E7F6F5"/>
 <rect x="250" y="155" width="4" height="26" rx="2" fill="#4CB8AC"/>
-<text x="262" y="168" dominant-baseline="central" font-family="sans-serif" font-size="11" fill="#2A6E68">Custom slash commands — /review, /test, /deploy, etc.</text>
+<text x="262" y="168" dominant-baseline="central" font-family="sans-serif" font-size="11" fill="#2A6E68">Reusable skills your team starts with a slash command</text>
 <rect x="250" y="187" width="400" height="26" rx="4" fill="#E4F5F3"/>
 <rect x="250" y="187" width="4" height="26" rx="2" fill="#2EA799"/>
 <text x="262" y="200" dominant-baseline="central" font-family="sans-serif" font-size="11" fill="#1A6860">Project-scoped MCP server config — shared via git</text>
@@ -200,7 +201,7 @@ DIAGRAMS["agent_loop"] = """
 <rect x="240" y="240" width="200" height="44" rx="6" fill="#EBF3FA" stroke="#478FCC" stroke-width="0.5"/>
 <text x="340" y="262" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="500" fill="#2A5C8A">Process result</text>
 <rect x="240" y="310" width="200" height="44" rx="6" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="0.5"/>
-<text x="340" y="332" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="500" fill="#757575">Stop condition?</text>
+<text x="340" y="332" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="500" fill="#757575">Finished?</text>
 <rect x="462" y="170" width="148" height="44" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.5"/>
 <text x="536" y="188" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1A6860">External</text>
 <text x="536" y="203" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#1A6860">tool / MCP</text>
@@ -510,7 +511,7 @@ DIAGRAMS["decision_tree"] = r"""
     <div class="card-body">
       <div class="body-headline">You repeat this type of task often</div>
       <div class="divider"></div>
-      <div class="description">Activate a skill in any chat. Claude applies your standards to that task type without you explaining them again.</div>
+      <div class="description">Turn on a skill and use it in any conversation. Claude applies your standards to that task type without you explaining them again.</div>
       <div class="divider"></div>
       <div class="examples">Slide templates, contract review, RFP review and setup</div>
     </div>
@@ -520,12 +521,12 @@ DIAGRAMS["decision_tree"] = r"""
   <div class="card card-plugin">
     <div class="card-header">
       <div class="label">Plugin</div>
-      <div class="headline">Need to automate?</div>
+      <div class="headline">Need one setup for a team?</div>
     </div>
     <div class="card-body">
-      <div class="body-headline">Claude runs the whole job in Cowork</div>
+      <div class="body-headline">Skills and connectors, packaged</div>
       <div class="divider"></div>
-      <div class="description">Claude executes a multi-step automated process on its own in Cowork. Use a plugin even when external tools are involved — if the task runs automatically across multiple steps, plugin wins over connector alone. Your team installs it once and it works the same way every time.</div>
+      <div class="description">A plugin bundles the skills and connectors a role needs. Everyone installs the same package, so the work starts from the same setup.</div>
       <div class="divider"></div>
       <div class="examples">Sales process, Legal review, Finance reporting</div>
     </div>
@@ -534,13 +535,13 @@ DIAGRAMS["decision_tree"] = r"""
   <!-- Combo -->
   <div class="card card-combo">
     <div class="card-header">
-      <div class="label">Connector + Skill or Plugin</div>
+      <div class="label">Connector + Skill</div>
       <div class="headline">Need both?</div>
     </div>
     <div class="card-body">
       <div class="body-headline">You need data from outside and Claude to act on it</div>
       <div class="divider"></div>
-      <div class="description">Pull data from one or more external tools and apply a skill or plugin to work with it. If the task stops at retrieving and analyzing information, this is your lane. If it also needs to run automatically on a schedule, move to Plugin.</div>
+      <div class="description">The connector reaches the data. The skill tells Claude how your team works with it. To repeat the work automatically, add a schedule.</div>
       <div class="divider"></div>
       <div class="examples">Drive files + analysis template, CRM data + sales workflow</div>
     </div>
@@ -669,51 +670,46 @@ Also experiencing <span class="tag">poor sleep</span> and <span class="tag">fati
 # Lesson 2.3 — Model comparison: Haiku, Sonnet, Opus
 # ---------------------------------------------------------------------------
 DIAGRAMS["model_comparison"] = """
-<svg width="100%" viewBox="0 0 680 285" role="img" xmlns="http://www.w3.org/2000/svg">
+<svg width="100%" viewBox="0 0 680 250" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Choosing the right Claude model</title>
-<desc>Three-column card comparison of Haiku, Sonnet, and Opus with task examples and allocation guidance</desc>
-<rect x="14" y="14" width="200" height="252" rx="8" fill="#EBF3FA" stroke="#478FCC" stroke-width="0.8"/>
-<rect x="14" y="14" width="200" height="42" rx="8" fill="#478FCC"/>
-<rect x="14" y="42" width="200" height="14" fill="#478FCC"/>
-<text x="114" y="38" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Haiku</text>
-<text x="114" y="72" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="10" fill="#2A5C8A" font-weight="600">FASTEST · LOWEST COST</text>
-<line x1="30" y1="83" x2="198" y2="83" stroke="#B5D4F4" stroke-width="0.5"/>
-<text x="28" y="100" font-family="sans-serif" font-size="10" fill="#212121">· Summarizing short documents</text>
-<text x="28" y="117" font-family="sans-serif" font-size="10" fill="#212121">· Answering specific questions</text>
-<text x="28" y="134" font-family="sans-serif" font-size="10" fill="#212121">· Grammar and spelling checks</text>
-<text x="28" y="151" font-family="sans-serif" font-size="10" fill="#212121">· Simple rewrites and edits</text>
-<text x="28" y="168" font-family="sans-serif" font-size="10" fill="#212121">· Quick lookups and definitions</text>
-<rect x="28" y="220" width="172" height="30" rx="4" fill="#D4E8F8" stroke="#478FCC" stroke-width="0.5"/>
-<text x="114" y="235" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="10" fill="#2A5C8A" font-weight="600">Use when speed matters most</text>
-<rect x="240" y="14" width="200" height="252" rx="8" fill="#E8E9F7" stroke="#161BAA" stroke-width="0.8"/>
-<rect x="240" y="14" width="200" height="42" rx="8" fill="#161BAA"/>
-<rect x="240" y="42" width="200" height="14" fill="#161BAA"/>
-<text x="340" y="35" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Sonnet</text>
-<text x="340" y="50" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="9" fill="#AAB4F0">DEFAULT FOR MOST WORK</text>
-<text x="340" y="72" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="10" fill="#2A3A8A" font-weight="600">BALANCED · RECOMMENDED</text>
-<line x1="256" y1="83" x2="424" y2="83" stroke="#C0C4E8" stroke-width="0.5"/>
-<text x="254" y="100" font-family="sans-serif" font-size="10" fill="#212121">· Document analysis and synthesis</text>
-<text x="254" y="117" font-family="sans-serif" font-size="10" fill="#212121">· Structured writing and drafting</text>
-<text x="254" y="134" font-family="sans-serif" font-size="10" fill="#212121">· Multi-step research tasks</text>
-<text x="254" y="151" font-family="sans-serif" font-size="10" fill="#212121">· RFP and brief preparation</text>
-<text x="254" y="168" font-family="sans-serif" font-size="10" fill="#212121">· Instruction-following reliably</text>
-<rect x="254" y="220" width="172" height="30" rx="4" fill="#D0D3F0" stroke="#161BAA" stroke-width="0.5"/>
-<text x="340" y="235" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="10" fill="#161BAA" font-weight="600">Use for most daily work</text>
-<rect x="466" y="14" width="200" height="252" rx="8" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
-<rect x="466" y="14" width="200" height="42" rx="8" fill="#2EA799"/>
-<rect x="466" y="42" width="200" height="14" fill="#2EA799"/>
-<text x="566" y="38" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Opus</text>
-<text x="566" y="72" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="10" fill="#0F6E56" font-weight="600">MOST CAPABLE · HIGHEST COST</text>
-<line x1="482" y1="83" x2="650" y2="83" stroke="#9ED5D0" stroke-width="0.5"/>
-<text x="480" y="100" font-family="sans-serif" font-size="10" fill="#212121">· Complex multi-document reasoning</text>
-<text x="480" y="117" font-family="sans-serif" font-size="10" fill="#212121">· Nuanced policy and clinical work</text>
-<text x="480" y="134" font-family="sans-serif" font-size="10" fill="#212121">· Competing considerations / tradeoffs</text>
-<text x="480" y="151" font-family="sans-serif" font-size="10" fill="#212121">· Lengthy regulatory analysis</text>
-<text x="480" y="168" font-family="sans-serif" font-size="10" fill="#212121">· When first-attempt quality matters</text>
-<rect x="480" y="220" width="172" height="30" rx="4" fill="#B8E8E3" stroke="#2EA799" stroke-width="0.5"/>
-<text x="566" y="228" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="10" fill="#0F6E56" font-weight="600">Use when judgment quality</text>
-<text x="566" y="242" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="10" fill="#0F6E56" font-weight="600">matters most</text>
-<text x="340" y="278" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#757575">Use the lightest model that reliably handles the task — Opus for a grammar check wastes allocation</text>
+<desc>Four columns compare Haiku, Sonnet, Opus, and Fable by speed, example tasks, and allocation use.</desc>
+<rect x="10" y="10" width="158" height="196" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="0.8"/>
+<rect x="10" y="10" width="158" height="50" rx="6" fill="#4CB6AC" stroke="none" stroke-width="0.8"/>
+<text x="89" y="33" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Haiku</text>
+<text x="89" y="50" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="400" fill="#FFFFFF">Fastest</text>
+<text x="89" y="86" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Grammar checks</text>
+<text x="89" y="110" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Short summaries</text>
+<text x="89" y="134" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Simple questions</text>
+<line x1="26" y1="152" x2="152" y2="152" stroke="#E0E0E0"/>
+<text x="89" y="180" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#161BAA">Least allocation</text>
+<rect x="176" y="10" width="158" height="196" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="0.8"/>
+<rect x="176" y="10" width="158" height="50" rx="6" fill="#478FCC" stroke="none" stroke-width="0.8"/>
+<text x="255" y="33" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Sonnet</text>
+<text x="255" y="50" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="400" fill="#FFFFFF">Daily work</text>
+<text x="255" y="86" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Document analysis</text>
+<text x="255" y="110" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Structured writing</text>
+<text x="255" y="134" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Multi-step tasks</text>
+<line x1="192" y1="152" x2="318" y2="152" stroke="#E0E0E0"/>
+<text x="255" y="180" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#161BAA">Moderate allocation</text>
+<rect x="342" y="10" width="158" height="196" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="0.8"/>
+<rect x="342" y="10" width="158" height="50" rx="6" fill="#2E4799" stroke="none" stroke-width="0.8"/>
+<text x="421" y="33" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Opus</text>
+<text x="421" y="50" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="400" fill="#FFFFFF">Complex work</text>
+<text x="421" y="86" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Competing priorities</text>
+<text x="421" y="110" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Long documents</text>
+<text x="421" y="134" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Policy and clinical work</text>
+<line x1="358" y1="152" x2="484" y2="152" stroke="#E0E0E0"/>
+<text x="421" y="180" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#161BAA">More allocation</text>
+<rect x="508" y="10" width="158" height="196" rx="6" fill="#FFFFFF" stroke="#D0D5DD" stroke-width="0.8"/>
+<rect x="508" y="10" width="158" height="50" rx="6" fill="#161B4A" stroke="none" stroke-width="0.8"/>
+<text x="587" y="33" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">Fable</text>
+<text x="587" y="50" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="400" fill="#FFFFFF">Hardest problems</text>
+<text x="587" y="86" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">When Opus falls short</text>
+<text x="587" y="110" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Long, difficult projects</text>
+<text x="587" y="134" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Deep reasoning</text>
+<line x1="524" y1="152" x2="650" y2="152" stroke="#E0E0E0"/>
+<text x="587" y="180" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#161BAA">Most allocation</text>
+<text x="340" y="234" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#616161">Use the lightest model that reliably handles the task</text>
 </svg>
 """
 
@@ -1509,7 +1505,7 @@ DIAGRAMS["choosing_tool_cards"] = """<!DOCTYPE html>
     <h1>Choosing the Right Tool</h1>
     <div class="framing">
       <strong>Web Search</strong> and <strong>Research</strong> go outside the conversation to find information you do not have yet.
-      <strong>Adaptive Thinking</strong> stays inside the conversation and reasons more carefully through information you have already provided.
+      <strong>Higher effort</strong> stays inside the conversation and reasons more carefully through information you have already provided.
       The right choice depends on whether your challenge is <em>finding</em> information or <em>thinking through</em> it.
       <br><br>
       Click any card to learn more.
@@ -1547,7 +1543,7 @@ DIAGRAMS["choosing_tool_cards"] = """<!DOCTYPE html>
           <div class="card-back-scroll">
             <div class="back-section">
               <div class="back-section-label">What it does</div>
-              <p>Retrieves current information from the internet during a standard conversation. Claude searches and brings findings back into your chat. Enable it via the plus button menu and tell Claude explicitly to search.</p>
+              <p>Retrieves current information from the internet during a standard conversation. Claude searches and brings findings back into your chat. Claude decides when to search, so say "search the web" when you need current information.</p>
             </div>
             <div class="back-section">
               <div class="back-section-label">Use this when</div>
@@ -1661,7 +1657,7 @@ DIAGRAMS["choosing_tool_cards"] = """<!DOCTYPE html>
             </div>
             <div class="card-front-content">
               <div class="card-label">Feature 03</div>
-              <div class="card-title">Adaptive Thinking</div>
+              <div class="card-title">Higher effort</div>
               <div class="card-tagline">You already have the content. Claude reasons through it more carefully before responding. No external search. No new information.</div>
             </div>
           </div>
@@ -1676,12 +1672,12 @@ DIAGRAMS["choosing_tool_cards"] = """<!DOCTYPE html>
         <div class="card-back">
           <div class="back-header">
             <div class="back-dot"></div>
-            <div class="back-title">Adaptive Thinking</div>
+            <div class="back-title">Higher effort</div>
           </div>
           <div class="card-back-scroll">
             <div class="back-section">
               <div class="back-section-label">What it does</div>
-              <p>Lets Claude reason more carefully through information already in the conversation. It does not search the web or retrieve anything external. Toggle it under the model selector. Enabling it starts a new chat.</p>
+              <p>Lets Claude reason more carefully through information already in the conversation. It does not add new information. Click the model name next to the send button, then choose Effort.</p>
             </div>
             <div class="back-section">
               <div class="back-section-label">Use this when</div>
@@ -1799,7 +1795,7 @@ DIAGRAMS["plugin_ui_diagram"] = r"""
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cowork Plugin Interface</title>
+<title>Plugin interface</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
 
@@ -2071,9 +2067,9 @@ DIAGRAMS["plugin_ui_diagram"] = r"""
 <body>
 <div class="wrapper">
 
-  <div class="lesson-label">Cowork Interface Guide</div>
-  <div class="lesson-title">Finding and using plugins in Cowork</div>
-  <div class="lesson-sub">Claude Desktop app · Cowork tab · macOS and Windows</div>
+  <div class="lesson-label">Plugins Guide</div>
+  <div class="lesson-title">Finding and using plugins</div>
+  <div class="lesson-sub">Customize menu. Your screen may look slightly different.</div>
 
   <div class="window">
 
@@ -2241,7 +2237,7 @@ DIAGRAMS["plugin_ui_diagram"] = r"""
     </div>
     <div class="legend-card">
       <div class="legend-head"><div class="legend-num">3</div><div class="legend-title">Skills and slash commands</div></div>
-      <div class="legend-desc">Each plugin lists its skills as cards with a description and slash command. Type <code>/</code> inside any Cowork task to invoke them, or let Claude call them automatically when relevant.</div>
+      <div class="legend-desc">Each plugin lists its skills as cards with a description and slash command. Type <code>/</code> in any conversation to use one, or let Claude call them automatically when relevant.</div>
     </div>
   </div>
 
@@ -2513,9 +2509,9 @@ DIAGRAMS["metaprompt_cowork"] = r"""
 <body>
 <div class="wrapper">
 
-  <div class="lesson-label">Cowork · Meta-prompting</div>
+  <div class="lesson-label">Tasks · Meta-prompting</div>
   <div class="lesson-title">What meta-prompting does to a task instruction</div>
-  <div class="lesson-sub">Ask Claude to write the Cowork instruction before you run it.</div>
+  <div class="lesson-sub">Ask Claude to write the task instruction before you run it.</div>
 
   <!-- The meta-prompt itself -->
   <div class="prompt-row">
@@ -2523,8 +2519,8 @@ DIAGRAMS["metaprompt_cowork"] = r"""
     <div class="prompt-body">
       <div class="prompt-label">You ask Claude</div>
       <div class="prompt-text">
-        I'm attaching a partner tracking spreadsheet. I want Cowork to review it, find the missing information online, and fill in the gaps.
-        <em>Write me a step-by-step Cowork task instruction that handles this in the right order.</em>
+        I'm attaching a partner tracking spreadsheet. I want Claude to review it, find the missing information online, and fill in the gaps.
+        <em>Write me a step-by-step task instruction that handles this in the right order.</em>
       </div>
       <div class="attach-pill">
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5" stroke="#2E4799" stroke-width="1.2"/><path d="M4 6h4M6 4v4" stroke="#2E4799" stroke-width="1.1" stroke-linecap="round"/></svg>
@@ -2559,7 +2555,7 @@ DIAGRAMS["metaprompt_cowork"] = r"""
           <div class="gap-item">
             <div class="gap-dot"></div>
             <div class="gap-text">
-              Cowork decides the order itself.
+              Claude decides the order itself.
               <div class="gap-question">Does it audit first or start searching?</div>
             </div>
           </div>
@@ -2666,7 +2662,7 @@ DIAGRAMS["metaprompt_cowork"] = r"""
     </div>
     <div class="callout-text">
       <strong>The meta-prompt surfaces decisions before the task runs, not after something goes wrong.</strong>
-      Every unanswered question in a vague instruction becomes a guess Cowork makes on your behalf.
+      Every unanswered question in a vague instruction becomes a guess Claude makes on your behalf.
       Ordering, sourcing rules, ambiguity handling, and output format all need to be explicit
       for a task that touches real data in a live file.
     </div>
@@ -3260,9 +3256,92 @@ DIAGRAMS["when_to_ground"] = r"""
 
 """
 
+# ---------------------------------------------------------------------------
+# Lesson 4.8 — Skills and Projects together
+# ---------------------------------------------------------------------------
+DIAGRAMS["skills_projects"] = """
+<svg width="100%" viewBox="0 0 680 372" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>How a Project combines Skills into a workflow</title>
+<desc>A Project holds context. Its instructions choose and order Skills for research, analysis, writing, quality review, and formatting. The result is a project deliverable.</desc>
+<defs><marker id="spa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9z" fill="#757575"/></marker></defs>
+<rect x="20" y="12" width="640" height="64" rx="6" fill="#161BAA" stroke="none" stroke-width="0.8"/>
+<text x="340" y="40" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="600" fill="#FFFFFF">Project</text>
+<text x="340" y="61" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="400" fill="#FFFFFF">Goals, context, reference files, and conversations</text>
+<line x1="340" y1="76" x2="340" y2="98" stroke="#757575" marker-end="url(#spa)"/>
+<rect x="20" y="102" width="640" height="58" rx="6" fill="#EBF3FA" stroke="#478FCC" stroke-width="0.8"/>
+<text x="340" y="127" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#1F4E79">Project instructions</text>
+<text x="340" y="147" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="400" fill="#1F4E79">Which Skills to use, in what order, and where a person reviews</text>
+<line x1="80" y1="160" x2="80" y2="182" stroke="#757575" marker-end="url(#spa)"/>
+<rect x="20" y="186" width="120" height="82" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
+<text x="80" y="211" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#1A6860">Research</text>
+<text x="80" y="233" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Gather and</text>
+<text x="80" y="249" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">verify evidence</text>
+<line x1="140" y1="227" x2="149" y2="227" stroke="#757575" marker-end="url(#spa)"/>
+<line x1="210" y1="160" x2="210" y2="182" stroke="#757575" marker-end="url(#spa)"/>
+<rect x="150" y="186" width="120" height="82" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
+<text x="210" y="211" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#1A6860">Analysis</text>
+<text x="210" y="233" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Interpret</text>
+<text x="210" y="249" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">the findings</text>
+<line x1="270" y1="227" x2="279" y2="227" stroke="#757575" marker-end="url(#spa)"/>
+<line x1="340" y1="160" x2="340" y2="182" stroke="#757575" marker-end="url(#spa)"/>
+<rect x="280" y="186" width="120" height="82" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
+<text x="340" y="211" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#1A6860">Writing</text>
+<text x="340" y="233" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Develop</text>
+<text x="340" y="249" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">the content</text>
+<line x1="400" y1="227" x2="409" y2="227" stroke="#757575" marker-end="url(#spa)"/>
+<line x1="470" y1="160" x2="470" y2="182" stroke="#757575" marker-end="url(#spa)"/>
+<rect x="410" y="186" width="120" height="82" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
+<text x="470" y="211" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#1A6860">Quality review</text>
+<text x="470" y="233" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Check</text>
+<text x="470" y="249" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">accuracy</text>
+<line x1="530" y1="227" x2="539" y2="227" stroke="#757575" marker-end="url(#spa)"/>
+<line x1="600" y1="160" x2="600" y2="182" stroke="#757575" marker-end="url(#spa)"/>
+<rect x="540" y="186" width="120" height="82" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
+<text x="600" y="211" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#1A6860">Formatting</text>
+<text x="600" y="233" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">Apply</text>
+<text x="600" y="249" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#212121">standards</text>
+<line x1="600" y1="268" x2="600" y2="292" stroke="#757575" marker-end="url(#spa)"/>
+<rect x="20" y="296" width="640" height="56" rx="6" fill="#161B4A" stroke="none" stroke-width="0.8"/>
+<text x="340" y="320" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Finished deliverable</text>
+<text x="340" y="340" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="400" fill="#FFFFFF">Shared context, produced with repeatable methods</text>
+</svg>
+"""
+
+# ---------------------------------------------------------------------------
+# Lesson 10.1 — Salesforce through MCP
+# ---------------------------------------------------------------------------
+DIAGRAMS["salesforce_mcp"] = """
+<svg width="100%" viewBox="0 0 680 190" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>How a Salesforce question travels through MCP</title>
+<desc>You ask Claude. Claude uses the Salesforce Skill to choose fields and rules, calls a tool on the MCP server, and Salesforce returns only records you can access.</desc>
+<defs><marker id="sfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#757575"/></marker></defs>
+<rect x="10" y="24" width="144" height="84" rx="6" fill="#161BAA" stroke="none" stroke-width="0.8"/>
+<text x="82" y="54" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">You</text>
+<text x="82" y="76" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#FFFFFF">Ask a question</text>
+<line x1="156" y1="66" x2="177" y2="66" stroke="#757575" stroke-width="1.4" marker-end="url(#sfa)"/>
+<rect x="180" y="24" width="144" height="84" rx="6" fill="#2E4799" stroke="none" stroke-width="0.8"/>
+<text x="252" y="54" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Claude + Skill</text>
+<text x="252" y="76" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#FFFFFF">Knows which fields</text>
+<text x="252" y="92" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#FFFFFF">and rules to use</text>
+<line x1="326" y1="66" x2="347" y2="66" stroke="#757575" stroke-width="1.4" marker-end="url(#sfa)"/>
+<rect x="350" y="24" width="144" height="84" rx="6" fill="#478FCC" stroke="none" stroke-width="0.8"/>
+<text x="422" y="54" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">MCP server</text>
+<text x="422" y="76" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#FFFFFF">Offers the tools</text>
+<line x1="496" y1="66" x2="517" y2="66" stroke="#757575" stroke-width="1.4" marker-end="url(#sfa)"/>
+<rect x="520" y="24" width="144" height="84" rx="6" fill="#2EA799" stroke="none" stroke-width="0.8"/>
+<text x="592" y="54" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Salesforce</text>
+<text x="592" y="76" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="400" fill="#FFFFFF">Applies your access</text>
+<path d="M592 112 L592 140 L82 140 L82 114" fill="none" stroke="#757575" stroke-width="1.2" marker-end="url(#sfa)"/>
+<text x="340" y="162" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#212121">Only the records and fields that you can see come back</text>
+</svg>
+"""
+
+
 def get_diagram_height(diagram_id: str) -> int:
     heights = {
         "context_window": 320,
+        "skills_projects": 410,
+        "salesforce_mcp": 215,
         "rtcfc": 245,
         "connector_ecosystem": 380,
         "project_structure": 260,
@@ -3272,7 +3351,7 @@ def get_diagram_height(diagram_id: str) -> int:
         "decision_tree": 985,
         "meta_prompting": 290,
         "nlp_clinical": 650,
-        "model_comparison": 300,
+        "model_comparison": 275,
         "hallucination_check": 400,
         "gating": 540,
         "ai_hierarchy": 620,

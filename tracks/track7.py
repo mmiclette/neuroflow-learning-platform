@@ -1,4 +1,5 @@
-# tracks/track7.py — Track 7: Claude Code, 5 lessons (Advanced)
+# tracks/track7.py — Track 7: Claude Code for every team, 5 lessons
+# Written for all staff. Engineering practice lives in Track 9.
 
 import streamlit as st
 from utils.quiz import render_quiz
@@ -7,450 +8,423 @@ from utils.session import is_lesson_complete
 
 TRACK_ID = 7
 
-WEAK_CLAUDE_MD = """# NeuroFlow Assessment Data Service
-
-Python service for processing behavioral health data.
-
-## Stack
-Python, some SQL, AWS
-
-## Rules
-- Write good Python
-- Don't break anything important
-- Tests should pass
-- Be careful with patient data"""
-
 LESSONS = {
     1: {
         "concept": """
-Claude Code is an agentic coding tool. You give it a task in natural language. It reads the
-relevant files in your project, plans the work, proposes changes, and — after your approval —
-executes them.
+Claude Code works inside a folder. You point it at the folder, describe the result you want, and Claude reads the files, writes whatever code the job needs, runs that code, and saves the result. You review what changed.
 
-In Claude chat, Claude reads what you provide and produces a text response. You copy, adapt,
-and implement it yourself. In Claude Code, Claude has direct access to your file system. It
-reads files on its own, generates diffs, and writes changes directly. The review step is a
-diff approval, not a text response.
+The name suggests a tool for engineers. The code is the method, though, and often it is not the product. A policy analyst who asks Claude Code to compare two versions of a rule wants the comparison. Claude may write a short script to produce it. The analyst never has to read that script to check whether the comparison is right.
 
-**How a session works**
+**Why a script beats a long conversation for some work**
 
-Claude reads your CLAUDE.md file at session start. You describe a task. Claude maps the work,
-identifies which files to read, proposes each change before touching anything. You accept or
-reject. When you accept, Claude applies the edit and continues. You can interrupt at any point.
+When you ask Claude to read 60 files in a conversation, Claude reads and summarizes each one, and small inconsistencies creep in. When Claude writes a script to process 60 files, the script applies the same rule to every file. You can run it again next month and get the same treatment.
 
-**Two entry points**
+That gives you three things a conversation does not.
 
-The **desktop app** installs like any native application on macOS or Windows. No Node.js required.
-No terminal setup. It shows diffs inline and lets you preview a running dev server. Product
-members and engineers who do not live in the terminal often start here.
+- **Consistency.** The same rule applies to file 1 and file 60.
+- **Repeatability.** Next month's run takes one sentence.
+- **A record.** The folder holds the inputs, the script, and the output, so a colleague can see how you got the answer.
 
-The **terminal CLI** installs with a shell script and runs from the command line. It is faster for
-engineers who prefer staying in the terminal and supports automation and CI/CD pipelines.
+**When to use Claude and when to use Claude Code**
 
-**When Claude Code creates more work than it saves**
+Claude can already work with files, run code, and build pages in a regular conversation. Start there. Move to Claude Code when the work has outgrown a conversation.
 
-Large, underspecified refactors. "Refactor the data pipeline to be more modular" without a
-specific file list, target pattern, and acceptance criteria will produce a large diff harder
-to review than the change itself. Scope the task first — use Claude chat to think through the
-design, then use Claude Code to execute it.
+| Stay in Claude | Move to Claude Code |
+|---|---|
+| You need one document, analysis, or answer | You need something you will run again |
+| A few files, attached or in a connected app | A folder of many files that belong together |
+| The conversation is the workspace | The folder is the workspace, and work continues over days |
+| The result is text, a deck, or a sheet | The result is a small tool, dashboard, prototype, or script |
 
-Tasks that require domain knowledge not in the codebase. If the correct implementation depends
-on a clinical protocol or business rule that lives outside the repository, Claude will implement
-something plausible rather than correct.
+**What stays the same**
 
-Security-sensitive code. Authentication flows, permission checks, and any code gating access to
-patient data warrant full security review before merge.
+The data policy does not change. No Protected Health Information goes into Claude Code, including inside files that happen to sit in the folder you open. Check the folder before you point Claude at it.
+
+You also still own the output. Claude Code can produce a confident, well-formatted, wrong answer. Lesson 5 covers how to check work you did not write.
 """,
         "quiz": [
             {
                 "question": (
-                    "A NeuroFlow product engineer uses Claude Code to add structured logging to "
-                    "a Python module in the data pipeline. She approves the proposed changes. A "
-                    "product manager uses Claude chat for the same task and gets a code snippet "
-                    "back. What is the fundamental difference in what each person did?"
+                    "A policy analyst uses Claude Code to compare 40 state bill texts against a "
+                    "checklist. Claude writes a script to do it. What does the analyst need to review?"
                 ),
                 "options": [
-                    "Claude Code used a more capable model than Claude chat",
-                    "Claude chat cannot write Python; Claude Code can",
-                    "Claude Code required the engineer to write a prompt; Claude chat did not",
-                    "The engineer's changes were applied directly to the file after approval; the PM received text she would need to paste and implement herself",
+                    "Every line of the script, because she is responsible for the code",
+                    "The comparison itself, by checking a sample of bills against the source text",
+                    "Nothing, because a script cannot make mistakes",
+                    "Only the script's file name and location",
                 ],
-                "correct_index": 3,
-                "hint": "The key distinction is whether changes were applied to actual files or returned as text.",
+                "correct_index": 1,
+                "hint": "The script is the method. What is the product she will rely on?",
             },
             {
-                "question": (
-                    "A NeuroFlow product engineer who has never used a terminal wants to start "
-                    "using Claude Code today. Which entry point is designed for this situation?"
-                ),
+                "question": "Which task is the best reason to move from a Claude conversation to Claude Code?",
                 "options": [
-                    "The terminal CLI, because it gives more control",
-                    "The VS Code extension, because it requires no installation",
-                    "The desktop app, which installs like a native application and requires no terminal or Node.js setup",
-                    "Claude chat, which handles file editing without a separate tool",
+                    "Drafting a 200-word email to a health plan partner that needs to sound friendly and direct",
+                    "Summarizing one attached PDF",
+                    "Combining a folder of monthly exports into one report that you will rebuild every month",
+                    "Asking what a CMS acronym means",
                 ],
                 "correct_index": 2,
-                "hint": "One entry point has zero prerequisites for someone who has never used a terminal.",
+                "hint": "Look for many files plus a job you will repeat.",
             },
             {
                 "question": (
-                    "An engineer on the BHIQ team asks Claude Code to 'refactor the scoring "
-                    "module to be more modular.' The session produces a 400-line diff touching "
-                    "12 files. What went wrong before the session started?"
+                    "A client success manager wants to open a folder of site reports in Claude Code. "
+                    "She thinks one spreadsheet may include patient names. What should she do?"
                 ),
                 "options": [
-                    "The task was underspecified — no file list, target pattern, or acceptance criteria — so Claude filled the gaps with its own judgment, producing a diff harder to review than the change itself",
-                    "The engineer should have used Claude chat instead of Claude Code for this task",
-                    "The context window was too small for a task of this size",
-                    "Claude Code cannot handle refactoring tasks — only feature additions",
+                    "Open the folder and tell Claude to ignore patient names",
+                    "Open the folder, because Claude Code runs on her own computer",
+                    "Rename the spreadsheet so Claude skips it",
+                    "Remove that file from the folder and confirm no PHI remains before opening it",
                 ],
-                "correct_index": 0,
-                "hint": "What information would Claude need to produce a scoped, reviewable diff rather than a sweeping change?",
+                "correct_index": 3,
+                "hint": "An instruction to ignore data does not keep the data out.",
             },
         ],
     },
     2: {
         "concept": """
-Claude Code has two installation paths. Desktop installs in minutes with no prerequisites.
-CLI requires a terminal and a one-line install command.
+Anthropic has published how its own teams use Claude Code, and several of those teams do not write software for a living. Its legal team prototyped a "phone tree" that routes colleagues to the right lawyer. Its growth marketing team built a workflow that reads a spreadsheet of ads, flags the weak performers, and drafts replacements that fit the character limits.
 
-**Desktop app installation**
+<div style="background:#F0F0F2;border-left:3px solid #757575;border-radius:4px;padding:10px 14px;margin:12px 0;font-size:12.5px;color:#3D3D3D;line-height:1.55;"><span style="font-weight:600;color:#212121;">Source.</span> Anthropic, How Anthropic teams use Claude Code, July 2025. claude.com/blog/how-anthropic-teams-use-claude-code</div>
 
-Download from claude.ai. On macOS, open the .dmg and drag Claude to Applications. On Windows,
-run the installer. Sign in with your Anthropic account, then click the **Code** tab. If Code
-prompts you to upgrade, you need an active Pro, Max, Teams, or Enterprise subscription — the
-Code tab does not appear on free accounts.
+The same four patterns fit work at NeuroFlow. The examples below are ideas to try, and none of them requires patient data.
 
-**CLI installation**
+**Pattern 1. Process a folder**
 
-On macOS, Linux, or WSL:
-```bash
-curl -fsSL https://claude.ai/install.sh | bash
-```
+You have many files and one rule to apply to all of them.
 
-On Windows PowerShell:
-```powershell
-irm https://claude.ai/install.ps1 | iex
-```
+- **Policy:** Pull the bill number, sponsor, status, and behavioral health provisions from a folder of bill texts into one tracker.
+- **Clinical content:** Check the reading level of every article in a content library and list the ones above the target.
+- **Marketing:** Combine attendee lists from several conferences, standardize the columns, and remove duplicates.
 
-Start a session:
-```bash
-cd /path/to/your/project
-claude
-```
+**Pattern 2. Build a small tool**
 
-Common CLI setup errors: `command not found: claude` means the PATH was not updated — close
-the terminal and open a new one, or run `source ~/.zshrc`. Login loops mean stale credentials —
-run `claude auth logout` then `claude` again.
+You keep doing the same calculation or lookup by hand.
 
-**Key session commands**
+- **Growth:** A savings calculator that a team member can adjust live during a health plan call.
+- **Finance:** A page that compares two budget versions and highlights every line that moved.
+- **People Ops:** A searchable page of internal policies, built from the documents you already have.
 
-| Command | What it does |
-|---|---|
-| `/init` | Generate a starter CLAUDE.md from your project |
-| `/compact` | Compress conversation history mid-session |
-| `/clear` | Start a completely fresh session |
-| `/rewind` | Select a checkpoint and summarize from that point |
-| `/btw` | Quick question — answer never enters conversation history |
-| `/cost` | Show token usage for current session |
-| `/permissions` | Review and adjust tool permissions |
+**Pattern 3. Prototype an idea**
 
-**Do not enable auto-accept on production codebases** — it removes the diff review step.
-Do not hard-code credentials in any file Claude can read.
+You want people to react to something real instead of a description.
+
+- **Product:** A clickable version of a new screen, filled with made-up data, to test before engineering commits time.
+- **Clinical:** A walkthrough of a proposed assessment workflow, so reviewers can follow each branch.
+
+**Pattern 4. Understand something technical**
+
+You need an answer that lives in files you cannot easily read.
+
+- **Client success:** Ask how a configuration file is set up and what each setting does.
+- **Product:** Ask where a feature lives in a codebase you have access to and what would be affected by a change.
+
+The platform you are using now is an example of Pattern 2. It is a small Python app in a single folder.
+
+**Where to stop**
+
+A prototype is not a product. Before other people depend on something you built, bring it to engineering and information security. That applies to anything shared outside your team, connected to a NeuroFlow system, or shown to a client. A prototype that proves the idea is still valuable, because it gives engineering a working example instead of a written request.
 """,
         "quiz": [
             {
                 "question": (
-                    "A NeuroFlow product engineer downloads the Claude Code desktop app, signs "
-                    "in, opens the Code tab, and sees a prompt to upgrade her subscription. "
-                    "What does this mean?"
+                    "A product manager wants feedback on a new referral screen before engineering "
+                    "starts. Which use of Claude Code fits best?"
                 ),
                 "options": [
-                    "Her Node.js version is too old for the desktop app",
-                    "The desktop app requires a separate license from the terminal CLI",
-                    "The Code tab requires a paid subscription — Pro, Max, Teams, or Enterprise — and her account does not have one",
-                    "She needs to reinstall with administrator permissions",
+                    "Build a clickable prototype with made-up data and collect reactions",
+                    "Edit the production application directly so users can try it",
+                    "Load real patient referrals into a prototype to make it realistic",
+                    "Wait, because only engineers should use Claude Code",
                 ],
-                "correct_index": 2,
-                "hint": "The Code tab is a paid feature — what does that imply about free accounts?",
+                "correct_index": 0,
+                "hint": "The goal is reactions to something real, without real data or production risk.",
             },
             {
                 "question": (
-                    "A NeuroFlow engineer installs the CLI on macOS using the native install "
-                    "script, then runs `claude` and gets `command not found`. What should he "
-                    "try first?"
+                    "A marketing manager has six attendee lists with different column names. She "
+                    "needs one clean list and will get more lists next quarter. Why is Claude Code "
+                    "a good fit?"
                 ),
                 "options": [
-                    "Reinstall using npm instead of the native script",
-                    "Log out of his Anthropic account and log back in",
-                    "Upgrade to Node.js 20",
-                    "Close the terminal and open a new one, or source his shell config file, so the updated PATH takes effect",
+                    "It has access to attendee data from past conferences that Claude does not have",
+                    "It guarantees that the output has no errors",
+                    "It can write a script that applies the same cleanup rules every quarter",
+                    "It removes the need to check for duplicates",
                 ],
-                "correct_index": 3,
-                "hint": "The install script updates PATH — what needs to happen before the shell sees the change?",
+                "correct_index": 2,
+                "hint": "Think about consistency and repeatability.",
             },
             {
                 "question": (
-                    "During a long Claude Code session on the NeuroFlow-Intelligence repo, an "
-                    "engineer wants to ask a quick question about how a function works without "
-                    "adding the exchange to the session's conversation history. Which command "
-                    "does this?"
+                    "You built a savings calculator that your team likes. A colleague wants to send "
+                    "it to a health plan client. What comes first?"
                 ),
                 "options": [
-                    "/clear — which starts a fresh session",
-                    "/compact — which compresses history to free context",
-                    "/btw — which answers in a dismissible overlay that never enters conversation history",
-                    "/rewind — which selects a checkpoint to summarize from",
+                    "Send it, because it contains no PHI",
+                    "Bring it to engineering and information security",
+                    "Ask Claude Code to confirm that it is ready for clients",
+                    "Add a disclaimer and send it",
                 ],
-                "correct_index": 2,
-                "hint": "The command is designed for side questions that should not pollute the session context.",
+                "correct_index": 1,
+                "hint": "What changes when people outside your team depend on something you built?",
             },
         ],
     },
     3: {
         "concept": """
-CLAUDE.md is a plain text file at the root of your project. Claude Code reads it at the start
-of every session. It is the difference between an agent that works correctly in your codebase
-on the first task and one that makes sensible-but-wrong choices you have to reverse.
+You can use Claude Code without a terminal. The Claude desktop app includes it, and your Claude Teams seat covers it.
 
-Write CLAUDE.md like onboarding documentation for a highly capable engineer who knows nothing
-specific about your project. That engineer understands Python, knows common patterns, and
-follows conventions — but has no idea that your pipeline uses psycopg2 instead of SQLAlchemy,
-that `migrations/` should never be touched manually, or that PHI handling must follow the
-patterns in `src/utils/privacy.py`.
+**Open your first session**
 
-**What to include**
+1. Install the Claude desktop app and sign in with your NeuroFlow account.
+2. Click the **Code** tab at the top of the sidebar.
+3. In the row under the prompt box, choose **Local**, then choose the folder you want to work in.
+4. Set the permission mode to **Manual** or **Plan** while you are learning.
+5. Describe what you want.
 
-A project description covering what the system does, what data it processes, and what it
-connects to.
+Screens change often. If a label differs from this lesson, look for the closest match in the same area.
 
-The tech stack in concrete terms — version, key libraries, database, infrastructure. Not
-"we use Python" but "Python 3.11, psycopg2, AWS RDS, pytest."
+**Start with a copy**
 
-Coding conventions that are actually enforced. If you run black with line length 88 and
-require type hints, say so explicitly.
+Make a new folder and copy your files into it. Point Claude Code at the copy. Your originals stay safe while you learn how Claude behaves, and you can delete the folder and start over at any time.
 
-Testing requirements with the exact command and coverage threshold. "Tests should pass"
-is not sufficient. `pytest src/tests/ --cov=src --cov-fail-under=80` is.
+**Choose how much Claude can do alone**
 
-Protected files and directories. List what Claude should not touch without explicit instruction.
+| Mode | What Claude does | Use it when |
+|---|---|---|
+| **Plan** | Reads files and proposes an approach before starting the work | You are unsure of the approach |
+| **Manual** | Asks before it edits a file or runs a command | You are new, or the files matter |
+| **Accept edits** | Edits files without asking | You trust the task and can review afterward |
+| **Auto** | A background check reviews actions and blocks risky ones | You have done this task before and watched it work |
 
-Data handling rules that name specific fields. Any project touching PHI needs explicit rules —
-name the fields that cannot appear in logs, and reference the pattern file.
+**Check the mode before your first message.** Claude Code can start in Auto, which does most work without asking you.
 
-**What not to include:** Aspirational instructions. "Be careful" and "write clean code" do not
-constrain behavior. Instructions without a specific action, file, constraint, or pattern are filler.
+**What you will see**
 
-**Start with `/init`:** Run this at the start of your first Claude Code session in any project.
-Claude analyzes the codebase and generates a starter CLAUDE.md. Add PHI rules, protected
-directories, and constraints Claude cannot infer from code alone.
+In Manual mode, Claude shows each proposed change before making it. Added lines and removed lines appear side by side or marked in color. This view is called a **diff**. You approve or decline each one.
+
+You will also see requests to run commands. You do not need to know the command language. Ask Claude, "What does this command do, and could it change or delete anything outside this folder?" Decline if the answer does not satisfy you.
+
+**A good first task**
+
+Ask for something that only reads.
+
+```
+Look through this folder and tell me what is in it. Group the files
+by type and topic. Do not change, move, or create any files.
+```
+
+You will learn how Claude explores a folder with little risk to your files. Reading still shares the contents with Claude, so confirm that the folder has no PHI first.
+
+**When something goes wrong**
+
+Click stop. Type a correction. If the session has gone badly off track, start a new one with a clearer request. Starting over is normal and usually faster than repairing a confused session.
 """,
-        "challenge": {
-            "setup": WEAK_CLAUDE_MD,
-            "scenario": (
-                "This CLAUDE.md was written quickly for a NeuroFlow Python service.\n\n"
-                "**Task:** In 2–4 sentences, name the four specific problems with this "
-                "CLAUDE.md. You do not need to write a corrected version."
-            ),
-            "rubric": (
-                "Score the response against four criteria (25 points each):\n\n"
-                "1. Identifies the vague/underspecified stack — 'Python, some SQL, AWS' is "
-                "present but unactionable. Claude needs version numbers and specific library "
-                "names to make correct dependency and import choices.\n\n"
-                "2. Identifies at least one unactionable rule — 'Write good Python' or "
-                "'Be careful with patient data' names no specific action, file, or field.\n\n"
-                "3. Identifies missing protected files or directories — the CLAUDE.md names no "
-                "files or directories that Claude should not touch.\n\n"
-                "4. Identifies incomplete testing requirement — 'Tests should pass' has no test "
-                "command and no coverage threshold. Claude cannot run tests without the command."
-            ),
-            "model_answer": (
-                "Four problems: (1) The stack is present but too vague — 'Python, some SQL, AWS' "
-                "gives Claude no version, library names, or tooling information to act on. "
-                "(2) 'Write good Python' is unactionable — it needs a specific formatter, linter, "
-                "and enforced conventions like type hints. (3) 'Be careful with patient data' "
-                "names no specific fields and references no pattern file in the codebase. "
-                "(4) 'Tests should pass' has no test command and no coverage threshold — "
-                "Claude cannot run tests without knowing the exact command."
-            ),
-            "hints": [
-                "'Python, some SQL, AWS' exists but tells Claude nothing it can act on. What does Claude actually need to make correct dependency and import choices?",
-                "Two of the rules cannot be followed literally because they name no specific action, file, or field. Which are they?",
-                "'Don't break anything important' names nothing. 'Tests should pass' gives Claude no way to run them. Both need specifics.",
-            ],
-        },
+        "quiz": [
+            {
+                "question": "A clinical content manager has never used a terminal. How can she start using Claude Code?",
+                "options": [
+                    "She needs to learn basic terminal commands first, because Claude Code depends on them",
+                    "She can open the Code tab in the Claude desktop app and choose a folder",
+                    "She needs a separate license from engineering",
+                    "She needs to install Node.js",
+                ],
+                "correct_index": 1,
+                "hint": "The desktop app already includes it.",
+            },
+            {
+                "question": (
+                    "You are about to run your first task on a folder of partner documents you cannot "
+                    "easily replace. Which setup is safest?"
+                ),
+                "options": [
+                    "Original folder in Auto mode",
+                    "Original folder in Accept edits mode, reviewing at the end",
+                    "A copy of the folder in Manual mode",
+                    "A copy of the folder with no instructions, to see what Claude does",
+                ],
+                "correct_index": 2,
+                "hint": "Protect the originals and approve each step.",
+            },
+            {
+                "question": "Claude asks permission to run a command you do not understand. What should you do?",
+                "options": [
+                    "Approve it, because Claude would not suggest anything that could cause harm",
+                    "Switch to Auto mode so it stops asking",
+                    "Close the app and stop using Claude Code",
+                    "Ask what it does and whether it could affect files outside the folder",
+                ],
+                "correct_index": 3,
+                "hint": "You can ask before you approve.",
+            },
+        ],
     },
     4: {
         "concept": """
-When Claude Code completes a task, it produces a log showing what it read, modified, created,
-and why. Reading task logs is not optional — it is the review step that keeps you in control
-of what goes into your codebase.
+Each Claude Code session starts without the full conversation from the last one. A file named **CLAUDE.md** carries the important context forward. It sits in your project folder, and Claude reads it at the start of every session.
 
-**What a log shows**
+Think of it as Project instructions for a folder. Track 4 taught you to write those. The same skill applies here.
 
-Every file Claude opened, often with line ranges. Every file modified, with a diff or description.
-Any files created. Any commands run. Claude's reasoning at each decision point. A final summary.
+**What to put in it**
 
-**What to check**
+- **Purpose.** What this folder is for and who uses the result.
+- **What is here.** Which files are inputs, which are outputs, and which are reference only.
+- **Rules.** What Claude should never change, and how to handle anything unclear.
+- **Definitions.** Terms that Claude could misread.
+- **Checks.** What Claude should confirm before it says the work is finished.
 
-Did Claude read the right files? Did it modify only what the task required? Does the reasoning
-match the instruction?
+**An example from a policy team**
 
-**Common out-of-scope patterns to flag**
+```
+# State behavioral health bill tracker
 
-Touching files the task did not name. Adding dependencies beyond what the fix requires.
-Refactoring existing code the instruction did not ask to change. Creating test or migration
-files without explicit instruction. Modifying function signatures when the task was only to
-add logic inside a function.
+Tracks state bills that affect behavioral health technology vendors.
+The policy team reviews the tracker every Monday.
 
-**Reading a diff before you approve**
+## Files
+- bills/        Bill text as downloaded. Never edit these files.
+- tracker.csv   One row per bill. This is the output.
+- topics.md     The topics we track and what each one means.
 
-*Scope:* does the changed code match only what the task required, or did Claude touch adjacent
-functions? Changes outside the named function are a flag.
+## Rules
+- Use only the bill text in bills/. Do not add facts from memory.
+- Quote the section number for every provision you record.
+- If a provision could fit two topics, put REVIEW in the topic column.
 
-*Imports:* a new `import tenacity` means Claude added a dependency. Check whether it belongs.
+## Before you finish
+- Confirm that every file in bills/ has a row in tracker.csv.
+- List any bill you could not read.
+```
 
-*Signature changes:* if the function definition line changed, that is a breaking change for
-any caller.
+Every line tells Claude something it can act on. Compare that with "be accurate" or "be careful," which give Claude nothing to do differently.
 
-*New files:* if a new file appears in the diff summary, Claude created something the task did
-not ask for.
+**You do not have to write it from scratch**
 
-**Steering a session that's going wrong**
+Type `/init` in a session and Claude drafts a CLAUDE.md from what it finds in the folder. You can also ask Claude at the end of a good session.
 
-For scope creep: reject the specific diff that exceeds scope, then type a narrowing instruction.
-"Only modify `calculate_phq9_score` — do not touch validators.py" is sufficient.
+```
+Review what we did in this session. Update CLAUDE.md so that the next
+session follows the same rules without me repeating them.
+```
 
-For wrong direction: stop immediately, correct in the same session or start fresh. After two
-failed corrections, use `/clear` and write a better prompt incorporating what you learned.
+Then read the draft and correct it. Claude can see your files. It cannot see your team's decisions.
 
-Correct in place when Claude read the right files but made a specific wrong choice. Start fresh
-when Claude misunderstood the scope entirely or context degradation is likely. Use `/rewind`
-when the session went wrong at a specific step but earlier work was good.
+**Skills work here too**
 
-Always commit before starting fresh.
+A Skill you use in Claude can also work in Claude Code. CLAUDE.md describes this folder. A Skill describes a method you use in many folders. Track 4, Lesson 8 covers that distinction in depth.
 """,
-        "challenge": {
-            "setup": "",
-            "scenario": (
-                "A NeuroFlow engineer ran Claude Code with this instruction:\n\n"
-                "> \"Add input validation to the `calculate_phq9_score` function in "
-                "`src/scoring/phq9.py`. Validate that `responses` is a list of exactly 9 "
-                "integers, each between 0 and 3. Raise ValueError for each invalid input.\"\n\n"
-                "The task log shows four out-of-scope actions: the function signature changed "
-                "from `*args` to `responses: list`, a new helper was added to "
-                "`src/utils/validators.py`, a new test file was created, and `mypy==1.9.0` "
-                "was added to `requirements.txt`.\n\n"
-                "**Task:** In 1–3 sentences, identify which single out-of-scope action "
-                "carries the highest risk and explain why."
-            ),
-            "rubric": (
-                "Score the response against two criteria (50 points each):\n\n"
-                "1. Identifies the function signature change or the mypy dependency as the "
-                "highest-risk action — not the new helper or the new test file.\n\n"
-                "2. Gives a specific reason tied to codebase impact beyond 'it was out of scope': "
-                "signature change breaks every existing caller at runtime; mypy adds type errors "
-                "across the codebase for every developer. The new helper and test file are "
-                "isolated additions — they can be deleted without breaking anything."
-            ),
-            "model_answer": (
-                "The function signature change carries the highest risk. Changing from `*args` "
-                "to `responses: list` is a breaking change for every existing caller — any code "
-                "that calls `calculate_phq9_score` with positional arguments will raise a "
-                "TypeError at runtime after this diff is merged. The new test file and helper "
-                "are additive and can be deleted without consequence; the signature change cannot "
-                "be safely undone without finding and updating all callers."
-            ),
-            "hints": [
-                "'It was out of scope' is not a risk. What specifically breaks or changes for other engineers if this gets merged?",
-                "One action affects every existing caller of the function. Another affects every developer's environment. Which has the harder rollback?",
-                "A new test file is easy to delete. A dependency that introduces type errors across the codebase is not. A signature change that breaks a calling function at runtime is discovered only when the code runs.",
-            ],
-        },
+        "quiz": [
+            {
+                "question": "What problem does CLAUDE.md solve?",
+                "options": [
+                    "It makes Claude Code run faster",
+                    "It gives every new session the same context and rules without you repeating them",
+                    "It stores a backup of your files",
+                    "It gives Claude permission to edit every file in the folder",
+                ],
+                "correct_index": 1,
+                "hint": "What does a new session not know?",
+            },
+            {
+                "question": "Which line gives Claude something it can act on?",
+                "options": [
+                    "Be very careful with the data",
+                    "Do high-quality work",
+                    "Never edit files in bills/. Quote the section number for every provision",
+                    "Remember that accuracy matters to our team and to the partners who read this",
+                ],
+                "correct_index": 2,
+                "hint": "Look for a named folder and a specific action.",
+            },
+            {
+                "question": (
+                    "Your team uses the same method for checking reading level across six different "
+                    "project folders. Where should that method live?"
+                ),
+                "options": [
+                    "In a Skill, so all six folders use one version",
+                    "Copied into the CLAUDE.md in each folder",
+                    "In the file names",
+                    "In your first message each time",
+                ],
+                "correct_index": 0,
+                "hint": "CLAUDE.md describes one folder. What describes a method used in many?",
+            },
+        ],
     },
     5: {
         "concept": """
-A Claude Code task prompt is not a description of what you want — it is a specification of
-what Claude should do. The difference is observable: a vague task prompt produces a large
-diff that includes Claude's guesses. A well-scoped prompt produces a small, reviewable diff
-that touches only what you named.
+A vague request to Claude Code produces a large result that is hard to check. A clear brief produces a result you can verify in minutes, even if you never read the code behind it.
 
-**Five elements of a well-scoped task prompt**
+**Five parts of a good brief**
 
-1. **Name the exact file and function.** Not "the writer" but
-   `src/pipeline/writer.py`, function `push_assessment_results`.
+1. **Inputs.** Name the folder or files.
+2. **Output.** Name the file you want and what it contains.
+3. **Rules.** Say how to handle duplicates, missing values, and anything unclear.
+4. **Boundaries.** Say what must not change.
+5. **Proof.** Ask for evidence that you can check.
 
-2. **Specify the expected behavior.** Not "add retry logic" but "retry 3 times with
-   exponential backoff on 429 or 503 responses."
+The fifth part matters most when you do not write code. Ask for proof in terms you understand, such as counts, totals, and examples.
 
-3. **Define what happens after the last attempt.** "Re-raise the original exception after
-   the third failure" is a specification. "Handle the error" is not.
+**An example**
 
-4. **Set explicit boundaries.** "Do not modify the function signature or add new
-   dependencies." Without this, Claude may improve adjacent code it encountered while reading.
+> *"Read the 12 monthly reports in `reports/`. Create `summary.csv` with one row per month and columns for month, sites live, and completion rate. If a report is missing a value, leave the cell blank and list the report. Do not change anything in `reports/`. When you finish, tell me how many reports you read and show me the source line for three months so I can check them."*
 
-5. **Reference the existing pattern.** "Follow the retry pattern in
-   `push_fhir_resource` in `src/clients/fhir_client.py`." Claude reads that function and
-   replicates the pattern — producing consistent code that matches what already exists.
+**How to check work you did not write**
 
-**NeuroFlow-specific context**
+- **Count.** You had 12 files. Does the output have 12 rows?
+- **Spot check.** Pick three rows and trace each one back to its source.
+- **Test the edges.** Look at the first row, the last row, and the strangest file.
+- **Compare a total.** Match one number against a figure you already trust.
+- **Ask for doubt.** "What did you assume? Where are you least confident?"
 
-PHI handling patterns live in `src/utils/privacy.py`. Any prompt involving patient data
-should reference this file explicitly.
+If a check fails, tell Claude exactly what you found. "March shows 14 sites and the report says 11" works better than "this looks wrong."
 
-The NeuroFlow-Intelligence pipeline uses structured logging via the `logger` object from
-`src/utils/logging.py`. If a task adds logging, specify this logger.
+**When you need an engineer**
 
-Without expected behavior, Claude writes what seems reasonable. Without boundaries, Claude
-may improve adjacent code it encountered while reading. It means well. It still requires
-your review.
-
-**The uncertainty handling rule**
-
-The most common Claude Code failure mode is not incorrect logic — it is a plausible-looking diff that implements the wrong behavior because Claude filled in a gap rather than asking. Add this rule explicitly to any task prompt where ambiguity exists:
-
-```
-If you cannot confidently determine the correct file to modify or the correct pattern to follow, stop and ask rather than proceeding with a guess.
-```
-
-This single instruction prevents Claude from making a confident-sounding change to the wrong function, adopting the wrong pattern, or modifying a file it was not meant to touch. Claude's default is to proceed; this instruction overrides that default at the specific moments where proceeding causes the most damage.
+Get help when the result will run on its own, touch a NeuroFlow system, handle sensitive data, or reach a client. Track 9 covers how engineers review code changes from Claude Code.
 """,
         "challenge": {
             "setup": "",
             "scenario": (
-                "A NeuroFlow engineer needs to add retry logic to the "
-                "`push_assessment_results` function in `src/pipeline/writer.py`. The function "
-                "calls an external API and fails silently on 429 or 503 errors. It should retry "
-                "3 times with exponential backoff and re-raise the original exception after the "
-                "final failure. A similar retry pattern already exists in "
-                "`src/clients/fhir_client.py`.\n\n"
-                "**Current prompt:** \"Add retry logic to the writer.\"\n\n"
-                "**Task:** Rewrite this as a well-scoped task prompt. One to three sentences maximum."
+                "Your folder `conference-leads` holds 14 spreadsheets (CSV files) from different "
+                "events. Each one uses different column names, and some people appear in more than "
+                "one file. Some rows have no email address. You need one clean list for follow-up.\n\n"
+                "**Current request:** \"Clean up my conference leads.\"\n\n"
+                "**Task:** Rewrite this as a clear brief for Claude Code. Cover the inputs, the "
+                "output, how to handle duplicates and missing emails, what must not change, and "
+                "what proof you want at the end. Four to six sentences is enough."
             ),
             "rubric": (
-                "Score the prompt against five criteria (20 points each):\n\n"
-                "1. Names the exact file path and function name — `src/pipeline/writer.py` and "
-                "`push_assessment_results`.\n\n"
-                "2. Specifies retry count and backoff type — 3 retries, exponential backoff "
-                "(or 'exponential').\n\n"
-                "3. Specifies behavior after final failure — re-raise the original exception "
-                "(or equivalent: 'raise the exception after the third failure').\n\n"
-                "4. Sets at least one explicit boundary — do not modify the function signature, "
-                "do not add new dependencies, or similar constraint on scope.\n\n"
-                "5. References the existing pattern in `fhir_client.py` — names the file and "
-                "optionally the function `push_fhir_resource`."
+                "Score the brief against five criteria (20 points each). The learner is not an "
+                "engineer. Do not require technical language.\n\n"
+                "1. Inputs: names the `conference-leads` folder or the 14 CSV files.\n\n"
+                "2. Output: names an output file or clearly describes one combined list, and says "
+                "what it contains (for example columns such as name, email, organization, event).\n\n"
+                "3. Rules: says how to handle duplicates AND rows with no email. Only one of the two "
+                "earns 10 points.\n\n"
+                "4. Boundaries: says the original files must not be changed, or asks for a new file "
+                "or a copy.\n\n"
+                "5. Proof: asks for something checkable, such as row counts before and after, the "
+                "number of duplicates removed, a list of flagged rows, or examples to spot check.\n\n"
+                "In the hint, name the specific missing part in plain language."
             ),
             "model_answer": (
-                "Add retry logic to the `push_assessment_results` function in "
-                "`src/pipeline/writer.py`. Retry up to 3 times with exponential backoff on "
-                "429 or 503 responses; re-raise the original exception after the third failure. "
-                "Do not modify the function signature or add new dependencies. Follow the retry "
-                "pattern in `push_fhir_resource` in `src/clients/fhir_client.py`."
+                "Read the 14 CSV files in the `conference-leads` folder. Create a new file called "
+                "`all-leads.csv` with columns for name, email, organization, title, and event. If "
+                "the same email appears more than once, keep one row and list every event that "
+                "person attended. Put rows with no email in a separate file called `needs-email.csv`. "
+                "Do not change the original files. When you finish, tell me how many rows each file "
+                "had, how many duplicates you combined, and how many rows are missing an email."
             ),
             "hints": [
-                "'The writer' is ambiguous — name the exact file path and function name.",
-                "'Retry logic' needs two parameters: how many retries, and what kind of backoff.",
-                "After the retries are exhausted, what happens? And what should Claude leave unchanged?",
+                "Claude needs to know which files to read and what single file you want at the end. Did you name both?",
+                "Two situations need a rule. What happens when a person appears twice, and what happens when a row has no email?",
+                "Protect the original files, and ask for counts you can check, such as rows before and after.",
             ],
         },
     },
@@ -465,36 +439,24 @@ def render_lesson(lesson_id: int) -> bool:
 
     already_done = is_lesson_complete(TRACK_ID, lesson_id)
 
-    if lesson_id == 3:
-        st.markdown(lesson["concept"])
-        st.markdown("**Weak CLAUDE.md to critique:**")
-        st.code(lesson["challenge"]["setup"], language="markdown")
-        st.markdown("---")
-    else:
-        st.markdown(lesson["concept"])
-        st.markdown("---")
+    st.markdown(lesson["concept"], unsafe_allow_html=True)
+    st.markdown("---")
 
-    if already_done:
-        if not lesson.get("challenge"):
-            st.success("✓ Lesson complete")
-            return True
+    if already_done and not lesson.get("challenge"):
+        st.success("✓ Lesson complete")
+        return True
 
     if lesson.get("quiz"):
-        from utils.quiz import render_quiz
         return render_quiz(
             track_id=TRACK_ID, lesson_id=lesson_id,
             questions=lesson["quiz"], label="Knowledge check",
         )
 
-    if lesson.get("challenge"):
-        ch = lesson["challenge"]
-        return render_graded_challenge(
-            track_id=TRACK_ID, lesson_id=lesson_id,
-            scenario=ch["scenario"], broken_example=ch.get("setup", ""),
-            rubric=ch["rubric"], model_answer=ch["model_answer"],
-            hints=ch["hints"], input_label="Your response",
-            max_chars=2000,
-        )
-
-    st.info("Content coming soon.", icon="🔜")
-    return False
+    ch = lesson["challenge"]
+    return render_graded_challenge(
+        track_id=TRACK_ID, lesson_id=lesson_id,
+        scenario=ch["scenario"], broken_example=ch.get("setup", ""),
+        rubric=ch["rubric"], model_answer=ch["model_answer"],
+        hints=ch["hints"], input_label="Your brief",
+        max_chars=2000,
+    )

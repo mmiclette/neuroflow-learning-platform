@@ -239,7 +239,7 @@ Showing Claude what the output should *not* look like is often more efficient th
                 ),
                 "options": [
                     "Add a constraint: 'Always end with a sentence about total cost of care impact.'",
-                    "Provide one or two example value propositions that end with a total cost of care sentence, showing Claude the pattern directly",
+                    "Provide one or two example value propositions that end the way she wants",
                     "Add a stronger Role that emphasizes financial expertise over clinical knowledge",
                     "Switch to a stepped prompt that produces the ending sentence in a separate step",
                 ],
@@ -631,9 +631,9 @@ for one-off tasks where writing the prompt yourself is faster than explaining wh
                     "Which meta-prompting method should you use?"
                 ),
                 "options": [
-                    "Parameter exploration: ask Claude what the instructions should include",
+                    "Parameter exploration: ask Claude which details the instructions should include before you write",
                     "Automated iteration: ask Claude to produce multiple versions",
-                    "Prompt analysis: paste your draft instructions and ask Claude how it interprets them, what is unclear, and what is missing",
+                    "Prompt analysis: ask Claude how it reads the draft and what is missing",
                     "Prompt creation: ask Claude to write the instructions from scratch",
                 ],
                 "correct_index": 2,
@@ -814,7 +814,7 @@ faster and sufficient.
                 "options": [
                     "The prompt was too long, causing Claude to treat the entire thing as a single instruction rather than reading the individual stage boundaries",
                     "Claude does not support multi-stage prompts and will always complete the full task in one response",
-                    "The prompt never told Claude what to do at the end of Stage 1 — there was no instruction to stop, output a specific message, or wait for a signal before continuing, so Claude kept going",
+                    "The prompt never told Claude to stop and wait at the end of Stage 1, so it kept going",
                     "Stage 2 was too similar to Stage 1 for Claude to recognize them as separate tasks",
                 ],
                 "correct_index": 2,
@@ -834,7 +834,7 @@ and write a targeted fix rather than restarting from scratch.
 |---|---|---|
 | **Too generic** | No specificity in task or context. Claude activates a broad range of patterns and produces a generic response. | Add criteria, audience, and an example. |
 | **Too complex** | Multiple deliverables in one prompt. Claude attempts all of them and produces mediocre results across every task. | Break into separate focused prompts. Each prompt should have one clear deliverable. |
-| **Missing key points** | Claude omitted something the prompt did not require. Claude 4 will not add content you did not ask for; if something is missing from the output, it was missing from the prompt. | List what must be present. |
+| **Missing key points** | Claude omitted something the prompt did not require. Claude often will not add content you did not ask for. If something is missing from the output, check whether your prompt asked for it. | List what must be present. |
 | **Wrong length** | Output is too long or too short. "A summary" does not tell Claude how long the summary should be. | Specify word count, number of items, or number of sections explicitly. "A three-sentence summary" does. |
 | **Off-topic or unfocused** | Claude addressed a related but different question. | State the core focus explicitly and add a constraint ruling out adjacent topics. |
 
@@ -853,12 +853,10 @@ Even when a prompt is specific, well-scoped, and properly sequenced, two invisib
 degraded output appear consistently enough to deserve their own category.
 
 Aggressive framing hurts output quality with current Claude models. Phrases like "CRITICAL!",
-"YOU MUST", and "NEVER EVER" overtrigger the model. Claude 4 models are trained for precise
-instruction following, and instructions written to motivate older models now produce worse
-results than calm, direct instructions. Anthropic's own documentation for Claude 4
-specifically warns against this style of anti-laziness prompting that was necessary for
-earlier models. Staff who developed habits with Claude 3 and carried those habits forward
-will get worse outputs without understanding why.
+"YOU MUST", and "NEVER EVER" can make the model overreact to one rule and neglect the rest.
+Current Claude models follow instructions closely, so a calm, direct sentence is enough.
+Forceful wording was sometimes useful with older models. If you built prompts that way, rewrite
+them and compare the results.
 
 Write instructions as calm, specific directives. "Always use verified data. If none is
 available, provide ranges and label them as estimates" outperforms "NEVER fabricate data!!!"
@@ -969,8 +967,8 @@ happens.
                     "and Task in this prompt?"
                 ),
                 "options": [
-                    "The Role is too short and the Task is too long",
-                    "The Role does not name any relevant expertise domain, and the Task does not specify what criteria should guide the analysis or what format the recommendation should take",
+                    "The Role is too short to be useful, and the Task is too long for Claude to follow in one response",
+                    "The Role names no expertise, and the Task gives no criteria or output format",
                     "The Role should not be included at all for analysis tasks",
                     "The Task should be split into two separate prompts",
                 ],
@@ -1001,7 +999,7 @@ happens.
                 "options": [
                     "Continue adding more constraints to the current response until it improves",
                     "Switch to Opus, which will produce a better result on the same conversation",
-                    "Start a new conversation with a corrected prompt. Refinement of a structurally wrong response is less effective than starting fresh",
+                    "Start a new conversation with a corrected prompt",
                     "Ask Claude to explain what went wrong before trying again",
                 ],
                 "correct_index": 2,
@@ -1019,14 +1017,14 @@ happens.
                 ),
                 "options": [
                     "Prompt A: the emphasis signals accuracy matters and prevents cutting corners",
-                    "Prompt B: it uses neutral, specific, and cooperative language that gives Claude clear direction without noise",
+                    "Prompt B: it gives clear direction in specific, cooperative language",
                     "Both are equally effective: Claude ignores tone and only processes semantic content",
                     "Prompt A: stronger instructions produce stronger effort from the model",
                 ],
                 "correct_index": 1,
                 "hint": (
                     "Aggressive capitalization and criticism like 'DO NOT BE LAZY' add noise "
-                    "without improving clarity. Claude 4 models respond better to calm, precise "
+                    "without improving clarity. Current Claude models respond well to calm, precise "
                     "framing than to emotionally charged or forceful instructions."
                 ),
             },

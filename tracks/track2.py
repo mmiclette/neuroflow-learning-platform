@@ -166,7 +166,7 @@ and a researcher reviewing study findings all face the same rule: if the data in
 individual-level patient identifiers, it does not go into Claude Teams. Analyze that data
 in tools that operate under NeuroFlow's HIPAA agreements.
 
-**Highly sensitive information.** NeuroFlow's AI policy also keeps highly sensitive information out of AI tools approved for business use, even when it is not PHI. Ask the Security team before you add any of these.
+**Highly sensitive information.** NeuroFlow's AI policy also keeps highly sensitive information out of AI tools approved for business use, even when it is not PHI. Ask the Head of Information Security before you add any of these.
 
 - **Employee records,** such as pay, performance, or health information about a colleague.
 - **Restricted government information,** including anything marked Controlled Unclassified Information (CUI) or limited by a VA or DoD contract.

@@ -13,7 +13,7 @@ PRACTICE_FILE = "assets/practice/conference-leads-practice.zip"
 HELP_ITEMS = {
     "adoption_lead": ("How do I use Claude for my work?", "Your AI Adoption Lead"),
     "claude_admin": ("Why can't I see a feature or connector?", "Claude admin"),
-    "security": ("Is this data, tool, or plugin allowed?", "Information security"),
+    "security": ("Is this data, tool, or plugin allowed?", "Head of Information Security"),
     "contracting": ("A partner sent an AI questionnaire or opened a review", "Contracting"),
     "legal": ("A partner asked if we comply with a law", "Legal"),
     "data_science": ("A partner asked how a model works", "Data Science"),

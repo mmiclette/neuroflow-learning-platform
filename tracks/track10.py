@@ -119,7 +119,7 @@ The Salesforce connector can do more than read. It can also change records, usin
 
 **The main rules**
 
-These apply to the sales Salesforce only. If you ever see patient information in a record, stop and tell information security.
+These apply to the sales Salesforce only. If you ever see patient information in a record, stop and tell the Head of Information Security.
 
 1. **Never delete.** Ask the Salesforce admin.
 2. **No bulk changes.** Change one record at a time.

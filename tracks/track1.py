@@ -407,7 +407,7 @@ You can always give the answers above. Bring in another team when the partner ne
 |---|---|
 | Opening an AI review, a questionnaire, contract terms, or documents under an NDA | Contracting |
 | Whether NeuroFlow or a product complies with a law or regulation | Legal |
-| A security control, certification, or infrastructure detail | Information security |
+| A security control, certification, or infrastructure detail | Head of Information Security |
 | How a model works, its training data, or its performance | Data Science |
 
 Also hand off when a partner will rely on your answer for their own compliance, or asks anything about suicide risk detection. If you are not sure which team to use, start with Contracting.

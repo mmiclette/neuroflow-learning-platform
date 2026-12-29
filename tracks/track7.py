@@ -126,7 +126,7 @@ The platform you are using now is an example of Pattern 2. It is a small Python 
 
 **Where to stop**
 
-A prototype is not a product. Before other people depend on something you built, bring it to engineering and information security. That applies to anything shared outside your team, connected to a NeuroFlow system, or shown to a client. A prototype that proves the idea is still valuable, because it gives engineering a working example instead of a written request.
+A prototype is not a product. Before other people depend on something you built, bring it to engineering and the Head of Information Security. That applies to anything shared outside your team, connected to a NeuroFlow system, or shown to a client. A prototype that proves the idea is still valuable, because it gives engineering a working example instead of a written request.
 """,
         "quiz": [
             {
@@ -165,7 +165,7 @@ A prototype is not a product. Before other people depend on something you built,
                 ),
                 "options": [
                     "Send it, because it contains no PHI",
-                    "Bring it to engineering and information security",
+                    "Bring it to engineering and the Head of Information Security",
                     "Ask Claude Code to confirm that it is ready for clients",
                     "Add a disclaimer and send it",
                 ],

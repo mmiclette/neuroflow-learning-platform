@@ -211,7 +211,7 @@ On Team and Enterprise plans, workspace owners can distribute plugins across the
 
 Anthropic's official plugin library is the primary source and the safest starting point. A broader community ecosystem has developed around Claude plugins, with third-party developers publishing plugins through GitHub repositories and independent directories. These community plugins are real, and some are useful, but they are built and maintained outside of Anthropic's review process.
 
-For NeuroFlow, community plugins require more scrutiny than Anthropic-built ones. The section below explains why. The practical guidance is to start with the Anthropic library, use organization-managed plugins distributed by your admin, and ask information security to review any third-party plugin before you install it on a work device.
+For NeuroFlow, community plugins require more scrutiny than Anthropic-built ones. The section below explains why. The practical guidance is to start with the Anthropic library, use organization-managed plugins distributed by your admin, and ask the Head of Information Security to review any third-party plugin before you install it on a work device.
 
 **Security note**
 
@@ -243,7 +243,7 @@ Plugins may include local MCP servers that run directly on your computer rather 
                 "options": [
                     "Install it, because plugins cannot affect your computer",
                     "Install it, then turn it off when you are not using it",
-                    "Ask information security to review it before you install it",
+                    "Ask the Head of Information Security to review it before you install it",
                     "Install it in the browser instead",
                 ],
                 "correct_index": 2,

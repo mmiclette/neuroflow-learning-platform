@@ -451,7 +451,7 @@ sandbox, and the session state. You configure the agent and exchange events with
 | Agent SDK | You want an agent that runs in your own infrastructure |
 | Managed Agents | You want a long-running agent without operating the runtime |
 
-Confirm data handling terms with information security before any surface touches NeuroFlow data.
+Confirm data handling terms with the Head of Information Security before any surface touches NeuroFlow data.
 
 **Choosing a model**
 
@@ -500,7 +500,7 @@ Anthropic's model deprecations page each quarter, because every model has a reti
                 "question": (
                     "NeuroFlow wants a long-running agent that keeps session state across steps. "
                     "The team does not want to operate the agent loop, the sandbox, or session "
-                    "storage. Assume information security has approved the data. Which surface fits?"
+                    "storage. Assume the Head of Information Security has approved the data. Which surface fits?"
                 ),
                 "options": [
                     "The Console Workbench",

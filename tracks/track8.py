@@ -186,7 +186,7 @@ Many teams at NeuroFlow use Jira, Confluence, Slack, GitHub, and Monday. Claude 
 
 - **Claude works as you.** It can reach what your account can reach. Changes and messages appear under your name.
 - **Reading is lower risk than writing.** A wrong summary can be corrected. A sent message or a deleted item may not be.
-- **Our data rules still apply.** Do not connect a source that contains PHI, and do not put PHI in a prompt, ticket, message, or board. If you find PHI in one of these tools, stop and tell information security.
+- **Our data rules still apply.** Do not connect a source that contains PHI, and do not put PHI in a prompt, ticket, message, or board. If you find PHI in one of these tools, stop and tell the Head of Information Security.
 
 **Ask four questions before Claude changes anything**
 

@@ -14,6 +14,8 @@ LESSONS = {
         "concept": """
 This track is optional. It is for Growth staff and anyone else who uses Salesforce at NeuroFlow. If connectors are new to you, take Track 8, Lessons 2 and 3 first.
 
+**Connect only the Salesforce that Growth uses for sales.** Some NeuroFlow work runs in other Salesforce systems that hold patient information. Never connect those to Claude. If you are not sure which one you are signed in to, ask before you connect.
+
 This lesson follows one Salesforce question from start to finish.
 
 **The question**
@@ -116,6 +118,8 @@ Whenever you share a figure from Salesforce, include the definition, the filters
 The Salesforce connector can do more than read. It can also change records, using your permissions and under your name. One casual sentence can alter data that other teams depend on. Read NeuroFlow's Salesforce Connector SOP before your first request. This lesson covers the main points, and the SOP is the authority if the two ever differ.
 
 **The main rules**
+
+These apply to the sales Salesforce only. If you ever see patient information in a record, stop and tell information security.
 
 1. **Never delete.** Ask the Salesforce admin.
 2. **No bulk changes.** Change one record at a time.

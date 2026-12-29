@@ -166,15 +166,15 @@ and a researcher reviewing study findings all face the same rule: if the data in
 individual-level patient identifiers, it does not go into Claude Teams. Analyze that data
 in tools that operate under NeuroFlow's HIPAA agreements.
 
-**Ask before you add these**
-
-Some information is not PHI and still has limits.
+**Highly sensitive information.** NeuroFlow's AI policy also keeps highly sensitive information out of AI tools approved for business use, even when it is not PHI. Ask the Security team before you add any of these.
 
 - **Employee records,** such as pay, performance, or health information about a colleague.
 - **Restricted government information,** including anything marked Controlled Unclassified Information (CUI) or limited by a VA or DoD contract.
 - **Material a partner has restricted,** when an agreement limits how we can store or share it.
 
-*NeuroFlow is confirming its rule for each of these. Until it is posted here, ask information security before you add them.*
+**Use your company account**
+
+Use Claude only through your NeuroFlow account. A personal account does not protect company information, even when the tool itself is approved. The Security team keeps the list of approved and prohibited AI tools. Any tool that is not approved may receive public information only.
 
 **What about de-identified or aggregate data?**
 

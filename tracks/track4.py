@@ -603,8 +603,8 @@ may answer without searching and give you information that is months or years ol
 When you need current information, tell Claude explicitly to search:
 
 ```
-Search the web for the current status of the CMS ACO REACH
-model. Summarize what you find and cite your sources.
+Search the web for the current status of the CMS LEAD Model
+for ACOs. Summarize what you find and cite your sources.
 ```
 
 Without that explicit instruction, Claude may answer from training data and present

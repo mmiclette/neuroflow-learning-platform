@@ -70,7 +70,9 @@ The home page shows a Get help box, and Track 10 links to the Salesforce SOP. Th
 adoption_lead = "#channel or name"
 claude_admin = "#channel or name"
 security = "#channel or email"
+contracting = "#channel or email"
 legal = "#channel or email"
+data_science = "#channel or email"
 salesforce_sop_url = "https://..."
 ```
 

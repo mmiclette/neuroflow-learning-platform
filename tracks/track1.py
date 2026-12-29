@@ -42,10 +42,10 @@ ML model learns from examples. A developer provides a large dataset of past case
 outcomes, and the model identifies statistical patterns that connect inputs to those outcomes.
 When it encounters a new case, it applies those learned patterns to generate a prediction.
 
-BHIQ uses statistical ML. The risk stratification models were trained on historical behavioral
-health data (assessment scores, utilization patterns, and diagnosis codes) paired with known
-outcomes. The model learned which combinations of factors are statistically associated with
-higher risk.
+BHIQ uses statistical ML. NeuroFlow builds each BHIQ model from that client's own data, such as
+claims, assessment scores, and diagnosis codes, paired with known outcomes. The model learns which
+combinations of factors are statistically associated with higher risk in that population. There is
+no single BHIQ model shared across clients.
 
 **Deep learning** is a type of machine learning that uses neural networks: computational
 structures with many processing layers that can learn highly complex patterns. Medical imaging
@@ -54,7 +54,7 @@ Deep learning is also the foundation that large language models are built on.
 
 **Generative AI** is AI that creates new content rather than classifying inputs or predicting
 outcomes. The content it produces can be text, images, video, audio, or code, depending on
-what the model was trained on. DALL-E generates images. Sora generates video. These are all
+what the model was trained on. Midjourney generates images. Veo generates video. These are all
 generative AI systems. Generative AI is a broader category: large language models are one
 type of generative AI, but not all generative AI systems are language models.
 
@@ -62,7 +62,7 @@ type of generative AI, but not all generative AI systems are language models.
 understand language, follow instructions, reason through problems, and generate fluent written
 output. Claude, GPT-5, Gemini, and Llama are all LLMs. Claude is an LLM, which is a specific
 kind of generative AI trained on text. Other generative AI systems work with different
-modalities. DALL-E produces images. Sora produces video. The category label describes what the
+modalities. Midjourney produces images. Veo produces video. The category label describes what the
 model generates, not how capable it is.
 
 This distinction matters for NeuroFlow staff when explaining what Claude can and cannot do
@@ -81,9 +81,9 @@ interpreting, and acting on AI outputs.
 | Individual Trigger Logic | Symbolic AI | When a patient completes an assessment, receives a tag, or meets a defined threshold, the platform routes the appropriate next action. This includes follow-up assessments, content modules, and clinical alerts. The sequencing and selection of what a patient receives follows the same rule-based logic. Every output traces back to a rule that produced it. |
 | Program Automation | Symbolic AI | An event-driven system that listens for EHR triggers including scheduling, admission, and discharge events, then executes pre-configured workflows in response. The rules driving each action are defined by care program design, not learned from data. |
 | NeuroFlow Severity Score | Symbolic AI | Uses clinician-defined rules to evaluate risk factors and assign weighted increments to a cumulative score. No weights are learned from data. The model produces the same output for the same inputs every time, making it fully traceable and auditable. |
-| Journal Entry Risk Detection | NLP | Reads patient free-text entries and identifies language associated with suicide risk or self-harm, surfacing clinically significant language that rule-based systems would miss. |
-| BHIQ Predictive Models | Statistical ML | Trained models apply learned patterns from historical behavioral health data to population-level questions. These include identifying populations likely to have undiagnosed BH conditions, stratifying individuals by risk severity and treatment preference, forecasting treatment response, predicting network capacity requirements, and measuring provider performance by condition and patient cohort. |
-| SmartMatch | Symbolic AI and Statistical ML | Uses rule-based logic to filter patient preferences, insurance, modality, and provider availability across 100 or more variables. A trained ML model then ranks the filtered results by learning which matches are most likely to result in a completed appointment, adjusting its rankings as outcome data accumulates. |
+| Journal Entry Risk Detection | NLP (rule-based) | Matches words and phrases in patient text entries that are associated with suicide risk or self-harm, and raises an alert for a person to review. It does not diagnose the patient or assess their level of risk. Because it matches defined language, it can miss phrasing that no rule covers. |
+| BHIQ Predictive Models | Statistical ML | Models built from each client's own data. They address questions such as which members may have an undiagnosed condition, who is at higher risk, who is likely to engage in care, how providers perform, and how much network capacity is needed. |
+| SmartMatch | Confirm with Data Science | Ranks eligible providers for a patient, using factors such as service needs, insurance, and provider availability. If a partner asks whether the ranking uses rules or machine learning, send the question to Data Science. |
 """,
         "quiz": [
             {
@@ -171,9 +171,9 @@ is a meaningful differentiator in health system and federal partner conversation
         "quiz": [
             {
                 "question": (
-                    "BHIQ was originally trained on behavioral health data from a large commercial "
-                    "insurer. A health system now wants to deploy it with their Medicaid population. "
-                    "The model's accuracy is lower than expected on this population. "
+                    "Another vendor trained its risk model on data from a large commercial insurer. "
+                    "A health system deploys it with a Medicaid population, and the model's accuracy "
+                    "is lower than expected. (BHIQ avoids this by building from each client's own data.) "
                     "What ML failure mode does this describe?"
                 ),
                 "options": [
@@ -206,10 +206,10 @@ is a meaningful differentiator in health system and federal partner conversation
 NeuroFlow uses four types of AI, and understanding which is which prevents the most common
 confusion staff encounter in partner and customer conversations:
 
-- **Symbolic AI:** the rule-based logic in BHIQ that controls assessment delivery and clinical alerts
-- **Statistical ML:** the BHIQ risk stratification models trained on behavioral health outcomes data
-- **NLP:** applied to patient free-text entries to identify language associated with suicide risk or self-harm
-- **LLMs:** Claude Teams, used internally for drafting, analysis, and research
+- **Symbolic AI:** the rule-based logic in the platform that controls assessment delivery and clinical alerts
+- **Statistical ML:** the BHIQ risk models, each built from one client's own data
+- **NLP:** rules that flag specific words and phrases in patient text entries that are associated with suicide risk or self-harm
+- **LLMs:** Claude Teams for internal work, and generative AI in some product tools that support our staff. For product details, ask Data Science
 
 Each type has different capabilities, different failure modes, and different appropriate uses.
 This lesson covers the third type (large language models) and how they emerged from the
@@ -318,17 +318,19 @@ submission. The role of human judgment does not disappear with AI; it shifts.
 
 Behavioral health partners, federal program officers, and health system due diligence teams now ask governance questions in almost every serious conversation about NeuroFlow's AI. These questions are becoming more common. In 2026, states enacted 44 health AI laws across 24 states, according to Manatt Health. Clinical AI in behavioral health drew the most attention.
 
-This lesson gives you enough literacy to engage these questions credibly for 2-3 minutes, route the conversation to legal and information security before committing NeuroFlow to a written position, and recognize when a partner's question signals a governance concern you need to flag internally. The goal is not regulatory expertise. It is the ability to hold the room while you get the right people involved.
+This lesson gives you enough literacy to engage these questions credibly for 2-3 minutes, route the conversation to the right team before committing NeuroFlow to a written position, and recognize when a partner's question signals a governance concern you need to flag internally. The goal is not regulatory expertise. It is the ability to hold the room while you get the right people involved.
 
 **The categorical distinction**
 
-Regulators treat clinical AI differently depending on what the AI does, who it talks to, and how much clinician judgment sits between the AI's output and the patient. Four categories matter.
+Regulators treat clinical AI differently depending on what the AI does, who it talks to, and how much clinician judgment sits between the AI's output and the patient. Five categories matter.
 
-**Clinical decision support** presents information and recommendations to a licensed clinician who reviews them and makes the final decision. The clinician can see the logic, can override it, and is accountable for the decision. BHIQ and the NLP-based suicide risk detection both fall here.
+**Clinical decision support** presents information and recommendations to a licensed clinician who reviews them and makes the final decision. The clinician can see the logic, can override it, and is accountable for the decision. BHIQ and the alerts for suicide risk language are designed to fall here.
 
 **Autonomous clinical AI** takes action without clinician review. This is the category FDA regulates most heavily. NeuroFlow does not build or deploy autonomous clinical AI.
 
-**Patient-facing AI agents** interact with patients directly rather than through a clinician in a therapeutic capacity. Therapeutic chatbots and autonomous symptom triage tools fall here. NeuroFlow does not build, deploy, or distribute patient-facing AI chatbots.
+**Patient-facing AI agents** interact with patients directly rather than through a clinician in a therapeutic capacity. Therapeutic chatbots and autonomous symptom triage tools fall here. NeuroFlow does not offer patient-facing AI chatbots.
+
+**Staff-facing AI tools** help our own teams or a client's staff do their work, such as finding information or options. Some of these tools use generative AI. **Do not tell a partner that NeuroFlow has no generative AI in its products.**
 
 **Clinician-designed patient engagement** is the category partners most often conflate with patient-facing AI agents. NeuroFlow's journeys, automated assessment delivery, and content sequencing all sit here. These tools deliver clinician-approved content to patients on schedules and in sequences that licensed clinicians design and own. The AI executes the protocol. The clinician built it. This is not autonomous AI, and it is not a patient-facing AI agent. This category uses two distinct compliance mechanisms, covered in detail below.
 
@@ -338,11 +340,11 @@ Establishing the right category early in a conversation is the single most usefu
 
 The **21st Century Cures Act** created a category called **non-device clinical decision support**. Software can fall outside FDA's device rules when it supports a licensed clinician who can review the reasoning and make the decision independently. FDA updated its guidance on this category in January 2026. NeuroFlow designs its AI products to stay within this boundary.
 
-Two details matter in conversation. FDA looks more closely at software that calls for an immediate clinical response, and at software that gives recommendations to patients instead of clinicians. If a partner raises either one, route the question to legal and information security.
+Two details matter in conversation. FDA looks more closely at software that calls for an immediate clinical response, and at software that gives recommendations to patients instead of clinicians. If a partner raises either one, route the question to legal.
 
 **HTI-1 and HTI-5** cover certified health IT, such as electronic health records. HTI-1, a 2024 rule, required certified systems to show information about predictive AI tools. That information is often called a **model card**. **HTI-5 removed the model card and risk management requirements, effective December 28, 2026.**
 
-Partners may still ask for model information as part of their own due diligence. Do not tell them that HTI-1 requires it, and do not tell them that they no longer need it. Route the request to information security and the data team.
+Partners may still ask for model information as part of their own due diligence. Do not tell them that HTI-1 requires it, and do not tell them that they no longer need it. Route the request to Contracting, which can share documents under an NDA. Data Science answers questions about how a model works.
 
 **Federal and state law together.** A December 2025 executive order directs federal agencies to challenge some state AI laws. Congress has not passed a law that overrides them. State laws still apply unless a court or Congress says otherwise.
 
@@ -367,7 +369,7 @@ These laws are the closest to our work, so read them carefully.
 - **Some laws limit AI that detects emotions or mental states.** Send any question about risk detection to legal.
 - **Recording a session often requires written consent.**
 
-NeuroFlow does not offer AI therapy or patient-facing chatbots. That answers part of the question. Whether a specific product fits a specific state's law is a legal question, and legal answers it.
+NeuroFlow does not offer AI therapy or patient-facing AI chatbots. That answers part of the question. Whether a specific product fits a specific state's law is a legal question, and legal answers it.
 
 **Colorado changed its broader AI law**
 
@@ -383,33 +385,36 @@ Patient engagement tools are the category most likely to generate confusion in s
 
 When a partner raises concerns about "automated AI" reaching patients, establish which mechanism they are actually asking about. Assessment delivery is measurement infrastructure. Content sequencing is pre-reviewed content on clinician-designed logic. Neither is autonomous AI.
 
-**The four questions partners ask most often**
+**The five questions partners ask most often**
 
 | Question | What you can say |
 |---|---|
-| **Is your AI FDA-regulated?** | NeuroFlow designs its AI to operate as non-device clinical decision support under the 21st Century Cures Act. Clinicians can independently review the basis for any recommendation and retain decision-making authority. |
-| **Does your AI make clinical decisions?** | No. NeuroFlow's AI supports clinical decisions made by licensed clinicians. The clinician reviews the output, applies judgment to context the model cannot see, and makes the decision. |
-| **Does your AI communicate with patients autonomously?** | No. NeuroFlow does not operate patient-facing chatbots or autonomous conversational agents. Patient engagement uses two distinct mechanisms: automated delivery of validated assessments like the PHQ-9, and sequencing of pre-authored content on clinician-designed logic. Neither involves autonomous AI communicating therapeutically with patients. |
-| **Can you deploy legally in our state given the new AI laws?** | NeuroFlow supports licensed clinicians, and clinicians make the decisions. We do not offer AI therapy or patient-facing chatbots. State laws differ and are changing quickly, so our legal team reviews specific products and states. I can connect them with yours. |
+| **Is your AI FDA-regulated?** | Our clinical tools are designed to operate as non-device clinical decision support under the 21st Century Cures Act. They give information to a licensed clinician, who can review the basis for it. Legal can confirm how that applies to a specific product. |
+| **Does your AI make clinical decisions?** | No. Our clinical tools inform a licensed clinician, who keeps full authority over the decision. |
+| **Does your AI talk with patients?** | We do not offer patient-facing AI chatbots or AI therapy. Patients do receive automated messages, such as assessments like the PHQ-9, educational content written in advance, and crisis resources. Rules decide when those are sent. |
+| **Can you deploy legally in our state given the new AI laws?** | Our clinical tools support licensed clinicians, who make the decisions. We do not offer AI therapy or patient-facing AI chatbots. State laws differ and are changing quickly, so our legal team reviews specific products and states. I can connect them with yours. |
+| **Do you use generative AI?** | I want to give you a current and accurate answer for the product you are considering, so let me bring in our Contracting team. |
 
 **Answer first, then hand off**
 
-Use these answers in conversation. They let you say what is true about NeuroFlow without promising anything. Anything beyond them goes to legal and information security.
+Use these answers in conversation. They let you say what is true about NeuroFlow without promising anything.
 
 **When to hand off**
 
-You can always give the answers above. Bring in legal and information security when the partner needs more than that. These are the signals.
+You can always give the answers above. Bring in another team when the partner needs more than that.
 
-- A written questionnaire or attestation
-- A request for a model card or technical documentation
-- A question about how a specific law or regulation applies to NeuroFlow
-- A request to confirm that a product is legal or compliant in a named state
-- Language that suggests the partner will rely on your answer for their own compliance
-- Any question about suicide risk detection
+| The partner asks about | Send it to |
+|---|---|
+| Opening an AI review, a questionnaire, contract terms, or documents under an NDA | Contracting |
+| Whether NeuroFlow or a product complies with a law or regulation | Legal |
+| A security control, certification, or infrastructure detail | Information security |
+| How a model works, its training data, or its performance | Data Science |
+
+Also hand off when a partner will rely on your answer for their own compliance, or asks anything about suicide risk detection. If you are not sure which team to use, start with Contracting.
 
 Give the general answer, name what you cannot confirm, and offer the connection. For example:
 
-> *"NeuroFlow supports licensed clinicians, and they make the decisions. We do not offer AI therapy. I can't confirm how your state's law applies to a specific product, so let me connect you with our legal team for a formal answer."*
+> *"Our clinical tools support licensed clinicians, and they make the decisions. We do not offer AI therapy. I can't confirm how your state's law applies to a specific product, so let me connect you with our legal team for a formal answer."*
 
 Do not put any of this in writing yourself. Do not state a position on FDA, HTI-1, HTI-5, or state law beyond the answers in the table.
 
@@ -425,7 +430,7 @@ The rate of change in clinical AI governance means specific rules, deadlines, an
                 ),
                 "options": [
                     "I can't comment on state AI laws. Someone from our regulatory team will get back to you.",
-                    "NeuroFlow supports licensed clinicians, and those clinicians make the decisions. We do not offer AI therapy or patient-facing chatbots. Illinois and Texas each have their own rules, so our legal team should confirm how they apply to the products you are considering. I can set up that conversation this week.",
+                    "Our clinical tools support licensed clinicians, and those clinicians make the decisions. We do not offer AI therapy or patient-facing AI chatbots. Illinois and Texas each have their own rules, so our legal team should confirm how they apply to the products you are considering. I can set up that conversation this week.",
                     "Yes, and here is the framework. NeuroFlow is exempt from those state AI laws because our headquarters is in Pennsylvania. States can only regulate business enterprises in states in which those organizations are headquartered. I can send your legal team's review on this and connect you with our regulatory team if they want to discuss our exemption in these states.",
                     "Yes. Every state AI law targets chatbots or AI that acts without a clinician, and NeuroFlow does neither. You can tell your legal team that we are compliant in both states.",
                 ],
@@ -462,9 +467,9 @@ The rate of change in clinical AI governance means specific rules, deadlines, an
                     "What is the correct next step?"
                 ),
                 "options": [
-                    "Complete the questionnaire using the four talking points from the lesson. They are designed to cover the most common governance questions.",
+                    "Complete the questionnaire using the talking points from the lesson. They are designed to cover the most common governance questions.",
                     "Decline to respond. Due diligence questionnaires create legal exposure that NeuroFlow does not accept from partners.",
-                    "Route it to NeuroFlow's legal and compliance teams before responding, because the partner will rely on written answers",
+                    "Route it to Contracting before responding, because the partner will rely on written answers",
                     "Respond in writing with a high-level summary and offer to connect the partner with NeuroFlow's regulatory team for follow-up questions.",
                 ],
                 "correct_index": 2,
@@ -477,17 +482,17 @@ The rate of change in clinical AI governance means specific rules, deadlines, an
                     0: (
                         "The talking points are for verbal partner conversations, not "
                         "written compliance attestations. Once a framing moves into "
-                        "writing, legal and compliance review is required."
+                        "writing, it goes through Contracting first."
                     ),
                     1: (
                         "NeuroFlow does respond to due diligence questionnaires through "
-                        "legal and compliance. Refusing to engage damages the partner "
+                        "Contracting. Refusing to engage damages the partner "
                         "relationship. Route up instead of refusing."
                     ),
                     3: (
                         "A written summary, even at a high level, still commits NeuroFlow "
                         "to a position the partner can reference in their risk "
-                        "assessment. Route first, then let legal and compliance decide "
+                        "assessment. Route first, then let Contracting manage "
                         "what goes in writing."
                     ),
                 },

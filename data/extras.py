@@ -14,7 +14,9 @@ HELP_ITEMS = {
     "adoption_lead": ("How do I use Claude for my work?", "Your AI Adoption Lead"),
     "claude_admin": ("Why can't I see a feature or connector?", "Claude admin"),
     "security": ("Is this data, tool, or plugin allowed?", "Information security"),
-    "legal": ("A partner asked about AI rules or our compliance", "Legal"),
+    "contracting": ("A partner sent an AI questionnaire or opened a review", "Contracting"),
+    "legal": ("A partner asked if we comply with a law", "Legal"),
+    "data_science": ("A partner asked how a model works", "Data Science"),
 }
 
 # Hands-on exercises, shown below the lesson. Ungraded.

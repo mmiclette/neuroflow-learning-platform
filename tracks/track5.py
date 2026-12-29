@@ -75,7 +75,8 @@ Each connector has a defined scope, which can change as services add features. G
 drafts, and sends email. Google Calendar reads events and creates new ones. Slack reads
 channel messages and can send or draft messages. HubSpot reads and writes contacts,
 companies, deals, and notes. Salesforce reads and writes CRM records, and optional Track 10 covers our
-rules for using it. Asana reads and
+rules for using it. Connect only the sales Salesforce, because other Salesforce systems here hold
+patient information. Asana reads and
 creates tasks. Monday reads and updates board items. Understanding what a connector can
 modify helps you decide what to enable and what to leave off.
 

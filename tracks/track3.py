@@ -298,9 +298,11 @@ automatic separation. When a paragraph from a partner brief, a data point, or a 
 excerpt lands directly in your message, tags create the boundary the interface did not
 create automatically.
 
+The company and the numbers in this example are made up.
+
 Without tags:
 ```
-NeuroFlow's BHIQ product reduced behavioral health-related
+ExampleCo's analytics product reduced behavioral health-related
 inpatient admissions by 23% among high-risk Medicaid members
 in a 2024 pilot. Write a one-sentence value proposition for
 a Medicaid MCO medical director using only this data.
@@ -309,7 +311,7 @@ a Medicaid MCO medical director using only this data.
 With tags:
 ```
 <source>
-NeuroFlow's BHIQ product reduced behavioral health-related
+ExampleCo's analytics product reduced behavioral health-related
 inpatient admissions by 23% among high-risk Medicaid members
 in a 2024 pilot.
 </source>
@@ -1049,8 +1051,8 @@ If any of these are missing, add them before submitting.
         "challenge": {
             "single_attempt": False,
             "scenario": (
-                "NeuroFlow is pursuing a contract with a large regional ACO participating in "
-                "the ACO REACH program. The ACO's medical director has asked for a one-page "
+                "NeuroFlow is pursuing a contract with a large regional ACO joining CMS's "
+                "LEAD Model, which follows ACO REACH in January 2027. The ACO's medical director has asked for a one-page "
                 "brief explaining how BHIQ's behavioral health risk stratification can help "
                 "them close care gaps and hit quality benchmarks.\n\n"
                 "**Task:** Write a complete RTCFC prompt that would produce this brief. "
@@ -1081,7 +1083,7 @@ If any of these are missing, add them before submitting.
                 "ACO medical director about BHIQ risk stratification. Slight paraphrasing is fine.\n\n"
                 "3. Audience concern: mentions at least one of the following, anywhere in the "
                 "prompt — care gaps, closing care gaps, quality benchmarks, quality metrics, "
-                "total cost of care, ACO REACH performance, utilization, or similar ACO priority. "
+                "total cost of care, LEAD or ACO REACH performance, utilization, or similar ACO priority. "
                 "Phrases like 'help them close care gaps and hit quality benchmarks' satisfy this "
                 "criterion in full even if they appear inside the Task or Context section.\n\n"
                 "4. Format: specifies at least one of page length, word count, number of sections, "
@@ -1096,8 +1098,8 @@ If any of these are missing, add them before submitting.
                 "ACO operations, and behavioral health analytics.\n\n"
                 "[TASK] Write a one-page brief for a regional ACO medical director explaining how "
                 "NeuroFlow's BHIQ behavioral health risk stratification platform can help the ACO "
-                "close behavioral health care gaps and improve ACO REACH quality benchmarks.\n\n"
-                "[CONTEXT] The medical director oversees an ACO participating in ACO REACH. Their "
+                "close behavioral health care gaps and improve LEAD Model quality benchmarks.\n\n"
+                "[CONTEXT] The medical director oversees an ACO participating in the CMS LEAD Model. Their "
                 "priorities are closing care gaps, improving quality metrics, and demonstrating "
                 "total cost of care savings to CMS.\n\n"
                 "[FORMAT] One page. Three sections: the problem with unidentified behavioral health "

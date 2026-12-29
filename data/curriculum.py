@@ -16,6 +16,7 @@ TRACKS = {
         "lessons": {
             1: {
                 "title": "Types of AI: what they are and how they differ",
+                "last_reviewed": CONTENT_REVIEW,
                 "type": "concept_check",
                 "time_estimate": 8,
                 "has_video": False,
@@ -27,6 +28,7 @@ TRACKS = {
             },
             2: {
                 "title": "Machine learning and predictive models",
+                "last_reviewed": CONTENT_REVIEW,
                 "type": "quiz",
                 "time_estimate": 8,
                 "has_video": False,
@@ -38,6 +40,7 @@ TRACKS = {
             },
             3: {
                 "title": "NLP, large language models, and generative AI in healthcare",
+                "last_reviewed": CONTENT_REVIEW,
                 "type": "quiz",
                 "time_estimate": 8,
                 "has_video": False,
@@ -218,6 +221,7 @@ TRACKS = {
             },
             9: {
                 "title": "Putting it together: a complete prompt",
+                "last_reviewed": CONTENT_REVIEW,
                 "type": "graded_challenge",
                 "time_estimate": 10,
                 "has_video": False,

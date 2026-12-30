@@ -312,9 +312,7 @@ submission. The role of human judgment does not disappear with AI; it shifts.
     },
     4: {
         "concept": """
-<iframe width="100%" height="380" src="https://www.youtube.com/embed/Xywb17-TWdw" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius:6px; display:block; margin:16px 0;"></iframe>
-
-*This video predates the December 2026 update. Where it differs from the text, follow the text.*
+<iframe width="100%" height="380" src="https://www.youtube.com/embed/7vg9fRX7yKk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius:6px; display:block; margin:16px 0;"></iframe>
 
 Behavioral health partners, federal program officers, and health system due diligence teams now ask governance questions in almost every serious conversation about NeuroFlow's AI. These questions are becoming more common. In 2026, states enacted 44 health AI laws across 24 states, according to Manatt Health. Clinical AI in behavioral health drew the most attention.
 
@@ -328,7 +326,7 @@ Regulators treat clinical AI differently depending on what the AI does, who it t
 
 **Autonomous clinical AI** takes action without clinician review. This is the category FDA regulates most heavily. NeuroFlow does not build or deploy autonomous clinical AI.
 
-**Patient-facing AI agents** interact with patients directly rather than through a clinician in a therapeutic capacity. Therapeutic chatbots and autonomous symptom triage tools fall here. NeuroFlow does not offer patient-facing AI chatbots.
+**Patient-facing AI agents** interact with patients directly rather than through a clinician in a therapeutic capacity. Therapeutic chatbots and autonomous symptom triage tools fall here. The NeuroFlow solution does not include AI therapy or AI chatbots for patients. Always say "for patients."
 
 **Staff-facing AI tools** help our own teams or a client's staff do their work, such as finding information or options. Some of these tools use generative AI. **Do not tell a partner that NeuroFlow has no generative AI in its products.**
 
@@ -369,7 +367,7 @@ These laws are the closest to our work, so read them carefully.
 - **Some laws limit AI that detects emotions or mental states.** Send any question about risk detection to legal.
 - **Recording a session often requires written consent.**
 
-NeuroFlow does not offer AI therapy or patient-facing AI chatbots. That answers part of the question. Whether a specific product fits a specific state's law is a legal question, and legal answers it.
+The NeuroFlow solution does not include AI therapy or AI chatbots for patients. That answers part of the question. Whether a specific product fits a specific state's law is a legal question, and legal answers it.
 
 **Colorado changed its broader AI law**
 
@@ -391,8 +389,8 @@ When a partner raises concerns about "automated AI" reaching patients, establish
 |---|---|
 | **Is your AI FDA-regulated?** | Our clinical tools are designed to operate as non-device clinical decision support under the 21st Century Cures Act. They give information to a licensed clinician, who can review the basis for it. Legal can confirm how that applies to a specific product. |
 | **Does your AI make clinical decisions?** | No. Our clinical tools inform a licensed clinician, who keeps full authority over the decision. |
-| **Does your AI talk with patients?** | We do not offer patient-facing AI chatbots or AI therapy. Patients do receive automated messages, such as assessments like the PHQ-9, educational content written in advance, and crisis resources. Rules decide when those are sent. |
-| **Can you deploy legally in our state given the new AI laws?** | Our clinical tools support licensed clinicians, who make the decisions. We do not offer AI therapy or patient-facing AI chatbots. State laws differ and are changing quickly, so our legal team reviews specific products and states. I can connect them with yours. |
+| **Does your AI talk with patients?** | Our solution does not include AI therapy or AI chatbots for patients. Patients do receive automated messages, such as assessments like the PHQ-9, educational content written in advance, and crisis resources. Rules decide when those are sent. |
+| **Can you deploy legally in our state given the new AI laws?** | Our clinical tools support licensed clinicians, who make the decisions. Our solution does not include AI therapy or AI chatbots for patients. State laws differ and are changing quickly, so our legal team reviews specific products and states. I can connect them with yours. |
 | **Do you use generative AI?** | I want to give you a current and accurate answer for the product you are considering, so let me bring in our Contracting team. |
 
 **Answer first, then hand off**
@@ -405,18 +403,19 @@ You can always give the answers above. Bring in another team when the partner ne
 
 | The partner asks about | Send it to |
 |---|---|
-| Opening an AI review, a questionnaire, contract terms, or documents under an NDA | Contracting |
+| Patient safety, including suicide risk detection and response | Clinical leadership |
+| An AI review, a questionnaire, contract terms, documents under an NDA, generative AI, or adding another company's chat tool | Contracting |
 | Whether NeuroFlow or a product complies with a law or regulation | Legal |
 | A security control, certification, or infrastructure detail | Head of Information Security |
 | How a model works, its training data, or its performance | Data Science |
 
-Also hand off when a partner will rely on your answer for their own compliance, or asks anything about suicide risk detection. If you are not sure which team to use, start with Contracting.
+Always send questions about suicide risk to clinical leadership. Also hand off when a partner will rely on your answer for their own compliance. For anything not in the table, start with Contracting.
 
 Give the general answer, name what you cannot confirm, and offer the connection. For example:
 
-> *"Our clinical tools support licensed clinicians, and they make the decisions. We do not offer AI therapy. I can't confirm how your state's law applies to a specific product, so let me connect you with our legal team for a formal answer."*
+> *"Our clinical tools support licensed clinicians, and they make the decisions. Our solution does not include AI therapy or AI chatbots for patients. I can't confirm how your state's law applies to the product you are considering, so I'd like to connect you with our legal team. I'll send the introduction after this call and follow up with you on timing."*
 
-Do not put any of this in writing yourself. Do not state a position on FDA, HTI-1, HTI-5, or state law beyond the answers in the table.
+You can send an email to make the introduction. Do not answer the question in it. Do not state a position on FDA, HTI-1, HTI-5, or state law beyond the answers in the table.
 
 The rate of change in clinical AI governance means specific rules, deadlines, and enforcement priorities shift frequently. The underlying skill, recognizing a governance question, speaking to it at a literate level, and routing it correctly, is stable.
 """,
@@ -430,7 +429,7 @@ The rate of change in clinical AI governance means specific rules, deadlines, an
                 ),
                 "options": [
                     "I can't comment on state AI laws. Someone from our regulatory team will get back to you.",
-                    "Our clinical tools support licensed clinicians, and those clinicians make the decisions. We do not offer AI therapy or patient-facing AI chatbots. Illinois and Texas each have their own rules, so our legal team should confirm how they apply to the products you are considering. I can set up that conversation this week.",
+                    "Our clinical tools support licensed clinicians, and those clinicians make the decisions. Our solution does not include AI therapy or AI chatbots for patients. I can't confirm how Illinois and Texas law apply to the products you are considering, so I'd like to connect you with our legal team. I'll send the introduction after this call.",
                     "Yes, and here is the framework. NeuroFlow is exempt from those state AI laws because our headquarters is in Pennsylvania. States can only regulate business enterprises in states in which those organizations are headquartered. I can send your legal team's review on this and connect you with our regulatory team if they want to discuss our exemption in these states.",
                     "Yes. Every state AI law targets chatbots or AI that acts without a clinician, and NeuroFlow does neither. You can tell your legal team that we are compliant in both states.",
                 ],

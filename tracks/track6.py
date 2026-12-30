@@ -303,10 +303,6 @@ Downloads: `~/Downloads/folder-name`
     },
     3: {
         "concept": """
-<iframe width="100%" height="380" src="https://www.youtube.com/embed/LOjH50biHZI" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius:6px; display:block; margin:16px 0;"></iframe>
-
-*This video was recorded before chat and Cowork became one Claude. The ideas still apply. Follow the written steps for where to click.*
-
 A scheduled task is an instruction you write once. Claude runs it on the days and times you choose.
 
 **How to create one**

@@ -95,7 +95,7 @@ DIAGRAMS["rtcfc"] = """
 DIAGRAMS["connector_ecosystem"] = """
 <svg width="100%" viewBox="0 0 680 360" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>Examples of connectors NeuroFlow teams use</title>
-<desc>Claude at the center, linked to Slack, Google Drive, Salesforce, HubSpot, Atlassian, Asana, Gmail, and Google Calendar.</desc>
+<desc>Claude at the center, linked to Slack, Google Drive, Salesforce, GitHub, Atlassian, Monday, Gmail, and Google Calendar.</desc>
 <text x="340" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" fill="#161BAA">Examples of connectors NeuroFlow teams use</text>
 <line x1="340" y1="186" x2="340" y2="64" stroke="#2EA799" stroke-width="1"/>
 <line x1="340" y1="186" x2="474" y2="100" stroke="#2EA799" stroke-width="1"/>
@@ -114,11 +114,11 @@ DIAGRAMS["connector_ecosystem"] = """
 <rect x="476" y="168" width="108" height="36" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
 <text x="530" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">Salesforce</text>
 <rect x="420" y="254" width="108" height="36" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
-<text x="474" y="276" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">HubSpot</text>
+<text x="474" y="276" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">GitHub</text>
 <rect x="286" y="290" width="108" height="36" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
 <text x="340" y="312" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">Atlassian</text>
 <rect x="152" y="254" width="108" height="36" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
-<text x="206" y="276" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">Asana</text>
+<text x="206" y="276" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">Monday</text>
 <rect x="96" y="168" width="108" height="36" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
 <text x="150" y="190" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="500" fill="#1A6860">Gmail</text>
 <rect x="152" y="82" width="108" height="36" rx="6" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>

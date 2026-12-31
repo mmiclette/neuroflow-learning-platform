@@ -150,8 +150,10 @@ the wrong information into the wrong tool creates legal and compliance risk.
 Almost everything related to your daily work. Internal strategy documents, product
 specifications, partner briefs, RFPs, policy drafts, competitive analysis, meeting notes,
 code, data models, presentations, customer agreements, and email drafts are all appropriate.
-Claude Teams does not train Anthropic's models on your conversations and operates under
-data agreements that protect NeuroFlow's proprietary information.
+By default, Anthropic does not train its models on your conversations in Claude Teams, and data
+agreements protect NeuroFlow's proprietary information. One exception matters. When you click thumbs
+up or thumbs down on a response, Anthropic stores that conversation and may use it for training. Do
+not use those buttons in a conversation that contains confidential information.
 
 **What you cannot put into Claude Teams**
 
@@ -279,7 +281,9 @@ it takes when you bring it in.
                 "question": "Who is responsible for a work product created with Claude's help?",
                 "options": [
                     "I am. Claude assists, and I am accountable",
-                    "Claude is, because it generated the content I submitted",
+                    "The colleague who reviews it, because they approve it",
+                    "The Claude admin, because they approved the tool",
+                    "Claude is, because it generated the content",
                 ],
                 "correct_index": 0,
                 "hint": "Claude is a tool. The person who submits the work is responsible for it.",
@@ -349,8 +353,9 @@ match in the same area.
 documents, answering specific questions, and grammar and spelling checks. Uses the least
 allocation per exchange.
 
-**Sonnet:** a strong default for daily work. Handles document analysis, structured writing,
-and multi-step tasks.
+**Sonnet:** a strong choice for daily work. Handles document analysis, structured writing,
+and multi-step tasks. Check the model selector before you start, because Team accounts usually
+open with Opus selected. Switch to Sonnet for routine work.
 
 **Opus:** for complex reasoning and longer projects. Use it for judgment across
 competing considerations, analysis of long documents, or nuanced policy and
@@ -682,7 +687,7 @@ Knowing what Claude can do helps you ask for the right thing. You do not have to
 
 [[CLAUDE_DESIGN_IMAGE]]
 
-*Claude Design as it looked at launch in April 2026.*
+*Claude Design at launch in April 2026. Design now opens inside Claude, so your screen will look different.*
 
 **Claude Code, for work that lives in a folder**
 
@@ -732,15 +737,15 @@ Longer work uses more of your allocation. A short question uses the least. Resea
             },
             {
                 "question": (
-                    "Your team uses HubSpot for deal tracking. You want Claude to reference your "
-                    "most recent deal notes from HubSpot during a conversation, without copying "
-                    "and pasting them manually. What do you need?"
+                    "Your team tracks its work in Jira. You want Claude to use the latest notes "
+                    "on a ticket during a conversation, without copying and pasting them. What "
+                    "do you need?"
                 ),
                 "options": [
-                    "Upload a HubSpot export to a Project knowledge file before each conversation",
-                    "The HubSpot connector active so Claude can retrieve deal notes directly during the conversation",
-                    "Switch to Opus, which has access to more external data sources",
-                    "A scheduled task that downloads HubSpot notes to a local folder first",
+                    "A Jira export uploaded to a Project before each conversation",
+                    "The Atlassian connector turned on, so Claude can read the ticket",
+                    "The Opus model, because it can reach more outside data sources",
+                    "A scheduled task that saves Jira notes to a folder first",
                 ],
                 "correct_index": 1,
                 "hint": "The feature that creates a live bridge between Claude and external services during a conversation.",

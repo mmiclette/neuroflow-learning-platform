@@ -1,5 +1,7 @@
 # tracks/track4.py — Track 4: Skills and Projects, 8 lessons
 
+import re
+
 import streamlit as st
 from utils.quiz import render_quiz
 from utils.challenge import render_graded_challenge
@@ -81,6 +83,7 @@ of new conversations, that background belongs in a Project.
                     "Claude generates a generic value proposition since it cannot access company documents",
                 ],
                 "correct_index": 1,
+                "hint": "What did the person who built the Project already add to it?",
             },
             {
                 "question": (
@@ -189,7 +192,7 @@ Claude reads the conversation, identifies the implicit role and constraints, and
                 "You have been working with Claude on a conversation drafting value proposition "
                 "emails for health system and payer audiences. You want to turn this into a "
                 "Project the whole BD team can use.\n\n"
-                "**Task:** Write a single sentence asking Claude to generate Project instructions "
+                "**Task:** Write a short prompt, one to three sentences, asking Claude to generate Project instructions "
                 "from this conversation. Your prompt should ask Claude to review the conversation, "
                 "specify the Project's purpose, and name the knowledge files that should be "
                 "referenced — a product positioning doc and case studies uploaded as Project "
@@ -199,8 +202,8 @@ Claude reads the conversation, identifies the implicit role and constraints, and
             ),
             "broken_example": "",
             "rubric": (
-                "The learner is writing a single-sentence prompt. Score 25 points for each "
-                "of the following four elements present in the sentence:\n\n"
+                "The learner is writing a short prompt of one to three sentences. Score 25 points for each "
+                "of the following four elements present in the prompt:\n\n"
                 "1. Asks Claude to review the current conversation — phrases like 'review this "
                 "conversation', 'based on what we discussed', or 'from this session'.\n\n"
                 "2. Names the Project's purpose — the BD team, value proposition emails, "
@@ -213,7 +216,7 @@ Claude reads the conversation, identifies the implicit role and constraints, and
                 "in plain language — e.g. 'Your prompt did not ask Claude to review the "
                 "conversation' or 'Your prompt did not name any knowledge files to reference.' "
                 "Do not give generic feedback like 'include more detail.' "
-                "A genuine single sentence that covers all four elements earns full marks."
+                "A prompt that covers all four elements earns full marks, whether it uses one sentence or a few."
             ),
             "model_answer": (
                 "Review this conversation and write Claude Project instructions I can paste "
@@ -549,7 +552,7 @@ The right question before requesting any output format is: what will the recipie
 
 If the recipient needs to edit and share a document, request a Word file. It opens directly in Word or Google Docs and allows immediate editing.
 
-If the output is structured data with formulas or column logic, request an Excel spreadsheet. Claude will apply correct column structure and formatting.
+If the output is structured data with formulas or column logic, decide who will edit it. A spreadsheet artifact suits a team that will work on it in Claude. Request an Excel file when someone outside NeuroFlow needs their own copy.
 
 If the output is interactive, ask for an artifact. A savings calculator, a comparison tool, or a dashboard all fit. Share the link with colleagues. If a client needs it, check that external sharing is allowed first.
 
@@ -560,18 +563,18 @@ If the output needs to be a finished document ready for distribution, request a 
         "quiz": [
             {
                 "question": (
-                    "You ask Claude to build a site-by-site completion rate tracker in a "
-                    "spreadsheet to share externally with program partners. You watch it "
-                    "start generating an HTML page. What should you do?"
+                    "Program partners outside NeuroFlow need a completion rate tracker they can "
+                    "edit in Excel. You ask Claude for it and watch it start to build an "
+                    "interactive web page. What should you do?"
                 ),
                 "options": [
-                    "Stop it and say you need an Excel file with named columns",
-                    "Wait for it to finish — it is faster to convert after it completes",
-                    "Let it continue — HTML is fine, you can share the file directly",
-                    "Let it continue — HTML generates a URL you can share",
+                    "Stop it and ask for an Excel file with the columns you need",
+                    "Let it finish, then ask partners to copy the numbers from the page",
+                    "Let it finish, because a shared page can be edited in Excel",
+                    "Start a new conversation, because Claude cannot switch formats",
                 ],
                 "correct_index": 0,
-                "hint": "If the format is wrong, stopping early saves more time than converting after completion.",
+                "hint": "What do the partners need to do with the tracker once they have it?",
             },
             {
                 "question": (
@@ -977,33 +980,24 @@ def _render_search_sandbox(lesson_id: int) -> bool:
     ss = st.session_state[state_key]
 
     st.markdown("---")
-    st.markdown("### Live sandbox — web search")
+    st.markdown("### Practice: write a search prompt")
     st.markdown(
         "NeuroFlow's quality team needs a summary of the 2026 HEDIS behavioral health "
         "quality measures. Write a prompt to retrieve this information from Claude. "
         "**Include an explicit instruction to search the web** so Claude retrieves current "
-        "measures rather than answering from training data."
+        "measures rather than answering from training data. This exercise checks your wording. "
+        "It does not send the prompt to Claude."
     )
 
     if ss["submitted"]:
-        st.success("✓ Sandbox complete")
-        if ss["searched"]:
-            st.markdown(
-                '<div style="background:#F0FBF9;border:1px solid #2EA799;border-radius:6px;'
-                'padding:8px 14px;margin-bottom:8px;font-size:13px;color:#1A6860;">'
-                '✓ Your prompt includes an explicit search instruction — '
-                'Claude will retrieve current information rather than relying on training data.</div>',
-                unsafe_allow_html=True,
-            )
-        else:
-            st.markdown(
-                '<div style="background:#FFF3F3;border:1px solid #F16061;border-radius:6px;'
-                'padding:8px 14px;margin-bottom:8px;font-size:13px;color:#C0392B;">'
-                '⚠ Your prompt does not include an explicit search instruction — '
-                'Claude may answer from training data instead of retrieving current measures. '
-                'Try adding a phrase like "search the web" or "find current information".</div>',
-                unsafe_allow_html=True,
-            )
+        st.success("✓ Practice complete")
+        st.markdown(
+            '<div style="background:#F0FBF9;border:1px solid #2EA799;border-radius:6px;'
+            'padding:8px 14px;margin-bottom:8px;font-size:13px;color:#1A6860;">'
+            '✓ Your prompt includes an explicit search instruction — '
+            'Claude will retrieve current information rather than relying on training data.</div>',
+            unsafe_allow_html=True,
+        )
         return True
 
     input_key = f"{state_key}_input"
@@ -1021,13 +1015,19 @@ def _render_search_sandbox(lesson_id: int) -> bool:
                 return False
 
             # Check for explicit search instruction — no API call needed
-            search_keywords = [
-                "search the web", "search the internet", "search online",
-                "web search", "look up", "find current", "retrieve current",
-                "search for", "google", "browse", "find online",
-            ]
-            searched = any(kw in prompt.lower() for kw in search_keywords)
-            ss["searched"] = searched
+            searched = bool(re.search(
+                r"\b(search|web|internet|online|google|browse|look up|"
+                r"find current|retrieve current)\b",
+                prompt.lower(),
+            ))
+            if not searched:
+                st.warning(
+                    "Your prompt does not tell Claude to search. Claude may answer from "
+                    "training data instead of finding the current measures. Add a phrase such "
+                    "as \"search the web\" and submit again."
+                )
+                return False
+            ss["searched"] = True
             ss["submitted"] = True
             complete_lesson(TRACK_ID, lesson_id)
             st.rerun()

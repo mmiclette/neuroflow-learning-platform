@@ -42,7 +42,7 @@ TRACKS = {
             },
             3: {
                 "title": "NLP, large language models, and generative AI in healthcare",
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": "2026-12-31",
                 "type": "quiz",
                 "time_estimate": 8,
                 "has_video": False,
@@ -125,7 +125,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": "2026-12-31",
             },
         },
     },
@@ -160,6 +160,7 @@ TRACKS = {
             },
             3: {
                 "title": "Grounding Claude with examples",
+                "last_reviewed": "2026-12-31",
                 "type": "quiz",
                 "time_estimate": 5,
                 "has_video": False,
@@ -202,6 +203,7 @@ TRACKS = {
             },
             7: {
                 "title": "Chain-of-thought and gating",
+                "last_reviewed": "2026-12-31",
                 "type": "quiz",
                 "time_estimate": 8,
                 "has_video": False,
@@ -220,11 +222,11 @@ TRACKS = {
                 "has_sandbox": False,
                 "api_calls": False,
                 "review_cadence_days": 180,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": "2026-12-31",
             },
             9: {
                 "title": "Putting it together: a complete prompt",
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": "2026-12-31",
                 "type": "graded_challenge",
                 "time_estimate": 10,
                 "has_video": False,
@@ -260,7 +262,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": True,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": "2026-12-31",
             },
             3: {
                 "title": "Claude Skills: instant domain expertise",
@@ -291,7 +293,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": "2026-12-31",
             },
             6: {
                 "title": "Web search, Research, and effort",
@@ -301,7 +303,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": True,
                 "api_calls": True,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": "2026-12-31",
             },
             7: {
                 "title": "Style, tone, and customization",
@@ -407,7 +409,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": True,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": "2026-12-31",
             },
             3: {
                 "title": "Scheduled and recurring tasks",
@@ -448,7 +450,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": "2026-12-31",
             },
         },
     },
@@ -487,7 +489,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": "2026-12-31",
             },
             4: {
                 "title": "CLAUDE.md: instructions for a folder",
@@ -578,7 +580,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": "2026-12-31",
             },
             2: {
                 "title": "CLAUDE.md for a codebase",
@@ -619,7 +621,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": "2026-12-31",
             },
             6: {
                 "title": "Writing evals for agent behavior",

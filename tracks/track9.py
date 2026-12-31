@@ -85,7 +85,7 @@ claude
 
 **Permission modes**
 
-Press Shift+Tab to change modes. Manual asks before risky edits or commands. Accept edits lets file edits through and still asks before running commands. Plan reads and proposes before it starts work. Auto uses a background safety check in place of most prompts. Use Manual or Plan for production repositories, and review the diff before you commit in every mode.
+Press Shift+Tab to change modes. Manual asks before risky edits or commands. Accept edits lets file edits through, along with common file commands such as `mv`, `cp`, and `rm` inside your working directory. It still asks before most other commands. Plan reads and proposes before it starts work. Auto uses a background safety check in place of most prompts. Use Manual or Plan for production repositories, and review the diff before you commit in every mode.
 
 **Connect an MCP server**
 
@@ -399,7 +399,7 @@ This single instruction prevents Claude from making a confident-sounding change 
 Building with Claude as a platform is different from using Claude as a product. This lesson
 covers the four surfaces NeuroFlow engineers can use to build Claude-powered workflows.
 
-**The Claude Console (console.anthropic.com)**
+**The Claude Console (platform.claude.com)**
 
 Get API keys, monitor usage, run the Workbench, and manage billing. Every programmatic
 integration starts here. The **Workbench** lets you test prompts, adjust system messages, change

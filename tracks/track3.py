@@ -185,8 +185,8 @@ Effective prompts close that gap by specifying format, constraints, audience, an
 [[WHEN_TO_GROUND_DIAGRAM]]
 
 Describing what you want and showing Claude what you want are two different prompts. For tasks
-where output consistency matters, providing one to three examples of the desired output is
-more reliable than any description.
+where output consistency matters, providing three to five varied examples of the desired output is
+often more reliable than a description alone.
 
 This technique is called few-shot prompting. You include example input/output pairs directly
 inside your prompt. Claude reads the examples, identifies the pattern, and replicates it.
@@ -232,14 +232,14 @@ Showing Claude what the output should *not* look like is often more efficient th
         "quiz": [
             {
                 "question": (
-                    "A BD team member wants every value proposition Claude produces for health "
-                    "system audiences to end with a sentence referencing total cost of care impact. "
-                    "They have a detailed RTCFC prompt but Claude keeps ending with quality-metric "
-                    "language. What addition would most reliably fix this?"
+                    "A BD team member's prompt already says to end each value proposition with a "
+                    "sentence about total cost of care. Claude follows the rule, but the length, "
+                    "tone, and structure of the closing change every time. What addition would "
+                    "most reliably make the closings match?"
                 ),
                 "options": [
-                    "Add a constraint: 'Always end with a sentence about total cost of care impact.'",
-                    "Provide one or two example value propositions that end the way she wants",
+                    "Repeat the same rule in capital letters at the top and bottom of the prompt",
+                    "Provide three example value propositions that close the way she wants",
                     "Add a stronger Role that emphasizes financial expertise over clinical knowledge",
                     "Switch to a stepped prompt that produces the ending sentence in a separate step",
                 ],
@@ -408,8 +408,9 @@ deliverable, unlike `<examples>` which gives sample inputs and outputs to learn 
 `<question>`: holds a specific question about a document. Use when asking Claude several
 distinct questions about the same source material.
 
-`<thinking>`: holds Claude's working notes. Use when you want Claude to reason through a
-problem out loud before giving you a final answer.
+`<thinking>`: older prompts used this tag to make Claude reason before it answered. You rarely
+need it now, because current models reason on their own. To check Claude's logic, ask it to explain
+the main reasons for its answer.
 
 **A complete example**
 
@@ -689,6 +690,13 @@ Then provide a structured recommendation.
 This is faster but gives you less control. Use it when the reasoning dimensions are clear
 and you trust Claude's judgment on how to weigh them.
 
+**What current models already do**
+
+Current Claude models can reason through a problem before they answer, even when you do not ask. For
+a harder problem, raise the effort level before you add step-by-step instructions. Lesson 4.6 covers
+effort. Naming the considerations still helps, because it tells Claude what matters to you and gives
+a reviewer something to check.
+
 **When CoT helps**
 
 - Complex decisions with multiple competing factors
@@ -785,7 +793,7 @@ faster and sufficient.
                 ),
                 "options": [
                     "Should NeuroFlow partner with this health system? Give me your honest assessment of whether it's a good fit. Conduct a web search and review their strategic goals and new leadership hires.",
-                    "Think through this step by step. Consider: the contract terms and financial implications, the market access this partnership opens, the internal resources required, and how it fits our current strategic priorities. Then provide a structured recommendation. Stop after each step, before proceeding to the next so we can review the output.",
+                    "Assess the contract terms, market access, resources, and strategic fit in that order. Stop after each one so I can review it, then give a structured recommendation.",
                     "List the pros and cons of this partnership, covering financials, market access, and strategic fit. Include market access, resource requirements, and strategic fit.",
                     "What do you think about this partnership opportunity? What makes this health system a good fit? What makes it a poor fit?",
                 ],
@@ -799,7 +807,7 @@ faster and sufficient.
                 ),
                 "options": [
                     "Yes: CoT always improves output quality regardless of task type",
-                    "No: this is a simple factual question that does not require step-by-step reasoning; adding CoT would produce unnecessary output without improving accuracy",
+                    "No: this is a simple factual question, so step-by-step reasoning adds length without improving accuracy",
                     "Yes: medical questions always benefit from CoT to ensure accuracy, this will ensure you have the correct answer without needing confirmation",
                     "No: CoT only works for coding tasks",
                 ],
@@ -984,10 +992,10 @@ happens.
                     "produce a useful revision?"
                 ),
                 "options": [
-                    "Make this better",
-                    "This doesn't sound right, please fix it",
+                    "Make this better and more useful for the partner",
+                    "This doesn't sound right, so please fix the tone",
                     "Cut to 200 words and rewrite in a direct, conversational tone",
-                    "Try again",
+                    "Try again and take a different approach this time",
                 ],
                 "correct_index": 2,
                 "hint": "Effective feedback is specific and testable; it names the exact change to make.",
@@ -1026,8 +1034,7 @@ happens.
                 "correct_index": 1,
                 "hint": (
                     "Aggressive capitalization and criticism like 'DO NOT BE LAZY' add noise "
-                    "without improving clarity. Current Claude models respond well to calm, precise "
-                    "framing than to emotionally charged or forceful instructions."
+                    "without improving clarity. Current Claude models respond better to calm, precise framing than to emotionally charged or forceful instructions."
                 ),
             },
         ],
@@ -1103,9 +1110,8 @@ If any of these are missing, add them before submitting.
                 "priorities are closing care gaps, improving quality metrics, and demonstrating "
                 "total cost of care savings to CMS.\n\n"
                 "[FORMAT] One page. Three sections: the problem with unidentified behavioral health "
-                "risk in ACO populations, how BHIQ identifies that risk before it drives utilization, "
-                "and what outcomes ACOs have achieved. End with a two-sentence call to action.\n\n"
-                "[CONSTRAINTS] Do not include unverifiable statistics. Do not mention specific "
+                "risk in ACO populations, how BHIQ identifies that risk before it drives utilization, and what the ACO's first steps would be. Use only the attached BHIQ product document for facts about the platform. End with a two-sentence call to action.\n\n"
+                "[CONSTRAINTS] Do not include any statistic that is not in the attached document. Do not mention specific "
                 "competitors. Do not use clinical jargon; write for a physician executive, not a clinician."
             ),
             "hints": [

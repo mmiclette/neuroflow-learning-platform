@@ -45,7 +45,7 @@ is missing, ask your Claude admin.
 
 Connectors are not passive. When you enable a connector, Claude reads it as an available
 capability and will invoke it autonomously when your prompt calls for it. Ask Claude to
-find a contact with HubSpot enabled, and Claude will query HubSpot without waiting for
+find an open item on a board with Monday enabled, and Claude will query Monday without waiting for
 an explicit instruction to do so. Specific prompts produce better-targeted retrieval.
 Vague requests increase the chance Claude pulls from the wrong source or retrieves
 more than you need.
@@ -74,11 +74,11 @@ the recipient, the record, and the new value.
 
 Each connector has a defined scope, which can change as services add features. Google Drive reads and searches files. Gmail reads,
 drafts, and sends email. Google Calendar reads events and creates new ones. Slack reads
-channel messages and can send or draft messages. HubSpot reads and writes contacts,
-companies, deals, and notes. Salesforce reads and writes CRM records, and optional Track 10 covers our
+channel messages and can send or draft messages. Monday reads and updates board items. GitHub
+lets Claude read files in the repositories you choose, and Claude Code can also change code when
+you allow it. Salesforce reads and writes CRM records, and optional Track 10 covers our
 rules for using it. Connect only the sales Salesforce, because other Salesforce systems here hold
-patient information. Asana reads and
-creates tasks. Monday reads and updates board items. Understanding what a connector can
+patient information. Understanding what a connector can
 modify helps you decide what to enable and what to leave off.
 
 **Disconnecting a connector**
@@ -377,7 +377,7 @@ Skills define how Claude approaches a specific type of task. They carry the doma
 
 **Connectors**
 
-Connectors give Claude access to external tools like Slack, Google Drive, or HubSpot. Use a connector when the task requires Claude to pull live data or take action in another tool, like summarizing a document from Drive or posting an update to Slack. Connectors solve access problems. They do not define how Claude works once it has the information, and they do not automate multi-step processes on their own.
+Connectors give Claude access to external tools like Slack, Google Drive, or Monday. Use a connector when the task requires Claude to pull live data or take action in another tool, like summarizing a document from Drive or posting an update to Slack. Connectors solve access problems. They do not define how Claude works once it has the information, and they do not automate multi-step processes on their own.
 
 **Plugins**
 
@@ -401,17 +401,13 @@ Use the lightest combination that achieves the result. Each added layer increase
                     "A NeuroFlow communications manager is writing a 300-word LinkedIn post "
                     "announcing NeuroFlow's participation in a new federal program. All relevant "
                     "details are in a PDF they have attached to the conversation. "
-                    "What is the right approach?\n\n"
-                    "A) Prompt only\n"
-                    "B) Connector\n"
-                    "C) Plugin\n"
-                    "D) Combination — connector and plugin"
+                    "What is the right approach?"
                 ),
                 "options": [
-                    "A) Prompt only — all source material is attached and the deliverable is text",
-                    "B) Connector — LinkedIn requires a connector to draft and post",
-                    "C) Plugin — the Marketing plugin is required for social content",
-                    "D) Combination — the Marketing plugin plus a connector to pull program details",
+                    "A prompt only, because the source is attached and the output is text",
+                    "A connector, because Claude needs LinkedIn access to draft a post",
+                    "The Marketing plugin, because social content requires one",
+                    "The Marketing plugin plus a connector to pull the program details",
                 ],
                 "correct_index": 0,
                 "hint": "Everything Claude needs is attached. What would another layer add?",
@@ -452,9 +448,9 @@ Use the lightest combination that achieves the result. Each added layer increase
                     "connectors, set up the same way. What fits best?"
                 ),
                 "options": [
-                    "A longer prompt that everyone copies",
+                    "A longer prompt that everyone copies into each new conversation",
                     "A plugin that packages the skills and connectors together",
-                    "A separate Project for each person",
+                    "A separate Project that each person builds and maintains",
                     "A scheduled task",
                 ],
                 "correct_index": 1,

@@ -2,6 +2,8 @@
 # Reusable quiz component. Enforces the 3-wrong-answer restart rule.
 # Returns True when all questions answered correctly; False otherwise.
 
+import random
+
 import streamlit as st
 from utils.session import complete_lesson, reset_quiz
 
@@ -50,6 +52,13 @@ def render_quiz(
                 or not isinstance(ci, int) or not (0 <= ci < len(opts))):
             st.error(f"Quiz data error on question {i + 1}. Please report this.")
             return False
+
+    # Show the options in a random order, so the position of the correct answer
+    # gives nothing away. The seed stays in session state, which keeps the order
+    # steady while the learner works. A restart clears the state and reshuffles.
+    # correct_index and option_hints still refer to the authored order.
+    if "order_seed" not in qs:
+        qs["order_seed"] = random.randrange(1_000_000)
 
     st.markdown(f"### {label}")
 
@@ -131,10 +140,13 @@ def render_quiz(
         unsafe_allow_html=True,
     )
 
+    display_options = list(q["options"])
+    random.Random(f"{qs['order_seed']}-{q_idx}").shuffle(display_options)
+
     radio_key = f"{state_key}_q{q_idx}_radio"
     selected = st.radio(
         "Select your answer:",
-        q["options"],
+        display_options,
         key=radio_key,
         label_visibility="collapsed",
         index=None,

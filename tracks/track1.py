@@ -212,7 +212,7 @@ confusion staff encounter in partner and customer conversations:
 - **LLMs:** Claude Teams for internal work, and generative AI in some product tools that support our staff. For product details, ask Data Science
 
 Each type has different capabilities, different failure modes, and different appropriate uses.
-This lesson covers the third type (large language models) and how they emerged from the
+This lesson covers the fourth type (large language models) and how they emerged from the
 broader field of natural language processing.
 
 **The evolution of NLP**
@@ -302,7 +302,7 @@ submission. The role of human judgment does not disappear with AI; it shifts.
                 "options": [
                     "AI models are more accurate than clinicians so the concern is misplaced",
                     "The concern only applies to generative AI, not to predictive models like BHIQ",
-                    "Only generative AI makes decisions, so you have nothing to be concerned with. Our models meet FDA standards and there is no regulation that will impact our work. Legislators have a strong understand of AI use cases, so our models and approaches will never be impacted by regulation at the federal or state level.",
+                    "BHIQ only acts on high-confidence scores, and a clinician can review the rest of its decisions afterward",
                     "That is the right concern to raise. BHIQ's score identifies patients who are statistically more likely to deteriorate, and it informs your judgment. The decision about what to do stays with you",
                 ],
                 "correct_index": 3,

@@ -391,6 +391,21 @@ Run the task once by hand before you rely on the schedule. Read the first two or
                 "correct_index": 3,
                 "hint": "Which one leaves the final decision with a person?",
             },
+            {
+                "question": (
+                    "Your scheduled task drafts client emails with a connected email tool. You "
+                    "want to approve every email before it is sent, even when the task runs in "
+                    "Auto. Which setting should you choose for the send tool?"
+                ),
+                "options": [
+                    "Needs approval, because Claude always stops for it",
+                    "Always allow, because you can review the emails later",
+                    "Always ask, because it holds even when the task runs in Auto",
+                    "No change, because scheduled tasks can never send email",
+                ],
+                "correct_index": 2,
+                "hint": "In Auto, Claude can use some tools without asking. Which setting still stops for you?",
+            },
         ],
     },
     4: {

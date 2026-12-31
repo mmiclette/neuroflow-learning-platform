@@ -402,7 +402,7 @@ tone requirement, prohibition on citing statistics you have not provided.
 `<format>`: holds the blueprint. Use when the structure of the output is detailed enough
 to deserve its own section.
 
-`<o>`: holds a finished example. Shows Claude a completed version of the exact
+`<output>`: holds a finished example. Shows Claude a completed version of the exact
 deliverable, unlike `<examples>` which gives sample inputs and outputs to learn a pattern.
 
 `<question>`: holds a specific question about a document. Use when asking Claude several

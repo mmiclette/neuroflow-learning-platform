@@ -5,6 +5,8 @@
 # Date of the last content review. Set per lesson below. Lessons without a
 # "last_reviewed" value fall back to DEFAULT_REVIEWED in app.py.
 CONTENT_REVIEW = "2026-12-29"
+# Lessons updated after the December 31, 2026 course review.
+PRIORITY_REVIEW = "2026-12-31"
 
 TRACKS = {
     1: {
@@ -16,7 +18,7 @@ TRACKS = {
         "lessons": {
             1: {
                 "title": "Types of AI: what they are and how they differ",
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": PRIORITY_REVIEW,
                 "type": "concept_check",
                 "time_estimate": 8,
                 "has_video": False,
@@ -60,7 +62,7 @@ TRACKS = {
                 "api_calls": False,
                 # Governance rules change frequently; keep the default 90-day
                 # review cadence so staff see a recent review date on this page.
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": PRIORITY_REVIEW,
             },
         },
     },
@@ -91,7 +93,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": PRIORITY_REVIEW,
             },
             3: {
                 "title": "Navigating the Claude Teams interface",
@@ -101,7 +103,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": PRIORITY_REVIEW,
             },
             4: {
                 "title": "Verifying Claude's output",
@@ -113,7 +115,7 @@ TRACKS = {
                 "has_sandbox": False,
                 "api_calls": True,
                 "review_cadence_days": 180,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": PRIORITY_REVIEW,
             },
             5: {
                 "title": "What Claude can do beyond answering questions",
@@ -250,7 +252,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": PRIORITY_REVIEW,
             },
             2: {
                 "title": "Building effective project instructions",
@@ -271,7 +273,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": True,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": PRIORITY_REVIEW,
             },
             4: {
                 "title": "Memory and your instructions for Claude",
@@ -281,7 +283,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": PRIORITY_REVIEW,
             },
             5: {
                 "title": "Artifacts and file creation",
@@ -311,7 +313,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": PRIORITY_REVIEW,
             },
             8: {
                 "title": "Using Skills and Projects together",
@@ -323,7 +325,7 @@ TRACKS = {
                 "diagram_id": "skills_projects",
                 "has_sandbox": False,
                 "api_calls": True,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": PRIORITY_REVIEW,
             },
         },
     },
@@ -343,7 +345,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": PRIORITY_REVIEW,
             },
             2: {
                 "title": "Plugins: extending what Claude can do",
@@ -354,7 +356,7 @@ TRACKS = {
                 "diagram_id": "plugins_by_role",
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": PRIORITY_REVIEW,
             },
             3: {
                 "title": "Prompting for connectors and plugins",
@@ -376,7 +378,7 @@ TRACKS = {
                 "diagram_id": "decision_tree",
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": PRIORITY_REVIEW,
             },
         },
     },
@@ -418,7 +420,7 @@ TRACKS = {
                 "has_diagram": False,
                 "has_sandbox": False,
                 "api_calls": False,
-                "last_reviewed": CONTENT_REVIEW,
+                "last_reviewed": PRIORITY_REVIEW,
             },
             4: {
                 "title": "Browsers and computer use",

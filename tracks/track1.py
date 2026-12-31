@@ -83,7 +83,8 @@ interpreting, and acting on AI outputs.
 | NeuroFlow Severity Score | Symbolic AI | Uses clinician-defined rules to evaluate risk factors and assign weighted increments to a cumulative score. No weights are learned from data. The model produces the same output for the same inputs every time, making it fully traceable and auditable. |
 | Journal Entry Risk Detection | NLP (rule-based) | Matches words and phrases in patient text entries that are associated with suicide risk or self-harm, and raises an alert for a person to review. It does not diagnose the patient or assess their level of risk. Because it matches defined language, it can miss phrasing that no rule covers. |
 | BHIQ Predictive Models | Statistical ML | Models built from each client's own data. They address questions such as which members may have an undiagnosed condition, who is at higher risk, who is likely to engage in care, how providers perform, and how much network capacity is needed. |
-| SmartMatch | Confirm with Data Science | Ranks eligible providers for a patient, using factors such as service needs, insurance, and provider availability. If a partner asks whether the ranking uses rules or machine learning, send the question to Data Science. |
+| SmartMatch: provider matching | Symbolic AI and statistical ML | Rules first narrow the list to providers who fit the patient's preferences, insurance, and availability. A machine learning model then ranks those providers. Send partner questions about how the model works to Data Science. |
+| SmartMatch: chat for care managers | Generative AI (an LLM with retrieval) | A care manager asks a question in plain language, such as which providers fit a member's needs. The tool looks up relevant information first, then uses it to write the answer. This method is called retrieval-augmented generation, or RAG. Care managers use it. Patients do not. The care manager checks the answer and makes the choice. |
 """,
         "quiz": [
             {
@@ -209,7 +210,7 @@ confusion staff encounter in partner and customer conversations:
 - **Symbolic AI:** the rule-based logic in the platform that controls assessment delivery and clinical alerts
 - **Statistical ML:** the BHIQ risk models, each built from one client's own data
 - **NLP:** rules that flag specific words and phrases in patient text entries that are associated with suicide risk or self-harm
-- **LLMs:** Claude Teams for internal work, and generative AI in some product tools that support our staff. For product details, ask Data Science
+- **LLMs:** Claude Teams for internal work, and generative AI in some product tools for staff, such as the SmartMatch chat for care managers. For product details, ask Data Science
 
 Each type has different capabilities, different failure modes, and different appropriate uses.
 This lesson covers the fourth type (large language models) and how they emerged from the
@@ -348,11 +349,12 @@ Partners may still ask for model information as part of their own due diligence.
 
 **The state law landscape**
 
-State laws differ, and new ones took effect throughout 2026. Learn the four categories so you can recognize the question. Do not try to memorize each law.
+State laws differ, and new ones took effect throughout 2026. Learn the five categories so you can recognize the question. Do not try to memorize each law.
 
 | Category | Examples | What the laws address |
 |---|---|---|
 | **AI in therapy and mental health care** | Illinois HB 1806, Nevada AB 406, Colorado HB 26-1195, Maine LD 2082, Rhode Island H 7349, Vermont H 816, Tennessee SB 1580 | AI that delivers therapy or presents itself as a clinician. Several also limit how licensed clinicians use AI. |
+| **Clinical decision support** | California AB 1979, California SB 503 | Keeping clinical judgment with a licensed professional, and finding and reducing bias in tools that inform care. Both take effect January 1, 2027. |
 | **Disclosure and automated decisions** | Texas SB 1188, Texas TRAIGA, California AB 3030, California AB 489, Colorado SB 26-189 | Telling patients when AI is used, not implying that AI is licensed, and giving notice when technology influences important decisions. |
 | **Consumer chatbots** | Utah HB 452, California SB 243, New York S-3008C, Washington HB 2225, Oregon SB 1546 | Chatbots that talk directly with users, including disclosure and crisis response. |
 | **Health plan use of AI** | Arizona, Connecticut, Maryland, Nebraska, Texas | AI used to deny coverage, often with a requirement for human review. |
@@ -369,9 +371,18 @@ These laws are the closest to our work, so read them carefully.
 
 The NeuroFlow solution does not include AI therapy or AI chatbots for patients. That answers part of the question. Whether a specific product fits a specific state's law is a legal question, and legal answers it.
 
+**California's laws on clinical decision support**
+
+California signed two laws on September 30, 2026. Both take effect January 1, 2027. Know them by name, because they define clinical decision support broadly. The definition includes AI that produces a prediction, classification, or recommendation that informs care.
+
+- **AB 1979 protects clinical judgment.** Health facilities, clinics, and physicians must take reasonable steps to make sure a licensed professional uses independent judgment when AI informs care. They also cannot use AI to do work that requires a license, or to direct unlicensed staff in doing that work.
+- **SB 503 addresses bias.** Developers must make reasonable efforts to find and reduce the risk of biased results. For tools with a known or foreseeable risk of bias, they must also give documentation on uses, risks, training data, and performance to the facilities, clinics, and practices that use them. Those organizations must monitor the tools for bias.
+
+A California partner may ask for bias testing results or model documentation. Do not say whether a law applies to a NeuroFlow product. Send that question to legal, and send the document request to Contracting.
+
 **Colorado changed its broader AI law**
 
-Colorado repealed SB 24-205 before it took effect. SB 26-189 replaces it on January 1, 2027, and a court case has paused enforcement for now. It focuses on notice and consumer rights when automated technology influences important decisions. Many HIPAA covered entities and business associates are exempt from most of its duties, with conditions. If a partner mentions "the Colorado AI Act," ask which law they mean, and route the details to legal.
+Colorado repealed SB 24-205 before it took effect. SB 26-189 takes its place, with an effective date of January 1, 2027. A court case has paused enforcement for now. It focuses on notice and consumer rights when automated technology influences important decisions. Many HIPAA covered entities and business associates are exempt from most of its duties, with conditions. If a partner mentions "the Colorado AI Act," ask which law they mean, and route the details to legal.
 
 **Patient engagement and the two compliance mechanisms**
 

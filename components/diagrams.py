@@ -559,8 +559,8 @@ DIAGRAMS["decision_tree"] = r"""
 # ---------------------------------------------------------------------------
 DIAGRAMS["meta_prompting"] = """
 <svg width="100%" viewBox="0 0 680 272" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Meta-prompting: 7-step process for using Claude to write a prompt</title>
-<desc>Two rows showing the meta-prompting loop: steps 1-3 are the drafting and revision cycle, steps 5-7 are deploy and run</desc>
+<title>Meta-prompting: 6-step process for using Claude to write a prompt</title>
+<desc>Two rows showing the meta-prompting loop: steps 1-3 are the drafting and revision cycle, steps 4-6 are deploy and run</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <path d="M562 56 L562 28 L340 28 L340 56" fill="none" stroke="#161BAA" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
 <text x="452" y="20" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#161BAA">revise and repeat</text>
@@ -576,7 +576,7 @@ DIAGRAMS["meta_prompting"] = """
 <rect x="241" y="56" width="186" height="28" rx="8" fill="#2EA799"/>
 <rect x="241" y="70" width="186" height="14" fill="#2EA799"/>
 <text x="249" y="74" font-family="sans-serif" font-size="9" fill="#9EE2D6">Step 2</text>
-<text x="334" y="74" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Claude drafts a prompt</text>
+<text x="350" y="74" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Claude drafts a prompt</text>
 <text x="334" y="96" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1A6860">A complete, structured prompt</text>
 <text x="334" y="110" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1A6860">ready to test and refine</text>
 <line x1="429" y1="87" x2="455" y2="87" stroke="#888888" stroke-width="1.4" marker-end="url(#arrow)"/>
@@ -584,7 +584,7 @@ DIAGRAMS["meta_prompting"] = """
 <rect x="457" y="56" width="186" height="28" rx="8" fill="#161BAA"/>
 <rect x="457" y="70" width="186" height="14" fill="#161BAA"/>
 <text x="465" y="74" font-family="sans-serif" font-size="9" fill="#9BAAEE">Step 3</text>
-<text x="550" y="74" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Revise the prompt</text>
+<text x="556" y="74" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Revise the prompt</text>
 <text x="550" y="96" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#2A3A8A">Test it, note what&apos;s off,</text>
 <text x="550" y="110" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#2A3A8A">tell Claude what to fix</text>
 <path d="M550 118 L550 156 L112 156 L112 170" fill="none" stroke="#888888" stroke-width="1.2" marker-end="url(#arrow)"/>
@@ -592,15 +592,15 @@ DIAGRAMS["meta_prompting"] = """
 <rect x="25" y="170" width="172" height="62" rx="8" fill="#EBF3FA" stroke="#478FCC" stroke-width="0.8"/>
 <rect x="25" y="170" width="172" height="28" rx="8" fill="#478FCC"/>
 <rect x="25" y="184" width="172" height="14" fill="#478FCC"/>
-<text x="33" y="188" font-family="sans-serif" font-size="9" fill="#C8E0F4">Step 5</text>
-<text x="111" y="188" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Copy the prompt</text>
+<text x="33" y="188" font-family="sans-serif" font-size="9" fill="#C8E0F4">Step 4</text>
+<text x="117" y="188" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Copy the prompt</text>
 <text x="111" y="210" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#2A5C8A">Select and copy the</text>
 <text x="111" y="224" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#2A5C8A">finalized prompt text</text>
 <line x1="199" y1="201" x2="225" y2="201" stroke="#888888" stroke-width="1.4" marker-end="url(#arrow)"/>
 <rect x="227" y="170" width="196" height="62" rx="8" fill="#EBF3FA" stroke="#478FCC" stroke-width="0.8"/>
 <rect x="227" y="170" width="196" height="28" rx="8" fill="#478FCC"/>
 <rect x="227" y="184" width="196" height="14" fill="#478FCC"/>
-<text x="235" y="188" font-family="sans-serif" font-size="9" fill="#C8E0F4">Step 6</text>
+<text x="235" y="188" font-family="sans-serif" font-size="9" fill="#C8E0F4">Step 5</text>
 <text x="325" y="188" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Paste the prompt</text>
 <text x="325" y="210" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#2A5C8A">Into project instructions</text>
 <text x="325" y="224" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#2A5C8A">or a new chat window</text>
@@ -608,7 +608,7 @@ DIAGRAMS["meta_prompting"] = """
 <rect x="451" y="170" width="204" height="62" rx="8" fill="#E4F5F3" stroke="#2EA799" stroke-width="0.8"/>
 <rect x="451" y="170" width="204" height="28" rx="8" fill="#2EA799"/>
 <rect x="451" y="184" width="204" height="14" fill="#2EA799"/>
-<text x="459" y="188" font-family="sans-serif" font-size="9" fill="#9EE2D6">Step 7</text>
+<text x="459" y="188" font-family="sans-serif" font-size="9" fill="#9EE2D6">Step 6</text>
 <text x="553" y="188" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Claude responds</text>
 <text x="553" y="210" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1A6860">Strong understanding of</text>
 <text x="553" y="224" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1A6860">exactly what&apos;s being asked</text>
@@ -1789,462 +1789,64 @@ body{margin:0;padding:8px 4px;background:transparent;font-family:'DM Sans',-appl
 </body></html>
 """
 
-DIAGRAMS["plugin_ui_diagram"] = r"""
-<!DOCTYPE html>
+DIAGRAMS["plugin_ui_diagram"] = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Plugin interface</title>
+<meta charset="utf-8">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
-
-  :root {
-    --nf-primary: #161B4A;
-    --nf-secondary-blue: #2E4799;
-    --nf-secondary-light: #478FCC;
-    --nf-secondary-teal: #4CB6AC;
-    --nf-accent: #F16061;
-    --nf-text-primary: #212121;
-    --nf-text-secondary: #757575;
-    --nf-divider: #BDBDBD;
-  }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background: #ECEEF4;
-    font-family: 'DM Sans', sans-serif;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    min-height: 0;
-    padding: 4px 12px 16px;
-  }
-
-  .wrapper { width: 100%; max-width: 1020px; }
-
-  .lesson-label {
-    font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--nf-secondary-blue); margin-bottom: 6px;
-  }
-  .lesson-title { font-size: 18px; font-weight: 600; color: var(--nf-primary); margin-bottom: 3px; }
-  .lesson-sub { font-size: 12px; color: var(--nf-text-secondary); margin-bottom: 14px; }
-
-  /* Window */
-  .window {
-    background: #1C1C1E;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 20px 60px rgba(22,27,74,0.25);
-  }
-
-  .title-bar {
-    background: #2A2A2C;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    padding: 0 16px;
-    gap: 8px;
-    border-bottom: 1px solid #3A3A3C;
-    flex-shrink: 0;
-  }
-
-  .dot { width: 12px; height: 12px; border-radius: 50%; }
-  .dot-r { background: #FF5F57; }
-  .dot-y { background: #FEBC2E; }
-  .dot-g { background: #28C840; }
-
-  .window-title { font-size: 13px; font-weight: 600; color: #DDDDE0; margin-left: 12px; }
-
-  /* Two panels */
-  .panels { display: flex; height: 540px; }
-
-  /* Left nav — not scrollable, annotations stay put */
-  .left-nav {
-    width: 220px;
-    background: #242426;
-    border-right: 1px solid #3A3A3C;
-    padding: 10px 0;
-    flex-shrink: 0;
-    overflow-y: auto;
-  }
-
-  .nav-item {
-    display: flex; align-items: center; gap: 8px;
-    padding: 7px 16px; font-size: 12px; color: #8E8E93; cursor: pointer;
-  }
-  .nav-item:hover { background: #2E2E30; }
-  .nav-divider { height: 1px; background: #3A3A3C; margin: 6px 0; }
-
-  .nav-section-header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 8px 16px 4px;
-  }
-  .nav-section-label {
-    font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
-    text-transform: uppercase; color: #636366;
-  }
-  .nav-add-btn {
-    width: 16px; height: 16px; border-radius: 50%;
-    border: 1px solid #48484A; display: flex; align-items: center;
-    justify-content: center; color: #636366; font-size: 12px; cursor: pointer;
-  }
-
-  .nav-plugin-row {
-    display: flex; align-items: center; gap: 8px;
-    padding: 7px 16px; font-size: 12px; color: #8E8E93; cursor: pointer;
-  }
-  .nav-plugin-row.active {
-    background: rgba(71,143,204,0.15); color: #FFFFFF;
-    border-left: 2px solid var(--nf-secondary-light);
-  }
-  .nav-plugin-row:hover:not(.active) { background: #2E2E30; }
-
-  .nav-sub-item {
-    display: flex; align-items: center; gap: 8px;
-    padding: 5px 16px 5px 34px; font-size: 11px; color: #636366; cursor: pointer;
-  }
-  .nav-sub-item:hover { background: #2E2E30; color: #8E8E93; }
-
-  .nav-org-note {
-    font-size: 10px; color: #48484A;
-    padding: 6px 16px; font-style: italic; line-height: 1.5;
-  }
-
-  /* Annotation ring — placed inline, not as overlay */
-  .annotated {
-    position: relative;
-  }
-
-  .anno-ring {
-    position: absolute;
-    border: 2px solid var(--nf-accent);
-    border-radius: 6px;
-    pointer-events: none;
-    animation: blink 2.4s ease-in-out infinite;
-    z-index: 10;
-  }
-
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-
-  .anno-badge {
-    position: absolute;
-    width: 24px; height: 24px; border-radius: 50%;
-    background: var(--nf-accent); color: white;
-    font-size: 12px; font-weight: 700;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 2px 10px rgba(241,96,97,0.5);
-    pointer-events: none;
-    z-index: 11;
-  }
-
-  /* Right detail panel — scrollable */
-  .detail-panel {
-    flex: 1;
-    background: #1C1C1E;
-    overflow-y: auto;
-  }
-
-  .detail-header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 20px 24px 16px;
-    border-bottom: 1px solid #3A3A3C;
-    position: relative;
-  }
-
-  .detail-plugin-name { font-size: 20px; font-weight: 600; color: #FFFFFF; }
-
-  .detail-actions { display: flex; align-items: center; gap: 8px; }
-
-  .btn-outline {
-    background: transparent; border: 1px solid #48484A; border-radius: 7px;
-    padding: 5px 13px; font-size: 12px; font-weight: 500; color: #AEAEB2;
-    font-family: 'DM Sans', sans-serif; cursor: pointer;
-  }
-  .btn-solid {
-    background: #2E2E30; border: 1px solid #48484A; border-radius: 7px;
-    padding: 5px 13px; font-size: 12px; font-weight: 500; color: #DDDDE0;
-    font-family: 'DM Sans', sans-serif; cursor: pointer;
-  }
-
-  .toggle-pill {
-    width: 44px; height: 26px; border-radius: 13px;
-    background: var(--nf-secondary-light); position: relative; cursor: pointer;
-  }
-  .toggle-pill-knob {
-    width: 20px; height: 20px; background: white; border-radius: 50%;
-    position: absolute; top: 3px; left: 21px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-  }
-
-  .detail-meta {
-    display: flex; gap: 28px;
-    padding: 14px 24px; border-bottom: 1px solid #3A3A3C;
-  }
-  .meta-label {
-    font-size: 10px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.07em; color: #636366; margin-bottom: 3px;
-  }
-  .meta-value { font-size: 12px; color: #AEAEB2; }
-  .meta-value.link { color: var(--nf-secondary-light); }
-
-  .detail-desc-section {
-    padding: 14px 24px; border-bottom: 1px solid #3A3A3C;
-  }
-  .detail-section-title {
-    font-size: 10px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.07em; color: #636366; margin-bottom: 6px;
-  }
-  .detail-desc-text { font-size: 12px; color: #8E8E93; line-height: 1.6; }
-
-  .skills-section { padding: 16px 24px; position: relative; }
-
-  .skills-header {
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
-  }
-  .skills-pill {
-    background: #2E2E30; border: 1px solid #48484A; border-radius: 5px;
-    padding: 3px 10px; font-size: 11px; font-weight: 500; color: #DDDDE0;
-  }
-  .skills-invoke-note {
-    font-size: 11px; color: #636366; margin-bottom: 12px; font-style: italic;
-  }
-  .skills-invoke-note code {
-    font-family: 'DM Mono', monospace; font-size: 11px;
-    color: var(--nf-secondary-light);
-    background: rgba(71,143,204,0.1); padding: 1px 5px; border-radius: 3px;
-  }
-
-  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-
-  .skill-card {
-    background: #2A2A2C; border: 1px solid #3A3A3C;
-    border-radius: 8px; padding: 11px 13px; cursor: pointer;
-  }
-  .skill-card:hover { border-color: #48484A; background: #2E2E30; }
-  .skill-card-desc {
-    font-size: 11px; color: #AEAEB2; line-height: 1.5; margin-bottom: 8px;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .skill-cmd { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--nf-secondary-light); }
-
-  .try-section { padding: 0 24px 24px; }
-  .try-label { font-size: 13px; font-weight: 600; color: #8E8E93; margin-bottom: 8px; }
-  .try-item {
-    padding: 9px 12px; background: #242426; border: 1px solid #3A3A3C;
-    border-radius: 6px; font-size: 12px; color: #8E8E93; margin-bottom: 6px; cursor: pointer;
-  }
-  .try-item:hover { background: #2E2E30; color: #AEAEB2; }
-
-  /* Legend */
-  .legend { display: flex; gap: 12px; margin-top: 20px; }
-
-  .legend-card {
-    flex: 1; background: white; border-radius: 10px; padding: 14px 16px;
-    border-top: 3px solid var(--nf-accent);
-    box-shadow: 0 2px 8px rgba(22,27,74,0.07);
-  }
-  .legend-head { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
-  .legend-num {
-    width: 24px; height: 24px; border-radius: 50%;
-    background: var(--nf-accent); color: white; font-size: 12px; font-weight: 700;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .legend-title { font-size: 13px; font-weight: 600; color: var(--nf-primary); }
-  .legend-desc { font-size: 12px; color: var(--nf-text-secondary); line-height: 1.6; }
-
-  code {
-    font-family: 'DM Mono', monospace; font-size: 10.5px;
-    background: #F0F1F5; color: var(--nf-secondary-blue);
-    padding: 1px 4px; border-radius: 3px;
-  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #161B4A; padding: 4px 2px 12px; }
+  h3 { font-size: 17px; margin-bottom: 3px; }
+  .sub { font-size: 13px; color: #5B5E78; margin-bottom: 14px; }
+  .win { display: flex; border: 1px solid #C9CDDF; border-radius: 12px; overflow: hidden; background: #FFF; }
+  .side { width: 132px; flex-shrink: 0; background: #F1F3F9; border-right: 1px solid #DDE0EC; padding: 14px 8px; font-size: 13px; color: #5B5E78; }
+  .side div { padding: 7px 10px; border-radius: 7px; }
+  .side .on { background: #161BAA; color: #FFF; font-weight: 600; }
+  .main { flex: 1; min-width: 0; padding: 16px; }
+  .top { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .search { flex: 1; border: 1px solid #C9CDDF; border-radius: 8px; padding: 7px 12px; font-size: 13px; color: #5B5E78; }
+  .btn { background: #161BAA; color: #FFF; border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 600; }
+  .sec { font-size: 13px; font-weight: 600; margin: 0 0 8px; display: flex; align-items: center; gap: 7px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .card { border: 1px solid #DDE0EC; border-radius: 9px; padding: 10px 12px; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+  .card small { display: block; font-weight: 400; font-size: 12px; color: #5B5E78; margin-top: 2px; }
+  .dots { color: #5B5E78; letter-spacing: 1px; display: flex; gap: 6px; align-items: flex-start; }
+  .n { display: inline-flex; width: 20px; height: 20px; flex-shrink: 0; border-radius: 50%; background: #C93F40; color: #FFF; font-size: 12px; font-weight: 700; align-items: center; justify-content: center; letter-spacing: 0; }
+  .key { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin-top: 16px; }
+  .key div { display: flex; gap: 9px; font-size: 13px; line-height: 1.45; color: #33364F; }
+  .key b { color: #161B4A; }
+  @media (max-width: 560px) { .side { display: none; } .key, .row { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<div class="wrapper">
-
-  <div class="lesson-label">Plugins Guide</div>
-  <div class="lesson-title">Finding and using plugins</div>
-  <div class="lesson-sub">Customize menu. Your screen may look slightly different.</div>
-
-  <div class="window">
-
-    <div class="title-bar">
-      <div class="dot dot-r"></div>
-      <div class="dot dot-y"></div>
-      <div class="dot dot-g"></div>
-      <div class="window-title">Customize</div>
+<h3>Finding and using plugins</h3>
+<p class="sub">A simplified view of the Plugins page. Your screen will look different, and some accounts still say Customize.</p>
+<div class="win" role="img" aria-label="Simplified Plugins page with a sidebar, a search box, an Add button, and sections for your plugins, organization plugins, and plugins shared with you">
+  <div class="side"><div>New chat</div><div>Projects</div><div>Scheduled</div><div class="on">Plugins</div></div>
+  <div class="main">
+    <div class="top"><div class="search">Search plugins, skills, and connectors</div><span class="n">2</span><div class="btn">Add</div></div>
+    <p class="sec"><span class="n">1</span>Your plugins</p>
+    <div class="row">
+      <div class="card"><span>Legal<small>Plugin</small></span><span class="dots"><span class="n">3</span>&#8226;&#8226;&#8226;</span></div>
+      <div class="card"><span>Google Drive<small>Connector</small></span><span class="dots">&#8226;&#8226;&#8226;</span></div>
     </div>
-
-    <div class="panels">
-
-      <!-- Left nav -->
-      <div class="left-nav">
-
-        <div class="nav-item">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="1.5" width="11" height="11" rx="2" stroke="#8E8E93" stroke-width="1.3"/><path d="M4.5 7h5M4.5 9.5h3" stroke="#8E8E93" stroke-width="1.1" stroke-linecap="round"/></svg>
-          Skills
-        </div>
-        <div class="nav-item">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" stroke="#8E8E93" stroke-width="1.3"/><path d="M7 2V1M7 13v-1M13 7h-1M2 7H1" stroke="#8E8E93" stroke-width="1.1" stroke-linecap="round"/></svg>
-          Connectors
-        </div>
-
-        <div class="nav-divider"></div>
-
-        <!-- ANNOTATION 1: Personal plugins section -->
-        <div class="annotated">
-          <div class="anno-ring" style="top: -2px; left: 2px; right: 2px; bottom: -2px;"></div>
-          <div class="anno-badge" style="top: -10px; left: -2px;">1</div>
-
-          <div class="nav-section-header">
-            <span class="nav-section-label">Personal plugins</span>
-            <div class="nav-add-btn">+</div>
-          </div>
-
-          <div class="nav-plugin-row active">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 9l3-3 2.5 2.5L11 4" stroke="#478FCC" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Legal
-          </div>
-          <div class="nav-sub-item">
-            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><rect x="1" y="1" width="9" height="9" rx="1.5" stroke="#636366" stroke-width="1"/></svg>
-            Skills
-          </div>
-          <div class="nav-sub-item">
-            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><circle cx="5.5" cy="5.5" r="4" stroke="#636366" stroke-width="1"/></svg>
-            Connectors
-          </div>
-          <div class="nav-plugin-row">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 9l3-3 2.5 2.5L11 4" stroke="#636366" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Data
-          </div>
-        </div>
-
-        <div class="nav-divider"></div>
-
-        <div class="nav-section-header">
-          <span class="nav-section-label">Organization plugins</span>
-          <div class="nav-add-btn">+</div>
-        </div>
-        <div class="nav-org-note">Plugins managed by your org will appear here.</div>
-
-      </div>
-
-      <!-- Detail panel — scrollable, annotations inside elements -->
-      <div class="detail-panel">
-
-        <!-- ANNOTATION 2: active toggle lives inside detail-header -->
-        <div class="detail-header annotated">
-          <div class="detail-plugin-name">Legal</div>
-          <div class="detail-actions">
-            <button class="btn-outline">Update</button>
-            <button class="btn-solid">Customize</button>
-            <!-- ring wraps just the toggle -->
-            <div style="position:relative; display:flex; align-items:center;">
-              <div class="anno-ring" style="top: -5px; left: -5px; right: -5px; bottom: -5px; border-radius: 16px;"></div>
-              <div class="anno-badge" style="top: -14px; right: -8px;">2</div>
-              <div class="toggle-pill"><div class="toggle-pill-knob"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="detail-meta">
-          <div class="meta-item">
-            <div class="meta-label">Source</div>
-            <div class="meta-value">Marketplace <span class="link">(Anthropic & Partners)</span></div>
-          </div>
-          <div class="meta-item">
-            <div class="meta-label">Version</div>
-            <div class="meta-value">1.4.0</div>
-          </div>
-          <div class="meta-item">
-            <div class="meta-label">Author</div>
-            <div class="meta-value">Anthropic</div>
-          </div>
-          <div class="meta-item">
-            <div class="meta-label">Last updated</div>
-            <div class="meta-value">9 days ago</div>
-          </div>
-        </div>
-
-        <div class="detail-desc-section">
-          <div class="detail-section-title">Description</div>
-          <div class="detail-desc-text">Review regulatory documents, analyze compliance requirements, and research policy provisions. Built for legal and policy teams working with federal rules, contracts, and statutory language.</div>
-        </div>
-
-        <!-- ANNOTATION 3: skills section -->
-        <div class="skills-section annotated">
-          <div class="anno-ring" style="top: -2px; left: 2px; right: 2px; bottom: -2px; border-radius: 8px;"></div>
-          <div class="anno-badge" style="top: -10px; right: 4px;">3</div>
-
-          <div class="skills-header">
-            <div class="skills-pill">Skills</div>
-            <span style="font-size:11px;color:var(--nf-secondary-light);cursor:pointer;">See all</span>
-          </div>
-          <div class="skills-invoke-note">Invoke by typing <code>/</code> in chat, or let Claude use them automatically for relevant tasks.</div>
-          <div class="skills-grid">
-            <div class="skill-card">
-              <div class="skill-card-desc">Scan a federal rule for provisions affecting a specified topic or stakeholder.</div>
-              <div class="skill-cmd">/regulatory-scan</div>
-            </div>
-            <div class="skill-card">
-              <div class="skill-card-desc">Map regulatory requirements to compliance obligations and flag gaps.</div>
-              <div class="skill-cmd">/compliance-check</div>
-            </div>
-            <div class="skill-card">
-              <div class="skill-card-desc">Summarize key changes between a proposed and final rule.</div>
-              <div class="skill-cmd">/rule-diff</div>
-            </div>
-            <div class="skill-card">
-              <div class="skill-card-desc">Analyze a contract for non-standard terms or risk exposures.</div>
-              <div class="skill-cmd">/contract-review</div>
-            </div>
-            <div class="skill-card">
-              <div class="skill-card-desc">Research legislative history and committee reports for a named statute.</div>
-              <div class="skill-cmd">/legislative-history</div>
-            </div>
-            <div class="skill-card">
-              <div class="skill-card-desc">Draft a public comment structured to address each element of the preamble.</div>
-              <div class="skill-cmd">/public-comment</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="try-section">
-          <div class="try-label">Try asking...</div>
-          <div class="try-item">Scan this CMS final rule for behavioral health reimbursement provisions</div>
-          <div class="try-item">Compare the proposed and final language on network adequacy standards</div>
-          <div class="try-item">Draft a public comment responding to the preamble of this proposed rule</div>
-        </div>
-
-      </div>
+    <p class="sec"><span class="n">4</span>From your organization</p>
+    <div class="row">
+      <div class="card"><span>Brand voice<small>Skill</small></span></div>
+      <div class="card"><span>Meeting brief<small>Skill</small></span></div>
     </div>
+    <p class="sec">Shared with you</p>
+    <div class="row" style="margin-bottom:0"><div class="card"><span>Partner research<small>Skill</small></span></div></div>
   </div>
-
-  <!-- Legend -->
-  <div class="legend">
-    <div class="legend-card">
-      <div class="legend-head"><div class="legend-num">1</div><div class="legend-title">Personal plugins</div></div>
-      <div class="legend-desc">Installed plugins appear under <code>Personal plugins</code> in the left nav. Click any plugin to open its detail view. Click <code>+</code> to browse the Anthropic catalog and install new ones.</div>
-    </div>
-    <div class="legend-card">
-      <div class="legend-head"><div class="legend-num">2</div><div class="legend-title">Active toggle</div></div>
-      <div class="legend-desc">The blue toggle in the top right of the detail view confirms a plugin is active. Toggle it off to disable the plugin without uninstalling it.</div>
-    </div>
-    <div class="legend-card">
-      <div class="legend-head"><div class="legend-num">3</div><div class="legend-title">Skills and slash commands</div></div>
-      <div class="legend-desc">Each plugin lists its skills as cards with a description and slash command. Type <code>/</code> in any conversation to use one, or let Claude call them automatically when relevant.</div>
-    </div>
-  </div>
-
+</div>
+<div class="key">
+  <div><span class="n">1</span><span><b>Your plugins</b> lists the plugins, skills, and connectors you already have.</span></div>
+  <div><span class="n">2</span><span><b>Add</b> lets you upload a skill or create a plugin, if your admin allows it.</span></div>
+  <div><span class="n">3</span><span><b>The three-dot menu</b> turns an item off, disconnects it, or removes it.</span></div>
+  <div><span class="n">4</span><span><b>Items from your organization or colleagues</b> start turned off. Open one to turn it on.</span></div>
 </div>
 </body>
 </html>
-
 """
 
 DIAGRAMS["metaprompt_cowork"] = r"""
@@ -2760,8 +2362,8 @@ DIAGRAMS["phi_decision"] = r"""
   <div class="poster">
     <div class="diagram-wrap">
       <svg viewBox="0 0 700 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtitle ddesc">
-        <title id="dtitle">Two-gate decision for Claude Teams</title>
-        <desc id="ddesc">Work content enters at the top. Gate one asks whether it is patient data. If no, it routes to Claude Teams. If yes, gate two asks whether it contains individual-level identifiers. If no, it routes to Claude Teams as de-identified data. If yes, it routes to HIPAA-compliant systems only.</desc>
+        <title id="dtitle">Two questions to ask before you use Claude</title>
+        <desc id="ddesc">Work content enters at the top. Question one asks whether it is patient data, with or without a name. If yes, it belongs in HIPAA systems only. If no, question two asks whether it is restricted, such as employee records, controlled government information, or material a partner has limited. If yes, ask Security first. If no, it is OK for Claude.</desc>
 
         <defs>
           <marker id="arrhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
@@ -2782,60 +2384,43 @@ DIAGRAMS["phi_decision"] = r"""
         </g>
         <line x1="240" y1="74" x2="240" y2="104" stroke="#2E4799" stroke-width="1.25" marker-end="url(#arrhead)"/>
 
-        <!-- Gate 01 -->
+        <!-- Question 01 -->
         <g>
-          <rect x="100" y="108" width="280" height="56" rx="12" fill="#FFFFFF" stroke="#2E4799" stroke-width="1.25" filter="url(#cardshadow)"/>
-          <text x="116" y="128" font-size="10" font-weight="700" letter-spacing="1.5" fill="#F16061">01</text>
-          <text x="240" y="146" text-anchor="middle" font-size="15" font-weight="500" fill="#161B4A">Is this patient data?</text>
+          <rect x="70" y="108" width="340" height="64" rx="12" fill="#FFFFFF" stroke="#2E4799" stroke-width="1.25" filter="url(#cardshadow)"/>
+          <text x="86" y="128" font-size="10" font-weight="700" letter-spacing="1.5" fill="#C93F40">01</text>
+          <text x="240" y="138" text-anchor="middle" font-size="15" font-weight="600" fill="#161B4A">Is it patient data?</text>
+          <text x="240" y="157" text-anchor="middle" font-size="11.5" fill="#5B5E78">Any record about a patient, with or without a name</text>
         </g>
-
-        <!-- Gate 01 → Claude Teams A (longer arrow, label has room) -->
-        <line x1="380" y1="136" x2="465" y2="136" stroke="#2E4799" stroke-width="1.25" marker-end="url(#arrhead)"/>
-        <text x="422" y="129" text-anchor="middle" font-size="11" font-style="italic" fill="#8E90A3">no</text>
-
-        <!-- Gate 01 → Gate 02 -->
-        <line x1="240" y1="164" x2="240" y2="214" stroke="#2E4799" stroke-width="1.25" marker-end="url(#arrhead)"/>
-        <text x="253" y="192" font-size="11" font-style="italic" fill="#8E90A3">yes</text>
-
-        <!-- Gate 02 -->
+        <line x1="410" y1="140" x2="484" y2="140" stroke="#2E4799" stroke-width="1.25" marker-end="url(#arrhead)"/>
+        <text x="446" y="132" text-anchor="middle" font-size="12" font-style="italic" fill="#5B5E78">yes</text>
+        <g filter="url(#endshadow)">
+          <rect x="488" y="108" width="200" height="64" rx="12" fill="#C93F40"/>
+          <text x="588" y="137" text-anchor="middle" font-size="14" font-weight="600" fill="#FFFFFF">HIPAA systems only</text>
+          <text x="588" y="156" text-anchor="middle" font-size="11.5" fill="#FFFFFF">Never put it in Claude</text>
+        </g>
+        <line x1="240" y1="172" x2="240" y2="214" stroke="#2E4799" stroke-width="1.25" marker-end="url(#arrhead)"/>
+        <text x="253" y="198" font-size="12" font-style="italic" fill="#5B5E78">no</text>
+        <!-- Question 02 -->
         <g>
-          <rect x="90" y="218" width="300" height="56" rx="12" fill="#FFFFFF" stroke="#2E4799" stroke-width="1.25" filter="url(#cardshadow)"/>
-          <text x="106" y="238" font-size="10" font-weight="700" letter-spacing="1.5" fill="#F16061">02</text>
-          <text x="240" y="256" text-anchor="middle" font-size="15" font-weight="500" fill="#161B4A">Individual-level identifiers?</text>
+          <rect x="70" y="218" width="340" height="64" rx="12" fill="#FFFFFF" stroke="#2E4799" stroke-width="1.25" filter="url(#cardshadow)"/>
+          <text x="86" y="238" font-size="10" font-weight="700" letter-spacing="1.5" fill="#C93F40">02</text>
+          <text x="240" y="248" text-anchor="middle" font-size="15" font-weight="600" fill="#161B4A">Is it restricted?</text>
+          <text x="240" y="267" text-anchor="middle" font-size="11.5" fill="#5B5E78">Employee records, CUI, or partner limits</text>
         </g>
-
-        <!-- Gate 02 → Claude Teams B (longer arrow fixes crunched label) -->
-        <line x1="390" y1="246" x2="465" y2="246" stroke="#2E4799" stroke-width="1.25" marker-end="url(#arrhead)"/>
-        <text x="427" y="239" text-anchor="middle" font-size="11" font-style="italic" fill="#8E90A3">no</text>
-
-        <!-- Gate 02 → HIPAA -->
-        <line x1="240" y1="274" x2="240" y2="324" stroke="#2E4799" stroke-width="1.25" marker-end="url(#arrhead)"/>
-        <text x="253" y="302" font-size="11" font-style="italic" fill="#8E90A3">yes</text>
-
-        <!-- Claude Teams A (Internal) -->
+        <line x1="410" y1="250" x2="484" y2="250" stroke="#2E4799" stroke-width="1.25" marker-end="url(#arrhead)"/>
+        <text x="446" y="242" text-anchor="middle" font-size="12" font-style="italic" fill="#5B5E78">yes</text>
         <g filter="url(#endshadow)">
-          <rect x="470" y="108" width="210" height="56" rx="12" fill="#4CB6AC"/>
-          <path d="M488 132 L494 138 L504 126" stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="518" y="130" font-size="14" font-weight="600" fill="#FFFFFF">Claude Teams</text>
-          <text x="518" y="148" font-size="12" font-weight="400" fill="#FFFFFF" opacity="0.92">Internal work content</text>
+          <rect x="488" y="218" width="200" height="64" rx="12" fill="#2E4799"/>
+          <text x="588" y="247" text-anchor="middle" font-size="14" font-weight="600" fill="#FFFFFF">Ask Security first</text>
+          <text x="588" y="266" text-anchor="middle" font-size="11.5" fill="#FFFFFF">Use Get help</text>
         </g>
-
-        <!-- Claude Teams B (De-identified) -->
+        <line x1="240" y1="282" x2="240" y2="324" stroke="#2E4799" stroke-width="1.25" marker-end="url(#arrhead)"/>
+        <text x="253" y="308" font-size="12" font-style="italic" fill="#5B5E78">no</text>
+        <!-- OK -->
         <g filter="url(#endshadow)">
-          <rect x="470" y="218" width="210" height="56" rx="12" fill="#4CB6AC"/>
-          <path d="M488 242 L494 248 L504 236" stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="518" y="240" font-size="14" font-weight="600" fill="#FFFFFF">Claude Teams</text>
-          <text x="518" y="258" font-size="12" font-weight="400" fill="#FFFFFF" opacity="0.92">De-identified data</text>
-        </g>
-
-        <!-- HIPAA (widened so the "y" descender clears the right edge) -->
-        <g filter="url(#endshadow)">
-          <rect x="120" y="328" width="240" height="62" rx="12" fill="#F16061"/>
-          <g transform="translate(-16, 0)">
-            <path d="M158 354 C158 348 162 344 168 344 L170 344 L170 342 C170 338 173 335 177 335 C181 335 184 338 184 342 L184 344 L186 344 C192 344 196 348 196 354 L196 362 C196 365 194 367 191 367 L163 367 C160 367 158 365 158 362 Z" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
-            <text x="210" y="356" font-size="14" font-weight="600" fill="#FFFFFF">HIPAA systems only</text>
-            <text x="210" y="374" font-size="12" font-weight="400" fill="#FFFFFF" opacity="0.92">Required for any PHI</text>
-          </g>
+          <rect x="140" y="328" width="200" height="64" rx="12" fill="#1F7F75"/>
+          <text x="240" y="357" text-anchor="middle" font-size="14" font-weight="600" fill="#FFFFFF">OK for Claude</text>
+          <text x="240" y="376" text-anchor="middle" font-size="11.5" fill="#FFFFFF">Internal work and group totals</text>
         </g>
       </svg>
     </div>
@@ -3359,7 +2944,7 @@ def get_diagram_height(diagram_id: str) -> int:
         "meta_prompt_diagram": 660,
         "choosing_tool_cards": 670,
         "style_layers": 500,
-        "plugin_ui_diagram": 890,
+        "plugin_ui_diagram": 590,
         "metaprompt_cowork": 640,
         "phi_decision": 520,
         "when_to_ground": 1780,

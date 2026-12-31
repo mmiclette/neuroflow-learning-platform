@@ -25,7 +25,8 @@ LESSONS = {
         "concept": """
 A connector is an authenticated link between Claude and another service. It lets Claude find
 information in that service and, when you allow it, take action there. Manage your connectors
-under **Customize → Connectors**. Use the **+** menu in a conversation to turn them on or off for
+on the **Plugins** page in the left sidebar. If your sidebar still says **Customize**, look under
+**Customize → Connectors**. Use the **+** menu in a conversation to turn them on or off for
 that conversation.
 
 **Setting up a connector for the first time**
@@ -82,7 +83,7 @@ modify helps you decide what to enable and what to leave off.
 
 **Disconnecting a connector**
 
-You can disconnect a connector at any time under **Customize → Connectors**. Disconnecting removes Claude's access to that system. It does not affect
+You can disconnect a connector at any time. Open it from the **Plugins** page, then choose **Disconnect** in its three-dot menu. Disconnecting removes Claude's access to that system. It does not affect
 the external system itself or any data already stored there.
 
 **Data policy applies to connectors**
@@ -180,7 +181,7 @@ This is the practical difference between connectors and plugins. A connector ans
 
 A plugin you add is saved to your account and works in regular conversations and in Claude Code. One exception matters. A plugin that includes a local MCP server works only in the Claude desktop app, because that server runs on your computer.
 
-Find plugins under **Customize**. NeuroFlow's Claude admin decides which ones are available and may install some for you.
+Find plugins on the **Plugins** page in the left sidebar. If your sidebar still says **Customize**, look there. NeuroFlow's Claude admin decides which ones are available and may install some for you.
 
 **Plugins relevant to NeuroFlow roles**
 
@@ -203,7 +204,7 @@ Plugins are designed for specific roles, but you do not need to engage the full 
 
 **Building and customizing plugins**
 
-Plugin Create is a built-in plugin that walks you through building a plugin from scratch. You can also start from any Anthropic-built template and modify it. After installing any plugin, open the Customize menu to adjust its skills and connectors to fit how you work.
+Plugin Create is a built-in plugin that walks you through building a plugin from scratch. You can also start from any Anthropic-built template and modify it. After you add a plugin, open it from the **Plugins** page to see and manage the skills and connectors it includes.
 
 On Team and Enterprise plans, workspace owners can distribute plugins across the organization through plugin marketplaces. Admins can auto-install a plugin for specific groups, make it available for self-service installation, or mark it required. Required plugins cannot be removed by individual users. If NeuroFlow builds internal plugins tailored to its workflows, this is the distribution path for deploying them across the team.
 

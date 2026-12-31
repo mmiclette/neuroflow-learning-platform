@@ -157,16 +157,19 @@ not use those buttons in a conversation that contains confidential information.
 
 **What you cannot put into Claude Teams**
 
-**Protected Health Information (PHI).** PHI includes any information that could identify a
-specific patient: names, dates of birth, medical record numbers, assessment scores linked
-to an individual, diagnosis information, or any combination of data that would allow someone
-to identify a specific patient. PHI belongs in HIPAA-compliant systems only.
+**No patient data. No exceptions.** Never type, paste, upload, or connect patient data. This
+applies to every role and every purpose.
 
-This is a hard line. It applies regardless of your role or the purpose of your work. A
-clinical team member analyzing patient outcomes, a data analyst running population reports,
-and a researcher reviewing study findings all face the same rule: if the data includes
-individual-level patient identifiers, it does not go into Claude Teams. Analyze that data
-in tools that operate under NeuroFlow's HIPAA agreements.
+Patient data includes:
+
+- Names, dates of birth, contact details, and medical record numbers
+- Assessment scores, diagnoses, notes, messages, and journal entries
+- Screenshots, recordings, and exports that show a patient
+- Any record about one patient, even with the name removed
+
+Patient data stays in systems that operate under NeuroFlow's HIPAA agreements.
+
+> **If you notice patient data in Claude, report it to Information Security immediately.** Use **Get help** on the home page. Report it even if you are not sure, and even if someone else put it there.
 
 **Highly sensitive information.** NeuroFlow's AI policy also keeps highly sensitive information out of AI tools approved for business use, even when it is not PHI. Ask the Head of Information Security before you add any of these.
 
@@ -178,22 +181,22 @@ in tools that operate under NeuroFlow's HIPAA agreements.
 
 Use Claude only through your NeuroFlow account. A personal account does not protect company information, even when the tool itself is approved. The Security team keeps the list of approved and prohibited AI tools. Any tool that is not approved may receive public information only.
 
-**What about de-identified or aggregate data?**
+**What about totals and trends?**
 
-De-identified data and aggregate population data that contain no individual patient
-identifiers are not PHI. Summary statistics, population-level trends, anonymized cohort
-findings, and published research results do not identify specific patients and are
-appropriate to bring into Claude Teams for analysis, drafting, or synthesis.
+Group totals that describe no single patient are not patient data. Examples include completion rates
+by site, population trends, and published research results. You can use these in Claude Teams.
 
-If you are ever uncertain whether a dataset or document crosses the PHI line, apply the
-practical test below before proceeding.
+**Watch for small groups.** A table with no names can still point to one person. A row that shows
+one patient over age 85 at a single clinic is an example. Combine small groups or leave them out.
 
 **The practical test**
 
-Before entering any information into Claude Teams, ask one question: could this data or
-document identify a specific patient? If yes, stop. If no, proceed.
+Before entering any information into Claude Teams, ask two questions.
 
-When in doubt, leave it out and use **Get help** on the home page.
+1. Is it patient data, or could it point to one patient? If yes, stop. It does not go into Claude.
+2. Is it restricted, such as employee records, CUI, or material a partner has limited? If yes, ask the Head of Information Security first.
+
+If both answers are no, proceed. If you are not sure, leave it out and ask Information Security.
 
 **Your responsibility**
 
@@ -231,7 +234,7 @@ For multi-source landscape work that would otherwise take hours of manual gather
 Research in Claude Teams automates that process. Track 4 covers web search, Research, and
 effort levels in detail, including when to use each and how they differ.
 
-The PHI rule applies equally to all of these workflows. No patient-identifiable information
+The patient data rule applies equally to all of these workflows. No patient data
 enters Claude Teams regardless of how the information was originally gathered or what form
 it takes when you bring it in.
 """,
@@ -239,13 +242,13 @@ it takes when you bring it in.
             {
                 "question": (
                     "A NeuroFlow data analyst wants to benchmark BHIQ's performance against "
-                    "published academic research. They have de-identified aggregate outcomes "
+                    "published academic research. They have group-level outcomes totals "
                     "data (no patient identifiers). Which approach is appropriate?"
                 ),
                 "options": [
                     "Avoiding AI tools for this analysis entirely since accuracy cannot be guaranteed for academic benchmarking",
                     "Using Perplexity to find related publicly available research, then bringing only those external findings into Claude Teams for analysis alongside BHIQ results",
-                    "Uploading the de-identified BHIQ outcomes data into Perplexity to search for matching published research in one step",
+                    "Uploading the BHIQ outcomes totals into Perplexity to search for matching published research in one step",
                     "Using Claude Teams to summarize published research from memory with web search function off, without searching externally, since Claude's training data includes academic literature",
                 ],
                 "correct_index": 1,
@@ -256,7 +259,7 @@ it takes when you bring it in.
                 "options": [
                     "No information about competitors",
                     "No documents longer than a certain page count",
-                    "No Protected Health Information of any kind",
+                    "No patient data of any kind",
                     "No information created after Claude's training cutoff",
                 ],
                 "correct_index": 2,
@@ -277,16 +280,31 @@ it takes when you bring it in.
                 "question": (
                     "A NeuroFlow researcher has a dataset showing BHIQ completion rates by age "
                     "group with no names, dates of birth, or any other patient identifiers. "
+                    "Every age group includes several hundred patients. "
                     "Is this appropriate to bring into Claude Teams?"
                 ),
                 "options": [
-                    "No: any data derived from patient records is PHI regardless of whether identifiers have been removed",
-                    "Yes: de-identified aggregate data with no individual patient identifiers is not PHI and is appropriate for Claude Teams",
+                    "No: any number that was calculated from patient records counts as patient data",
+                    "Yes: these are totals for large groups, so they describe no single patient",
                     "Only if the researcher's manager approves it first",
                     "Only if fewer than 500 patients are represented in the dataset",
                 ],
                 "correct_index": 1,
-                "hint": "The PHI definition centers on whether specific individuals can be identified, not on whether the data was originally derived from patient records.",
+                "hint": "Does any row describe one patient, or could it point to one?",
+            },
+            {
+                "question": (
+                    "You open a shared Project and notice that a colleague uploaded a file with "
+                    "patient names and PHQ-9 scores. What should you do first?"
+                ),
+                "options": [
+                    "Ask the colleague to remove it, and report it if they do not",
+                    "Report it to Information Security immediately",
+                    "Remove the names and leave the scores in the file",
+                    "Wait until you can confirm that the patients are real",
+                ],
+                "correct_index": 1,
+                "hint": "Who needs to know, and how soon?",
             },
         ],
     },
@@ -316,7 +334,8 @@ Project also has its own memory. View, edit, and delete memories in Settings.
 
 **The + menu:** add files, turn connectors on or off for a conversation, and start Research.
 
-**Customize:** manage your skills, connectors, and plugins.
+**Plugins:** find and manage your plugins, skills, and connectors. Some accounts still show the
+older name, **Customize**.
 
 **Scheduled:** see and manage work that Claude runs on a schedule.
 
@@ -533,8 +552,10 @@ in externally-facing documents.
 **The key habit: ask where it came from**
 
 When Claude produces something specific that you did not provide, such as a precise statistic,
-a named study, or a dollar figure, ask for the source before using it. If Claude cannot
-produce a verifiable citation, the claim should be removed or replaced.
+a named study, or a dollar figure, ask for the source before using it. Then look up that source
+yourself in PubMed, on the publisher's site, or on the agency's page. Claude can invent a citation
+or a DOI that looks real, so its answer alone does not prove the source exists. Confirm that the
+source says what Claude claims. If you cannot find it, remove or replace the claim.
 
 **NeuroFlow policy**
 
@@ -614,33 +635,41 @@ broken.
                 "Johns Hopkins, a behavioral health measurement platform reduced 30-day readmission "
                 "rates by 34% across 47 health systems, generating an average ROI of \\$4.2M per "
                 "system annually.\"*\n\n"
-                "You did not provide this study to Claude. Write the follow-up prompt you would "
-                "send to Claude to verify whether this claim is real before using it in the brief."
+                "You did not provide this study to Claude. Write two things:\n\n"
+                "1. The follow-up prompt you would send to Claude.\n"
+                "2. What you would do outside Claude to confirm the study is real before you "
+                "use it in the brief."
             ),
             "broken_example": "",
             "rubric": (
-                "Score the learner's follow-up prompt on whether it requests traceable source "
-                "detail sufficient for independent external verification.\n\n"
-                "Full marks (score 100): The prompt asks for a full citation, a DOI, a direct "
-                "link, or enough specific identifiers that the study can be located and verified "
-                "independently. Asking for 'the full citation' earns full marks, since a complete "
-                "citation contains all required identifying elements by convention.\n\n"
-                "Pass (score 70–99): The prompt asks for some but not all traceable details, "
-                "for example, author names but no DOI, or a link but no other identifiers.\n\n"
-                "Fail (score < 70): The prompt only asks Claude to 'verify', 'confirm', "
-                "'double-check', or 'make sure it is accurate' without requesting traceable "
-                "details that exist outside the Claude conversation.\n\n"
-                "Award partial credit if the prompt asks for some but not all needed verification details."
+                "Score the learner on two criteria, 50 points each.\n\n"
+                "Criterion 1, traceable source (50 pts): The learner asks Claude for details that "
+                "make the study findable, such as the full citation, authors, title, DOI, or a "
+                "link. Asking only for 'the full citation' earns all 50 points. Asking Claude only "
+                "to 'verify', 'confirm', or 'double-check' earns 0. A learner who skips Claude and "
+                "searches for the study directly earns all 50 points, because a direct search is "
+                "a sound approach.\n\n"
+                "Criterion 2, independent check (50 pts): The learner says they will look the study "
+                "up themselves outside Claude, for example in PubMed, Google Scholar, the journal's "
+                "website, or a library database. Opening the DOI or link to read the paper counts. "
+                "A general statement such as 'so I can verify it' with no place or action earns 20 "
+                "points. Relying on Claude's answer, or asking Claude to check its own citation, "
+                "earns 0.\n\n"
+                "Be lenient about wording. Do not require the learner to name the 34% or $4.2M "
+                "figures. If criterion 2 is missing, the hint must say that Claude can invent a "
+                "citation or DOI, so the learner needs to find the study somewhere else."
             ),
             "model_answer": (
-                "Provide the full citation for the JAMA Psychiatry study, "
-                "including a DOI or direct link, so I can verify it "
-                "before including it in the brief."
+                "To Claude: Provide the full citation for the JAMA Psychiatry study, including the "
+                "authors, title, and DOI.\n\n"
+                "Outside Claude: I will search for the title in PubMed and open the paper on the "
+                "journal's site. I will confirm that the 34% and $4.2M figures appear in it. If I "
+                "cannot find the study, I will remove the claim."
             ),
             "hints": [
-                "Do you know the name of the study referenced in that paragraph?",
-                "Do you know which issue of JAMA Psychiatry this appeared in, or the DOI number?",
-                "Ask Claude to provide the full citation with a link or DOI so you can look it up yourself before using it.",
+                "Your answer needs two parts. What will you ask Claude for, and where will you check its answer?",
+                "Claude can invent a DOI that looks real. Where could you look up a published study yourself?",
+                "Ask Claude for the full citation and DOI. Then say that you will search for the paper in PubMed or on the journal's site and read it.",
             ],
         },
     },

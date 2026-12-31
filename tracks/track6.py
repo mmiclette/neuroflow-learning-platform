@@ -120,7 +120,8 @@ classify, cells it cannot find data for, and situations the instruction did not 
 Without an explicit rule, it guesses. A rule like "flag anything you cannot confidently handle
 rather than proceeding" protects you from errors that are hard to reverse.
 
-**Which actions require your approval.** Renaming a file is reversible. Deleting one is not.
+**Which actions require your approval.** You can undo one rename easily. Undoing 200 takes real
+work, and a deleted file may be gone for good. Test on a copy of the folder first.
 Specify what Claude should do autonomously and what it should pause and confirm before acting on.
 
 **Multi-step tasks and dependencies**
@@ -180,7 +181,7 @@ protects important documents from being misclassified and buried in the wrong su
 
 **Why the permission rule matters**
 
-Renaming is reversible. Deletion is not. Specifying which actions Claude should take autonomously and which require your approval prevents irreversible mistakes in large batch operations.
+Claude asks before it deletes files in a folder you connect, but read that request closely. One approval can cover every file in the folder for the rest of the session. If you want to decide file by file, tell Claude to list what it would delete and wait. State which actions Claude can take alone and which need your approval, because mistakes in a large batch are hard to undo.
 
 Read-only files add a second layer to this. Claude cannot modify a file your system has locked, but it still needs a rule for what to do when it encounters one. Without one, it may skip the file silently or stop the task entirely. An instruction like "skip read-only files and list them in a summary at the end" keeps the task moving and gives you a clear record of what was not touched.
 
@@ -641,10 +642,10 @@ A Project holds what you are working on. A Skill holds how the work gets done. T
                     "default settings. What does Claude know when you work in the business development Project?"
                 ),
                 "options": [
-                    "Everything from both Projects",
-                    "Nothing about you or your work",
+                    "Everything saved in both Projects, including their memory",
+                    "Nothing about you, because each Project starts empty",
                     "Only what you type in the current conversation",
-                    "That Project's instructions, knowledge, and memory, plus your general account memory, and nothing from the EVIDENT Project's memory",
+                    "That Project's own context, plus your general account memory",
                 ],
                 "correct_index": 3,
                 "hint": "Account memory can be shared. Is memory from another Project?",

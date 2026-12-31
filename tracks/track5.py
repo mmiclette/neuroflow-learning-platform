@@ -400,17 +400,13 @@ Use the lightest combination that achieves the result. Each added layer increase
                     "A NeuroFlow communications manager is writing a 300-word LinkedIn post "
                     "announcing NeuroFlow's participation in a new federal program. All relevant "
                     "details are in a PDF they have attached to the conversation. "
-                    "What is the right approach?\n\n"
-                    "A) Prompt only\n"
-                    "B) Connector\n"
-                    "C) Plugin\n"
-                    "D) Combination — connector and plugin"
+                    "What is the right approach?"
                 ),
                 "options": [
-                    "A) Prompt only — all source material is attached and the deliverable is text",
-                    "B) Connector — LinkedIn requires a connector to draft and post",
-                    "C) Plugin — the Marketing plugin is required for social content",
-                    "D) Combination — the Marketing plugin plus a connector to pull program details",
+                    "A prompt only, because the source is attached and the output is text",
+                    "A connector, because Claude needs LinkedIn access to draft a post",
+                    "The Marketing plugin, because social content requires one",
+                    "The Marketing plugin plus a connector to pull the program details",
                 ],
                 "correct_index": 0,
                 "hint": "Everything Claude needs is attached. What would another layer add?",
@@ -451,9 +447,9 @@ Use the lightest combination that achieves the result. Each added layer increase
                     "connectors, set up the same way. What fits best?"
                 ),
                 "options": [
-                    "A longer prompt that everyone copies",
+                    "A longer prompt that everyone copies into each new conversation",
                     "A plugin that packages the skills and connectors together",
-                    "A separate Project for each person",
+                    "A separate Project that each person builds and maintains",
                     "A scheduled task",
                 ],
                 "correct_index": 1,

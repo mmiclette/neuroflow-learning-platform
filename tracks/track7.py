@@ -198,7 +198,7 @@ Make a new folder and copy your files into it. Point Claude Code at the copy. Yo
 |---|---|---|
 | **Plan** | Reads files and proposes an approach before starting the work | You are unsure of the approach |
 | **Manual** | Asks before it edits a file or runs a command | You are new, or the files matter |
-| **Accept edits** | Edits files without asking | You trust the task and can review afterward |
+| **Accept edits** | Edits, moves, and deletes files in the folder without asking | You trust the task and can review afterward |
 | **Auto** | A background check reviews actions and blocks risky ones | You have done this task before and watched it work |
 
 **Check the mode before your first message.** Claude Code can start in Auto, which does most work without asking you.

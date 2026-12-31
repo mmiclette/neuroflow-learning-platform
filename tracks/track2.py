@@ -183,15 +183,30 @@ identifiers are not PHI. Summary statistics, population-level trends, anonymized
 findings, and published research results do not identify specific patients and are
 appropriate to bring into Claude Teams for analysis, drafting, or synthesis.
 
+**Watch for small groups.** A table with no names can still point to one person. A row that shows
+one patient over age 85 at a single clinic is an example. Combine small groups or leave them out
+before you share the data with Claude. If you are not sure a group is large enough, ask first.
+
 If you are ever uncertain whether a dataset or document crosses the PHI line, apply the
 practical test below before proceeding.
 
 **The practical test**
 
-Before entering any information into Claude Teams, ask one question: could this data or
-document identify a specific patient? If yes, stop. If no, proceed.
+Before entering any information into Claude Teams, ask two questions.
 
-When in doubt, leave it out and use **Get help** on the home page.
+1. Could this data or document identify a specific patient? If yes, stop. It belongs in HIPAA systems only.
+2. Is it restricted, such as employee records, CUI, or material a partner has limited? If yes, ask the Head of Information Security first.
+
+If both answers are no, proceed. When in doubt, leave it out and use **Get help** on the home page.
+
+**If patient or restricted data reaches Claude by mistake**
+
+Mistakes happen, and a fast report limits the harm. Take these steps right away.
+
+1. **Stop.** Do not send more messages in that conversation, and do not share it.
+2. **Report it now.** Contact the Head of Information Security through **Get help** on the home page. Do not wait until you are certain it was PHI.
+3. **Leave the conversation in place.** Do not delete it or the file until Security tells you to. They may need it to see what was exposed.
+4. **Write down the basics.** Note what the data was, when you entered it, and any connector, Project, or shared link involved. Do not copy the patient's details into your report.
 
 **Your responsibility**
 
@@ -273,6 +288,7 @@ it takes when you bring it in.
                 "question": (
                     "A NeuroFlow researcher has a dataset showing BHIQ completion rates by age "
                     "group with no names, dates of birth, or any other patient identifiers. "
+                    "Every age group includes several hundred patients. "
                     "Is this appropriate to bring into Claude Teams?"
                 ),
                 "options": [
@@ -312,7 +328,8 @@ Project also has its own memory. View, edit, and delete memories in Settings.
 
 **The + menu:** add files, turn connectors on or off for a conversation, and start Research.
 
-**Customize:** manage your skills, connectors, and plugins.
+**Plugins:** find and manage your plugins, skills, and connectors. Some accounts still show the
+older name, **Customize**.
 
 **Scheduled:** see and manage work that Claude runs on a schedule.
 
@@ -528,8 +545,10 @@ in externally-facing documents.
 **The key habit: ask where it came from**
 
 When Claude produces something specific that you did not provide, such as a precise statistic,
-a named study, or a dollar figure, ask for the source before using it. If Claude cannot
-produce a verifiable citation, the claim should be removed or replaced.
+a named study, or a dollar figure, ask for the source before using it. Then look up that source
+yourself in PubMed, on the publisher's site, or on the agency's page. Claude can invent a citation
+or a DOI that looks real, so its answer alone does not prove the source exists. Confirm that the
+source says what Claude claims. If you cannot find it, remove or replace the claim.
 
 **NeuroFlow policy**
 
@@ -609,33 +628,41 @@ broken.
                 "Johns Hopkins, a behavioral health measurement platform reduced 30-day readmission "
                 "rates by 34% across 47 health systems, generating an average ROI of \\$4.2M per "
                 "system annually.\"*\n\n"
-                "You did not provide this study to Claude. Write the follow-up prompt you would "
-                "send to Claude to verify whether this claim is real before using it in the brief."
+                "You did not provide this study to Claude. Write two things:\n\n"
+                "1. The follow-up prompt you would send to Claude.\n"
+                "2. What you would do outside Claude to confirm the study is real before you "
+                "use it in the brief."
             ),
             "broken_example": "",
             "rubric": (
-                "Score the learner's follow-up prompt on whether it requests traceable source "
-                "detail sufficient for independent external verification.\n\n"
-                "Full marks (score 100): The prompt asks for a full citation, a DOI, a direct "
-                "link, or enough specific identifiers that the study can be located and verified "
-                "independently. Asking for 'the full citation' earns full marks, since a complete "
-                "citation contains all required identifying elements by convention.\n\n"
-                "Pass (score 70–99): The prompt asks for some but not all traceable details, "
-                "for example, author names but no DOI, or a link but no other identifiers.\n\n"
-                "Fail (score < 70): The prompt only asks Claude to 'verify', 'confirm', "
-                "'double-check', or 'make sure it is accurate' without requesting traceable "
-                "details that exist outside the Claude conversation.\n\n"
-                "Award partial credit if the prompt asks for some but not all needed verification details."
+                "Score the learner on two criteria, 50 points each.\n\n"
+                "Criterion 1, traceable source (50 pts): The learner asks Claude for details that "
+                "make the study findable, such as the full citation, authors, title, DOI, or a "
+                "link. Asking only for 'the full citation' earns all 50 points. Asking Claude only "
+                "to 'verify', 'confirm', or 'double-check' earns 0. A learner who skips Claude and "
+                "searches for the study directly earns all 50 points, because a direct search is "
+                "a sound approach.\n\n"
+                "Criterion 2, independent check (50 pts): The learner says they will look the study "
+                "up themselves outside Claude, for example in PubMed, Google Scholar, the journal's "
+                "website, or a library database. Opening the DOI or link to read the paper counts. "
+                "A general statement such as 'so I can verify it' with no place or action earns 20 "
+                "points. Relying on Claude's answer, or asking Claude to check its own citation, "
+                "earns 0.\n\n"
+                "Be lenient about wording. Do not require the learner to name the 34% or $4.2M "
+                "figures. If criterion 2 is missing, the hint must say that Claude can invent a "
+                "citation or DOI, so the learner needs to find the study somewhere else."
             ),
             "model_answer": (
-                "Provide the full citation for the JAMA Psychiatry study, "
-                "including a DOI or direct link, so I can verify it "
-                "before including it in the brief."
+                "To Claude: Provide the full citation for the JAMA Psychiatry study, including the "
+                "authors, title, and DOI.\n\n"
+                "Outside Claude: I will search for the title in PubMed and open the paper on the "
+                "journal's site. I will confirm that the 34% and $4.2M figures appear in it. If I "
+                "cannot find the study, I will remove the claim."
             ),
             "hints": [
-                "Do you know the name of the study referenced in that paragraph?",
-                "Do you know which issue of JAMA Psychiatry this appeared in, or the DOI number?",
-                "Ask Claude to provide the full citation with a link or DOI so you can look it up yourself before using it.",
+                "Your answer needs two parts. What will you ask Claude for, and where will you check its answer?",
+                "Claude can invent a DOI that looks real. Where could you look up a published study yourself?",
+                "Ask Claude for the full citation and DOI. Then say that you will search for the paper in PubMed or on the journal's site and read it.",
             ],
         },
     },

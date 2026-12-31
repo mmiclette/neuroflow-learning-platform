@@ -38,7 +38,14 @@ the Project's instructions or knowledge files.
 **Projects can be shared**
 
 One person creates the Project, writes the instructions, uploads the knowledge files, and
-shares it. Open the Project and click Share to add teammates. **Can view** lets a person read
+shares it. Decide whether you will share it before you create it, because Claude has two kinds of
+Projects and only one can be shared.
+
+1. Choose **New project**.
+2. If you see a **Project coordinator** switch, turn it off. A Project made with it on stays private to you.
+3. Create the Project, then open it and click **Share** to add teammates.
+
+**Can view** lets a person read
 the contents and work in the Project. **Can edit** also lets them change the instructions and
 knowledge. Everyone works from the same baseline.
 
@@ -328,9 +335,8 @@ results. Evaluate the output against your standard, identify what falls short, a
 Claude specifically what to fix. Most skills reach a working state in two or three iterations.
 
 Once the output consistently meets your standard, save the skill. If Claude produced the
-skill as an artifact, click the save option directly on that artifact and Claude installs
-it without any additional steps. You can also download the skill and upload it yourself under
-**Customize → Skills**.
+skill in the conversation, click **Save plugin** or **Save skill** on the card that appears. You
+can also download the skill and upload it yourself on the **Plugins** page.
 
 To modify an existing skill, give Claude the current version in a conversation, tell Claude
 what needs to change and why, and test the revised version the same way you tested the
@@ -340,10 +346,12 @@ and correct if you show it an example that failed.
 
 **How to install and share a skill**
 
-Go to **Customize → Skills**. From there you can turn on Anthropic's built-in skills, install
-skills that colleagues have shared, or upload your own. To upload, package the skill folder as
-a ZIP file, click **+**, then choose **Create skill → Upload a skill**. If Claude drafted the
-skill in a conversation, you may be able to save it directly from there.
+Open **Plugins** in the left sidebar. Claude now lists skills, connectors, and plugins together on
+this page. If your sidebar still says **Customize**, open that and choose **Skills**.
+
+- **Your own skills** appear under **Your plugins**.
+- **Skills from colleagues** appear under **Shared with you** or **From your organization**. They start turned off, so turn on the ones you want.
+- **To upload a skill,** package its folder as a ZIP file, then click **Add → Upload plugin**.
 
 Your skill stays private until you share it. Open it and click **Share** to choose specific
 people or publish it to NeuroFlow's library. People who receive a shared skill can use it but
@@ -417,15 +425,17 @@ from the same source.
 
 Claude maintains two types of persistent information about you: memory and your instructions. Understanding both helps you get consistent, calibrated responses without re-explaining your context at the start of every conversation.
 
-The key distinction is how each one gets built. Memory is observational. Claude generates it automatically by distilling facts from your conversations over time. Your instructions are declarative. You write them yourself to set standing defaults. Both reduce friction, but they require different kinds of attention from you.
+The key distinction is how each one gets built. Memory is observational. When it is on, Claude generates it by distilling facts from your conversations over time. Your instructions are declarative. You write them yourself to set standing defaults. Both reduce friction, but they require different kinds of attention from you.
 
 **Memory**
 
-Claude generates memories automatically during regular conversations. When you mention your role, describe a project, share a decision, or express a preference, Claude distills that into a stored fact and applies it in future sessions without you restating it.
+**Check whether memory is on.** Go to **Settings → Your Claude** and look for **Generate memory from chats**. Team accounts created before October 31, 2026 start with memory off. On January 19, 2027, it turns on for anyone who has not chosen a setting, unless the account owner turns it off for everyone. You can change your own setting at any time.
+
+When memory is on, Claude generates memories during regular conversations. When you mention your role, describe a project, share a decision, or express a preference, Claude distills that into a stored fact and applies it in future sessions without you restating it.
 
 What Claude retains is not a transcript of your conversations. It is a structured set of derived facts covering your job function, the teams and products you work with, and preferences you have expressed. Over time, Claude starts conversations with working knowledge of who you are and what you typically need.
 
-To view, edit, or delete your memories, open Settings and look for Memory. You can also ask Claude directly in any conversation to update its memory, which is often faster than navigating to settings.
+To view, edit, or delete your memories, go to **Settings → Your Claude** and open **Claude's memory**. Older layouts show it under **Memory**. You can also ask Claude directly in any conversation to update its memory, which is often faster than navigating to settings.
 
 *What to look for when reviewing your memories*
 
@@ -463,7 +473,7 @@ Preferences degrade silently when your context changes but your settings do not.
 
 | Setting | Location |
 |---|---|
-| Memory | Settings, under Memory |
+| Memory | Settings → Your Claude |
 | Instructions for Claude | Settings → Your Claude → Instructions |
 | Project instructions and Project memory | Inside each Project |
 """,
@@ -694,7 +704,7 @@ Set Claude's default tone, length, and format once so you stop repeating the sam
 
 **Where to set your defaults**
 
-Claude used to have a Styles menu with presets such as Concise and Formal. Anthropic has moved styles into Skills. If you made a custom style, look for it under **Customize → Skills**, where it may be turned off.
+Claude used to have a Styles menu with presets such as Concise and Formal. Anthropic has moved styles into Skills. If you made a custom style, look for it on the **Plugins** page under **Your plugins**, where it may be turned off.
 
 | Where | What it covers | Use it for |
 |---|---|---|
@@ -831,7 +841,7 @@ The Project holds legislative text, NeuroFlow's policy positions, regulatory gui
 | Prepare a presentation | Policy analysis → Presentation → Quality review |
 | Build a reimbursement model | Regulatory analysis → Data analysis → Spreadsheet |
 
-The Skill names in this table are examples. Look under **Customize → Skills** to see which ones you have, and use those names in your instructions.
+The Skill names in this table are examples. Look on the **Plugins** page to see which ones you have, and use those names in your instructions.
 
 The Skills stay the same. The Project decides how they combine. In the Project instructions, one of those rows looks like this:
 

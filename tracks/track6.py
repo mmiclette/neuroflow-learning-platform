@@ -317,7 +317,17 @@ Choose connected apps when you can. A task that reads from Google Drive will run
 
 **What it can do without you**
 
-Nobody is watching when a scheduled task runs. If a tool is set to ask for approval, the task may wait for you or finish without that tool. Decide in advance what the task can do alone.
+Nobody is watching when a scheduled task runs, so decide in advance what the task can do alone.
+
+New tasks usually start with **Permissions** set to **Auto**. In Auto, Claude can use a connected tool without asking, even one you set to **Needs approval**. To keep control of an action, change the setting for that tool.
+
+| Setting for the tool | What a scheduled task does |
+|---|---|
+| **Always allow** or **Needs approval** | Can use the tool without asking you when the task runs in Auto |
+| **Always ask** | Waits for you, or finishes without that tool |
+| **Blocked** | Never uses the tool |
+
+Open the connector from the **Plugins** page and look under **Permissions** to change these settings. Choose **Always ask** or **Blocked** for any tool that sends, changes, or deletes. If a scheduled run asks for approval, do not choose **Allow for all scheduled runs** for those tools, because the task will stop asking.
 
 - **Good to schedule:** reading, summarizing, comparing, and drafting.
 - **Keep for yourself:** sending messages to clients, changing records, and deleting anything.

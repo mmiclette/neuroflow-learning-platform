@@ -348,11 +348,12 @@ Partners may still ask for model information as part of their own due diligence.
 
 **The state law landscape**
 
-State laws differ, and new ones took effect throughout 2026. Learn the four categories so you can recognize the question. Do not try to memorize each law.
+State laws differ, and new ones took effect throughout 2026. Learn the five categories so you can recognize the question. Do not try to memorize each law.
 
 | Category | Examples | What the laws address |
 |---|---|---|
 | **AI in therapy and mental health care** | Illinois HB 1806, Nevada AB 406, Colorado HB 26-1195, Maine LD 2082, Rhode Island H 7349, Vermont H 816, Tennessee SB 1580 | AI that delivers therapy or presents itself as a clinician. Several also limit how licensed clinicians use AI. |
+| **Clinical decision support** | California AB 1979, California SB 503 | Keeping clinical judgment with a licensed professional, and finding and reducing bias in tools that inform care. Both take effect January 1, 2027. |
 | **Disclosure and automated decisions** | Texas SB 1188, Texas TRAIGA, California AB 3030, California AB 489, Colorado SB 26-189 | Telling patients when AI is used, not implying that AI is licensed, and giving notice when technology influences important decisions. |
 | **Consumer chatbots** | Utah HB 452, California SB 243, New York S-3008C, Washington HB 2225, Oregon SB 1546 | Chatbots that talk directly with users, including disclosure and crisis response. |
 | **Health plan use of AI** | Arizona, Connecticut, Maryland, Nebraska, Texas | AI used to deny coverage, often with a requirement for human review. |
@@ -369,9 +370,18 @@ These laws are the closest to our work, so read them carefully.
 
 The NeuroFlow solution does not include AI therapy or AI chatbots for patients. That answers part of the question. Whether a specific product fits a specific state's law is a legal question, and legal answers it.
 
+**California's laws on clinical decision support**
+
+California signed two laws on September 30, 2026. Both take effect January 1, 2027. Know them by name, because they define clinical decision support broadly. The definition includes AI that produces a prediction, classification, or recommendation that informs care.
+
+- **AB 1979 protects clinical judgment.** Health facilities, clinics, and physicians must take reasonable steps to make sure a licensed professional uses independent judgment when AI informs care.
+- **SB 503 addresses bias.** Developers must make reasonable efforts to find and reduce the risk of biased results. They must also give customers documentation on uses, risks, training data, and performance. Organizations that use the tools must monitor their effects.
+
+A California partner may ask for bias testing results or model documentation. Do not say whether a law applies to a NeuroFlow product. Send that question to legal, and send the document request to Contracting.
+
 **Colorado changed its broader AI law**
 
-Colorado repealed SB 24-205 before it took effect. SB 26-189 replaces it on January 1, 2027, and a court case has paused enforcement for now. It focuses on notice and consumer rights when automated technology influences important decisions. Many HIPAA covered entities and business associates are exempt from most of its duties, with conditions. If a partner mentions "the Colorado AI Act," ask which law they mean, and route the details to legal.
+Colorado repealed SB 24-205 before it took effect. SB 26-189 takes its place, with an effective date of January 1, 2027. A court case has paused enforcement for now. It focuses on notice and consumer rights when automated technology influences important decisions. Many HIPAA covered entities and business associates are exempt from most of its duties, with conditions. If a partner mentions "the Colorado AI Act," ask which law they mean, and route the details to legal.
 
 **Patient engagement and the two compliance mechanisms**
 

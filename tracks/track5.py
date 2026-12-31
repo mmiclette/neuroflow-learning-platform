@@ -44,7 +44,7 @@ is missing, ask your Claude admin.
 
 Connectors are not passive. When you enable a connector, Claude reads it as an available
 capability and will invoke it autonomously when your prompt calls for it. Ask Claude to
-find a contact with HubSpot enabled, and Claude will query HubSpot without waiting for
+find an open item on a board with Monday enabled, and Claude will query Monday without waiting for
 an explicit instruction to do so. Specific prompts produce better-targeted retrieval.
 Vague requests increase the chance Claude pulls from the wrong source or retrieves
 more than you need.
@@ -73,11 +73,11 @@ the recipient, the record, and the new value.
 
 Each connector has a defined scope, which can change as services add features. Google Drive reads and searches files. Gmail reads,
 drafts, and sends email. Google Calendar reads events and creates new ones. Slack reads
-channel messages and can send or draft messages. HubSpot reads and writes contacts,
-companies, deals, and notes. Salesforce reads and writes CRM records, and optional Track 10 covers our
+channel messages and can send or draft messages. Monday reads and updates board items. GitHub
+lets Claude read files in the repositories you choose, and Claude Code can also change code when
+you allow it. Salesforce reads and writes CRM records, and optional Track 10 covers our
 rules for using it. Connect only the sales Salesforce, because other Salesforce systems here hold
-patient information. Asana reads and
-creates tasks. Monday reads and updates board items. Understanding what a connector can
+patient information. Understanding what a connector can
 modify helps you decide what to enable and what to leave off.
 
 **Disconnecting a connector**
@@ -376,7 +376,7 @@ Skills define how Claude approaches a specific type of task. They carry the doma
 
 **Connectors**
 
-Connectors give Claude access to external tools like Slack, Google Drive, or HubSpot. Use a connector when the task requires Claude to pull live data or take action in another tool, like summarizing a document from Drive or posting an update to Slack. Connectors solve access problems. They do not define how Claude works once it has the information, and they do not automate multi-step processes on their own.
+Connectors give Claude access to external tools like Slack, Google Drive, or Monday. Use a connector when the task requires Claude to pull live data or take action in another tool, like summarizing a document from Drive or posting an update to Slack. Connectors solve access problems. They do not define how Claude works once it has the information, and they do not automate multi-step processes on their own.
 
 **Plugins**
 

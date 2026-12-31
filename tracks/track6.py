@@ -11,8 +11,6 @@ TRACK_ID = 6
 LESSONS = {
     1: {
         "concept": """
-*This video was recorded before chat and Cowork became one Claude. The ideas still apply. Follow the written steps for where to click.*
-
 NeuroFlow's Claude account now has one Claude. You no longer choose between chat and Cowork before you start. You type what you need, and Claude decides whether to answer or to take on a longer task.
 
 You will still hear people say "Cowork." It was the name for the part of Claude that carries out multi-step work. Those abilities are now part of every conversation.
@@ -97,10 +95,6 @@ Claude Code is still separate. It works inside a project folder and suits work y
     },
     2: {
         "concept": """
-<iframe width="100%" height="380" src="https://www.youtube.com/embed/UAmKyyZ-b9E" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius:6px; display:block; margin:16px 0;"></iframe>
-
-*This video was recorded before chat and Cowork became one Claude. The ideas still apply. Follow the written steps for where to click.*
-
 **How to run a task**
 
 1. Start a conversation in Claude.

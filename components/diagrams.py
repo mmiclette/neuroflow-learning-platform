@@ -2363,7 +2363,7 @@ DIAGRAMS["phi_decision"] = r"""
     <div class="diagram-wrap">
       <svg viewBox="0 0 700 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dtitle ddesc">
         <title id="dtitle">Two questions to ask before you use Claude</title>
-        <desc id="ddesc">Work content enters at the top. Question one asks whether it could identify a patient. If yes, it belongs in HIPAA systems only. If no, question two asks whether it is restricted, such as employee records, controlled government information, or material a partner has limited. If yes, ask Security first. If no, it is OK for Claude.</desc>
+        <desc id="ddesc">Work content enters at the top. Question one asks whether it is patient data, with or without a name. If yes, it belongs in HIPAA systems only. If no, question two asks whether it is restricted, such as employee records, controlled government information, or material a partner has limited. If yes, ask Security first. If no, it is OK for Claude.</desc>
 
         <defs>
           <marker id="arrhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
@@ -2388,15 +2388,15 @@ DIAGRAMS["phi_decision"] = r"""
         <g>
           <rect x="70" y="108" width="340" height="64" rx="12" fill="#FFFFFF" stroke="#2E4799" stroke-width="1.25" filter="url(#cardshadow)"/>
           <text x="86" y="128" font-size="10" font-weight="700" letter-spacing="1.5" fill="#C93F40">01</text>
-          <text x="240" y="138" text-anchor="middle" font-size="15" font-weight="600" fill="#161B4A">Could it identify a patient?</text>
-          <text x="240" y="157" text-anchor="middle" font-size="11.5" fill="#5B5E78">Names, dates of birth, or a very small group</text>
+          <text x="240" y="138" text-anchor="middle" font-size="15" font-weight="600" fill="#161B4A">Is it patient data?</text>
+          <text x="240" y="157" text-anchor="middle" font-size="11.5" fill="#5B5E78">Any record about a patient, with or without a name</text>
         </g>
         <line x1="410" y1="140" x2="484" y2="140" stroke="#2E4799" stroke-width="1.25" marker-end="url(#arrhead)"/>
         <text x="446" y="132" text-anchor="middle" font-size="12" font-style="italic" fill="#5B5E78">yes</text>
         <g filter="url(#endshadow)">
           <rect x="488" y="108" width="200" height="64" rx="12" fill="#C93F40"/>
           <text x="588" y="137" text-anchor="middle" font-size="14" font-weight="600" fill="#FFFFFF">HIPAA systems only</text>
-          <text x="588" y="156" text-anchor="middle" font-size="11.5" fill="#FFFFFF">Never enter it in Claude</text>
+          <text x="588" y="156" text-anchor="middle" font-size="11.5" fill="#FFFFFF">Never put it in Claude</text>
         </g>
         <line x1="240" y1="172" x2="240" y2="214" stroke="#2E4799" stroke-width="1.25" marker-end="url(#arrhead)"/>
         <text x="253" y="198" font-size="12" font-style="italic" fill="#5B5E78">no</text>
@@ -2420,7 +2420,7 @@ DIAGRAMS["phi_decision"] = r"""
         <g filter="url(#endshadow)">
           <rect x="140" y="328" width="200" height="64" rx="12" fill="#1F7F75"/>
           <text x="240" y="357" text-anchor="middle" font-size="14" font-weight="600" fill="#FFFFFF">OK for Claude</text>
-          <text x="240" y="376" text-anchor="middle" font-size="11.5" fill="#FFFFFF">Internal and de-identified</text>
+          <text x="240" y="376" text-anchor="middle" font-size="11.5" fill="#FFFFFF">Internal work and group totals</text>
         </g>
       </svg>
     </div>

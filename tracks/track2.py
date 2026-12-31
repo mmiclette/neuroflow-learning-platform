@@ -157,16 +157,19 @@ not use those buttons in a conversation that contains confidential information.
 
 **What you cannot put into Claude Teams**
 
-**Protected Health Information (PHI).** PHI includes any information that could identify a
-specific patient: names, dates of birth, medical record numbers, assessment scores linked
-to an individual, diagnosis information, or any combination of data that would allow someone
-to identify a specific patient. PHI belongs in HIPAA-compliant systems only.
+**No patient data. No exceptions.** Never type, paste, upload, or connect patient data. This
+applies to every role and every purpose.
 
-This is a hard line. It applies regardless of your role or the purpose of your work. A
-clinical team member analyzing patient outcomes, a data analyst running population reports,
-and a researcher reviewing study findings all face the same rule: if the data includes
-individual-level patient identifiers, it does not go into Claude Teams. Analyze that data
-in tools that operate under NeuroFlow's HIPAA agreements.
+Patient data includes:
+
+- Names, dates of birth, contact details, and medical record numbers
+- Assessment scores, diagnoses, notes, messages, and journal entries
+- Screenshots, recordings, and exports that show a patient
+- Any record about one patient, even with the name removed
+
+Patient data stays in systems that operate under NeuroFlow's HIPAA agreements.
+
+> **If you notice patient data in Claude, report it to Information Security immediately.** Use **Get help** on the home page. Report it even if you are not sure, and even if someone else put it there.
 
 **Highly sensitive information.** NeuroFlow's AI policy also keeps highly sensitive information out of AI tools approved for business use, even when it is not PHI. Ask the Head of Information Security before you add any of these.
 
@@ -178,37 +181,22 @@ in tools that operate under NeuroFlow's HIPAA agreements.
 
 Use Claude only through your NeuroFlow account. A personal account does not protect company information, even when the tool itself is approved. The Security team keeps the list of approved and prohibited AI tools. Any tool that is not approved may receive public information only.
 
-**What about de-identified or aggregate data?**
+**What about totals and trends?**
 
-De-identified data and aggregate population data that contain no individual patient
-identifiers are not PHI. Summary statistics, population-level trends, anonymized cohort
-findings, and published research results do not identify specific patients and are
-appropriate to bring into Claude Teams for analysis, drafting, or synthesis.
+Group totals that describe no single patient are not patient data. Examples include completion rates
+by site, population trends, and published research results. You can use these in Claude Teams.
 
 **Watch for small groups.** A table with no names can still point to one person. A row that shows
-one patient over age 85 at a single clinic is an example. Combine small groups or leave them out
-before you share the data with Claude. If you are not sure a group is large enough, ask first.
-
-If you are ever uncertain whether a dataset or document crosses the PHI line, apply the
-practical test below before proceeding.
+one patient over age 85 at a single clinic is an example. Combine small groups or leave them out.
 
 **The practical test**
 
 Before entering any information into Claude Teams, ask two questions.
 
-1. Could this data or document identify a specific patient? If yes, stop. It belongs in HIPAA systems only.
+1. Is it patient data, or could it point to one patient? If yes, stop. It does not go into Claude.
 2. Is it restricted, such as employee records, CUI, or material a partner has limited? If yes, ask the Head of Information Security first.
 
-If both answers are no, proceed. When in doubt, leave it out and use **Get help** on the home page.
-
-**If patient or restricted data reaches Claude by mistake**
-
-Mistakes happen, and a fast report limits the harm. Take these steps right away.
-
-1. **Stop.** Do not send more messages in that conversation, and do not share it.
-2. **Report it now.** Contact the Head of Information Security through **Get help** on the home page. Do not wait until you are certain it was PHI.
-3. **Leave the conversation in place.** Do not delete it or the file until Security tells you to. They may need it to see what was exposed.
-4. **Write down the basics.** Note what the data was, when you entered it, and any connector, Project, or shared link involved. Do not copy the patient's details into your report.
+If both answers are no, proceed. If you are not sure, leave it out and ask Information Security.
 
 **Your responsibility**
 
@@ -246,7 +234,7 @@ For multi-source landscape work that would otherwise take hours of manual gather
 Research in Claude Teams automates that process. Track 4 covers web search, Research, and
 effort levels in detail, including when to use each and how they differ.
 
-The PHI rule applies equally to all of these workflows. No patient-identifiable information
+The patient data rule applies equally to all of these workflows. No patient data
 enters Claude Teams regardless of how the information was originally gathered or what form
 it takes when you bring it in.
 """,
@@ -254,13 +242,13 @@ it takes when you bring it in.
             {
                 "question": (
                     "A NeuroFlow data analyst wants to benchmark BHIQ's performance against "
-                    "published academic research. They have de-identified aggregate outcomes "
+                    "published academic research. They have group-level outcomes totals "
                     "data (no patient identifiers). Which approach is appropriate?"
                 ),
                 "options": [
                     "Avoiding AI tools for this analysis entirely since accuracy cannot be guaranteed for academic benchmarking",
                     "Using Perplexity to find related publicly available research, then bringing only those external findings into Claude Teams for analysis alongside BHIQ results",
-                    "Uploading the de-identified BHIQ outcomes data into Perplexity to search for matching published research in one step",
+                    "Uploading the BHIQ outcomes totals into Perplexity to search for matching published research in one step",
                     "Using Claude Teams to summarize published research from memory with web search function off, without searching externally, since Claude's training data includes academic literature",
                 ],
                 "correct_index": 1,
@@ -271,7 +259,7 @@ it takes when you bring it in.
                 "options": [
                     "No information about competitors",
                     "No documents longer than a certain page count",
-                    "No Protected Health Information of any kind",
+                    "No patient data of any kind",
                     "No information created after Claude's training cutoff",
                 ],
                 "correct_index": 2,
@@ -296,13 +284,27 @@ it takes when you bring it in.
                     "Is this appropriate to bring into Claude Teams?"
                 ),
                 "options": [
-                    "No: any data derived from patient records is PHI regardless of whether identifiers have been removed",
-                    "Yes: de-identified aggregate data with no individual patient identifiers is not PHI and is appropriate for Claude Teams",
+                    "No: any number that was calculated from patient records counts as patient data",
+                    "Yes: these are totals for large groups, so they describe no single patient",
                     "Only if the researcher's manager approves it first",
                     "Only if fewer than 500 patients are represented in the dataset",
                 ],
                 "correct_index": 1,
-                "hint": "The PHI definition centers on whether specific individuals can be identified, not on whether the data was originally derived from patient records.",
+                "hint": "Does any row describe one patient, or could it point to one?",
+            },
+            {
+                "question": (
+                    "You open a shared Project and notice that a colleague uploaded a file with "
+                    "patient names and PHQ-9 scores. What should you do first?"
+                ),
+                "options": [
+                    "Ask the colleague to remove it, and report it if they do not",
+                    "Report it to Information Security immediately",
+                    "Remove the names and leave the scores in the file",
+                    "Wait until you can confirm that the patients are real",
+                ],
+                "correct_index": 1,
+                "hint": "Who needs to know, and how soon?",
             },
         ],
     },

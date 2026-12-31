@@ -375,7 +375,7 @@ The NeuroFlow solution does not include AI therapy or AI chatbots for patients. 
 California signed two laws on September 30, 2026. Both take effect January 1, 2027. Know them by name, because they define clinical decision support broadly. The definition includes AI that produces a prediction, classification, or recommendation that informs care.
 
 - **AB 1979 protects clinical judgment.** Health facilities, clinics, and physicians must take reasonable steps to make sure a licensed professional uses independent judgment when AI informs care.
-- **SB 503 addresses bias.** Developers must make reasonable efforts to find and reduce the risk of biased results. They must also give customers documentation on uses, risks, training data, and performance. Organizations that use the tools must monitor their effects.
+- **SB 503 addresses bias.** Developers must make reasonable efforts to find and reduce the risk of biased results. For tools with a known or foreseeable risk of bias, they must also give documentation on uses, risks, training data, and performance to the facilities, clinics, and practices that use them. Those organizations must monitor the tools for bias.
 
 A California partner may ask for bias testing results or model documentation. Do not say whether a law applies to a NeuroFlow product. Send that question to legal, and send the document request to Contracting.
 
